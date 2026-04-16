@@ -48,5 +48,32 @@
       }
     }
   },
-  "authValidationFullNameRequired": "Enter your full name."
+  "authValidationFullNameRequired": "Enter your full name.",
+  "sessionGateRetry": "Retry",
+  "navHome": "Home",
+  "navAidRequests": "Aid",
+  "navInventory": "Stock",
+  "navDonations": "Donations",
+  "navProfile": "Profile",
+  "tabHomeTitle": "Home",
+  "tabHomeIntro": "Welcome. Use the tabs below to explore aid requests, inventory, and your donations.",
+  "tabAidRequestsTitle": "Aid requests",
+  "tabInventoryTitle": "Inventory",
+  "tabDonationsTitle": "Donations",
+  "tabProfileTitle": "Profile",
+  "tabPlaceholderBody": "This section will be filled in as features are implemented.",
+  "profileAccountEmailLabel": "Signed in as",
+  "donorProfileTitle": "Your donor profile",
+  "donorProfileSubtitle": "We need a few details before you can use the app. Donor type options follow the backend contract until business labels are confirmed.",
+  "donorProfileDonorTypeLabel": "Donor type",
+  "donorProfileDonorTypeOption1": "Type 1 (unmapped)",
+  "donorProfileDonorTypeOption2": "Type 2 (unmapped)",
+  "donorProfilePhoneLabel": "Phone",
+  "donorProfileAddressLabel": "Address (optional)",
+  "donorProfileCityLabel": "City (optional)",
+  "donorProfileCountryLabel": "Country (optional)",
+  "donorProfileOrganizationLabel": "Organization (optional)",
+  "donorProfileSubmitButton": "Save and continue",
+  "donorProfileValidationPhoneRequired": "Enter your phone number.",
+  "donorProfileValidationPhoneMinLength": "Enter a valid phone number (at least 5 characters)."
 }

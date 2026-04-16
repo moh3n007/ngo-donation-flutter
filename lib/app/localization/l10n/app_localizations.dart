@@ -247,6 +247,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter your full name.'**
   String get authValidationFullNameRequired;
+
+  /// No description provided for @sessionGateRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get sessionGateRetry;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navAidRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Aid'**
+  String get navAidRequests;
+
+  /// No description provided for @navInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get navInventory;
+
+  /// No description provided for @navDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get navDonations;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @tabHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHomeTitle;
+
+  /// No description provided for @tabHomeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome. Use the tabs below to explore aid requests, inventory, and your donations.'**
+  String get tabHomeIntro;
+
+  /// No description provided for @tabAidRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aid requests'**
+  String get tabAidRequestsTitle;
+
+  /// No description provided for @tabInventoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory'**
+  String get tabInventoryTitle;
+
+  /// No description provided for @tabDonationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations'**
+  String get tabDonationsTitle;
+
+  /// No description provided for @tabProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get tabProfileTitle;
+
+  /// No description provided for @tabPlaceholderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This section will be filled in as features are implemented.'**
+  String get tabPlaceholderBody;
+
+  /// No description provided for @profileAccountEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as'**
+  String get profileAccountEmailLabel;
+
+  /// No description provided for @donorProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donor profile'**
+  String get donorProfileTitle;
+
+  /// No description provided for @donorProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We need a few details before you can use the app. Donor type options follow the backend contract until business labels are confirmed.'**
+  String get donorProfileSubtitle;
+
+  /// No description provided for @donorProfileDonorTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor type'**
+  String get donorProfileDonorTypeLabel;
+
+  /// No description provided for @donorProfileDonorTypeOption1.
+  ///
+  /// In en, this message translates to:
+  /// **'Type 1 (unmapped)'**
+  String get donorProfileDonorTypeOption1;
+
+  /// No description provided for @donorProfileDonorTypeOption2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type 2 (unmapped)'**
+  String get donorProfileDonorTypeOption2;
+
+  /// No description provided for @donorProfilePhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get donorProfilePhoneLabel;
+
+  /// No description provided for @donorProfileAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address (optional)'**
+  String get donorProfileAddressLabel;
+
+  /// No description provided for @donorProfileCityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'City (optional)'**
+  String get donorProfileCityLabel;
+
+  /// No description provided for @donorProfileCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Country (optional)'**
+  String get donorProfileCountryLabel;
+
+  /// No description provided for @donorProfileOrganizationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization (optional)'**
+  String get donorProfileOrganizationLabel;
+
+  /// No description provided for @donorProfileSubmitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get donorProfileSubmitButton;
+
+  /// No description provided for @donorProfileValidationPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number.'**
+  String get donorProfileValidationPhoneRequired;
+
+  /// No description provided for @donorProfileValidationPhoneMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number (at least 5 characters).'**
+  String get donorProfileValidationPhoneMinLength;
 }
 
 class _AppLocalizationsDelegate

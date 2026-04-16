@@ -92,4 +92,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authValidationFullNameRequired => 'Enter your full name.';
+
+  @override
+  String get sessionGateRetry => 'Retry';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navAidRequests => 'Aid';
+
+  @override
+  String get navInventory => 'Stock';
+
+  @override
+  String get navDonations => 'Donations';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get tabHomeTitle => 'Home';
+
+  @override
+  String get tabHomeIntro =>
+      'Welcome. Use the tabs below to explore aid requests, inventory, and your donations.';
+
+  @override
+  String get tabAidRequestsTitle => 'Aid requests';
+
+  @override
+  String get tabInventoryTitle => 'Inventory';
+
+  @override
+  String get tabDonationsTitle => 'Donations';
+
+  @override
+  String get tabProfileTitle => 'Profile';
+
+  @override
+  String get tabPlaceholderBody =>
+      'This section will be filled in as features are implemented.';
+
+  @override
+  String get profileAccountEmailLabel => 'Signed in as';
+
+  @override
+  String get donorProfileTitle => 'Your donor profile';
+
+  @override
+  String get donorProfileSubtitle =>
+      'We need a few details before you can use the app. Donor type options follow the backend contract until business labels are confirmed.';
+
+  @override
+  String get donorProfileDonorTypeLabel => 'Donor type';
+
+  @override
+  String get donorProfileDonorTypeOption1 => 'Type 1 (unmapped)';
+
+  @override
+  String get donorProfileDonorTypeOption2 => 'Type 2 (unmapped)';
+
+  @override
+  String get donorProfilePhoneLabel => 'Phone';
+
+  @override
+  String get donorProfileAddressLabel => 'Address (optional)';
+
+  @override
+  String get donorProfileCityLabel => 'City (optional)';
+
+  @override
+  String get donorProfileCountryLabel => 'Country (optional)';
+
+  @override
+  String get donorProfileOrganizationLabel => 'Organization (optional)';
+
+  @override
+  String get donorProfileSubmitButton => 'Save and continue';
+
+  @override
+  String get donorProfileValidationPhoneRequired => 'Enter your phone number.';
+
+  @override
+  String get donorProfileValidationPhoneMinLength =>
+      'Enter a valid phone number (at least 5 characters).';
 }

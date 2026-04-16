@@ -45,5 +45,32 @@
       }
     }
   },
-  "authValidationFullNameRequired": "Ad ve soyadınızı girin."
+  "authValidationFullNameRequired": "Ad ve soyadınızı girin.",
+  "sessionGateRetry": "Yeniden dene",
+  "navHome": "Ana sayfa",
+  "navAidRequests": "Talepler",
+  "navInventory": "Envanter",
+  "navDonations": "Bağışlar",
+  "navProfile": "Profil",
+  "tabHomeTitle": "Ana sayfa",
+  "tabHomeIntro": "Hoş geldiniz. Yardım taleplerini, envanteri ve bağışlarınızı aşağıdaki sekmelerden keşfedin.",
+  "tabAidRequestsTitle": "Yardım talepleri",
+  "tabInventoryTitle": "Envanter",
+  "tabDonationsTitle": "Bağışlar",
+  "tabProfileTitle": "Profil",
+  "tabPlaceholderBody": "Özellikler eklendikçe bu bölüm doldurulacaktır.",
+  "profileAccountEmailLabel": "Oturum",
+  "donorProfileTitle": "Bağışçı profiliniz",
+  "donorProfileSubtitle": "Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var. Bağışçı türü seçenekleri, iş etiketleri netleşene kadar arka uç sözleşmesine uygundur.",
+  "donorProfileDonorTypeLabel": "Bağışçı türü",
+  "donorProfileDonorTypeOption1": "Tür 1 (eşlenmemiş)",
+  "donorProfileDonorTypeOption2": "Tür 2 (eşlenmemiş)",
+  "donorProfilePhoneLabel": "Telefon",
+  "donorProfileAddressLabel": "Adres (isteğe bağlı)",
+  "donorProfileCityLabel": "Şehir (isteğe bağlı)",
+  "donorProfileCountryLabel": "Ülke (isteğe bağlı)",
+  "donorProfileOrganizationLabel": "Kuruluş (isteğe bağlı)",
+  "donorProfileSubmitButton": "Kaydet ve devam et",
+  "donorProfileValidationPhoneRequired": "Telefon numaranızı girin.",
+  "donorProfileValidationPhoneMinLength": "Geçerli bir telefon girin (en az 5 karakter)."
 }

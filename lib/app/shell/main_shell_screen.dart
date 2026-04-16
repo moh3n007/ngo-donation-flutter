@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../localization/l10n/app_localizations.dart';
+import 'tabs/aid_requests_tab_screen.dart';
+import 'tabs/donations_tab_screen.dart';
+import 'tabs/home_tab_screen.dart';
+import 'tabs/inventory_tab_screen.dart';
+import 'tabs/profile_tab_screen.dart';
+
+/// Main donor app: bottom navigation with an independent stack per tab.
+class MainShellScreen extends ConsumerStatefulWidget {
+  const MainShellScreen({super.key});
+
+  @override
+  ConsumerState<MainShellScreen> createState() => _MainShellScreenState();
+}
+
+class _MainShellScreenState extends ConsumerState<MainShellScreen> {
+  int _index = 0;
+
+  final List<GlobalKey<NavigatorState>> _tabNavigatorKeys =
+      List<GlobalKey<NavigatorState>>.generate(5, (_) => GlobalKey());
+
+  static const List<Widget> _tabRoots = [
+    HomeTabScreen(),
+    AidRequestsTabScreen(),
+    InventoryTabScreen(),
+    DonationsTabScreen(),
+    ProfileTabScreen(),
+  ];
+
+  Future<void> _onWillPop() async {
+    final nav = _tabNavigatorKeys[_index].currentState;
+    if (nav != null && nav.canPop()) {
+      nav.pop();
+      return;
+    }
+    await SystemNavigator.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, dynamic result) async {
+        if (didPop) {
+          return;
+        }
+        await _onWillPop();
+      },
+      child: Scaffold(
+        body: IndexedStack(
+          index: _index,
+          children: List<Widget>.generate(5, (int i) {
+            return Navigator(
+              key: _tabNavigatorKeys[i],
+              onGenerateRoute: (RouteSettings settings) {
+                return MaterialPageRoute<void>(
+                  settings: settings,
+                  builder: (BuildContext context) => _tabRoots[i],
+                );
+              },
+            );
+          }),
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: (int i) {
+            setState(() => _index = i);
+          },
+          destinations: [
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home),
+              label: l10n.navHome,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.campaign_outlined),
+              selectedIcon: const Icon(Icons.campaign),
+              label: l10n.navAidRequests,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.inventory_2_outlined),
+              selectedIcon: const Icon(Icons.inventory_2),
+              label: l10n.navInventory,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.volunteer_activism_outlined),
+              selectedIcon: const Icon(Icons.volunteer_activism),
+              label: l10n.navDonations,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.person_outline),
+              selectedIcon: const Icon(Icons.person),
+              label: l10n.navProfile,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

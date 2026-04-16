@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/di/providers.dart';
-import '../../core/error/failure.dart';
-import '../../core/network/health_remote_datasource.dart';
-import '../../features/auth/presentation/providers/auth_notifier.dart';
-import '../localization/l10n/app_localizations.dart';
+import '../../../core/di/providers.dart';
+import '../../../core/error/failure.dart';
+import '../../../core/network/health_remote_datasource.dart';
+import '../../localization/l10n/app_localizations.dart';
 
-/// Temporary home with an API health probe (replaced by the real shell later).
-class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key});
+/// Home tab: lightweight entry point; includes dev health probe (same as early scaffold).
+class HomeTabScreen extends ConsumerStatefulWidget {
+  const HomeTabScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeTabScreen> createState() => _HomeTabScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
+class _HomeTabScreenState extends ConsumerState<HomeTabScreen> {
   bool _loading = false;
   String? _statusText;
   String? _errorText;
@@ -60,24 +59,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final l10n = AppLocalizations.of(context)!;
     final apiBaseUrl = ref.watch(environmentProvider).apiBaseUrl;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.authLogoutTooltip,
-            onPressed: () {
-              ref.read(authNotifierProvider.notifier).logout();
-            },
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(l10n.tabHomeTitle)),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Text(
+                l10n.tabHomeIntro,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 24),
               Text(
                 l10n.healthCheckSectionTitle,
                 style: Theme.of(context).textTheme.titleMedium,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/localization/l10n/app_localizations.dart';
+import '../../../../app/session/app_session_notifier.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../providers/auth_notifier.dart';
 import '../state/auth_state.dart';
@@ -43,6 +44,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           email: _email.text.trim(),
           password: _password.text,
         );
+    if (!mounted) {
+      return;
+    }
+    if (ref.read(authNotifierProvider).phase == AuthPhase.authenticated) {
+      await ref.read(appSessionNotifierProvider.notifier).completeAfterSignIn();
+    }
   }
 
   void _openLogin() {

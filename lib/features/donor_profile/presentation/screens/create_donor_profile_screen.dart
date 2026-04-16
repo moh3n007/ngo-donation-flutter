@@ -1,0 +1,256 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../../app/localization/l10n/app_localizations.dart';
+import '../../../../core/widgets/app_snackbar.dart';
+import '../../domain/entities/create_donor_profile_params.dart';
+import '../providers/donor_profile_providers.dart';
+
+/// Required before entering the main app when the backend has no donor profile.
+class CreateDonorProfileScreen extends ConsumerStatefulWidget {
+  const CreateDonorProfileScreen({super.key, required this.onProfileCreated});
+
+  /// Called after the profile is created successfully (e.g. refresh session gate).
+  final Future<void> Function() onProfileCreated;
+
+  @override
+  ConsumerState<CreateDonorProfileScreen> createState() =>
+      _CreateDonorProfileScreenState();
+}
+
+class _CreateDonorProfileScreenState
+    extends ConsumerState<CreateDonorProfileScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _phone = TextEditingController();
+  final _address = TextEditingController();
+  final _city = TextEditingController();
+  final _country = TextEditingController();
+  final _organization = TextEditingController();
+
+  int _donorTypeDiscriminator = 1;
+  bool _submitting = false;
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    _address.dispose();
+    _city.dispose();
+    _country.dispose();
+    _organization.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    FocusScope.of(context).unfocus();
+    if (!(_formKey.currentState?.validate() ?? false)) {
+      return;
+    }
+    setState(() => _submitting = true);
+    final params = CreateDonorProfileParams(
+      donorTypeDiscriminator: _donorTypeDiscriminator,
+      phoneNumber: _phone.text.trim(),
+      address: _trimOrNull(_address.text),
+      city: _trimOrNull(_city.text),
+      country: _trimOrNull(_country.text),
+      organizationName: _trimOrNull(_organization.text),
+    );
+    final result =
+        await ref.read(createDonorProfileUseCaseProvider).call(params);
+    if (!mounted) {
+      return;
+    }
+    setState(() => _submitting = false);
+    if (result.isFailure) {
+      showAppSnackBar(
+        context,
+        result.failureOrNull?.message ?? 'Error',
+        kind: AppSnackKind.error,
+      );
+      return;
+    }
+    await widget.onProfileCreated();
+  }
+
+  String? _trimOrNull(String value) {
+    final t = value.trim();
+    return t.isEmpty ? null : t;
+  }
+
+  String? _validatePhone(AppLocalizations l10n, String? value) {
+    final v = value?.trim() ?? '';
+    if (v.isEmpty) {
+      return l10n.donorProfileValidationPhoneRequired;
+    }
+    if (v.length < 5) {
+      return l10n.donorProfileValidationPhoneMinLength;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    final radius = BorderRadius.circular(12);
+    final baseBorder = OutlineInputBorder(borderRadius: radius);
+    final errorBorder = OutlineInputBorder(
+      borderRadius: radius,
+      borderSide: BorderSide(color: scheme.error),
+    );
+
+    InputDecoration fieldDecoration({
+      required String label,
+      required Widget prefixIcon,
+    }) {
+      return InputDecoration(
+        labelText: label,
+        prefixIcon: prefixIcon,
+        filled: true,
+        fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
+        border: baseBorder,
+        enabledBorder: baseBorder,
+        focusedBorder: baseBorder.copyWith(
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
+        ),
+        errorBorder: errorBorder,
+        focusedErrorBorder: errorBorder,
+      );
+    }
+
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: AppBar(title: Text(l10n.donorProfileTitle)),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.donorProfileSubtitle,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    l10n.donorProfileDonorTypeLabel,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  SegmentedButton<int>(
+                    segments: [
+                      ButtonSegment<int>(
+                        value: 1,
+                        label: Text(l10n.donorProfileDonorTypeOption1),
+                      ),
+                      ButtonSegment<int>(
+                        value: 2,
+                        label: Text(l10n.donorProfileDonorTypeOption2),
+                      ),
+                    ],
+                    selected: {_donorTypeDiscriminator},
+                    onSelectionChanged: (Set<int> next) {
+                      setState(() {
+                        _donorTypeDiscriminator = next.first;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _phone,
+                    keyboardType: TextInputType.phone,
+                    textInputAction: TextInputAction.next,
+                    validator: (v) => _validatePhone(l10n, v),
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    decoration: fieldDecoration(
+                      label: l10n.donorProfilePhoneLabel,
+                      prefixIcon: Icon(
+                        Icons.phone_outlined,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _address,
+                    textInputAction: TextInputAction.next,
+                    decoration: fieldDecoration(
+                      label: l10n.donorProfileAddressLabel,
+                      prefixIcon: Icon(
+                        Icons.home_outlined,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _city,
+                    textInputAction: TextInputAction.next,
+                    decoration: fieldDecoration(
+                      label: l10n.donorProfileCityLabel,
+                      prefixIcon: Icon(
+                        Icons.location_city_outlined,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _country,
+                    textInputAction: TextInputAction.next,
+                    decoration: fieldDecoration(
+                      label: l10n.donorProfileCountryLabel,
+                      prefixIcon: Icon(
+                        Icons.flag_outlined,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _organization,
+                    textInputAction: TextInputAction.done,
+                    onFieldSubmitted: (_) {
+                      if (!_submitting) {
+                        _submit();
+                      }
+                    },
+                    decoration: fieldDecoration(
+                      label: l10n.donorProfileOrganizationLabel,
+                      prefixIcon: Icon(
+                        Icons.apartment_outlined,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  FilledButton(
+                    onPressed: _submitting ? null : _submit,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: _submitting
+                        ? SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: scheme.onPrimary,
+                            ),
+                          )
+                        : Text(l10n.donorProfileSubmitButton),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

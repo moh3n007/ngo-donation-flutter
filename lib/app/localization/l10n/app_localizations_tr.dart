@@ -92,4 +92,89 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authValidationFullNameRequired => 'Ad ve soyadınızı girin.';
+
+  @override
+  String get sessionGateRetry => 'Yeniden dene';
+
+  @override
+  String get navHome => 'Ana sayfa';
+
+  @override
+  String get navAidRequests => 'Talepler';
+
+  @override
+  String get navInventory => 'Envanter';
+
+  @override
+  String get navDonations => 'Bağışlar';
+
+  @override
+  String get navProfile => 'Profil';
+
+  @override
+  String get tabHomeTitle => 'Ana sayfa';
+
+  @override
+  String get tabHomeIntro =>
+      'Hoş geldiniz. Yardım taleplerini, envanteri ve bağışlarınızı aşağıdaki sekmelerden keşfedin.';
+
+  @override
+  String get tabAidRequestsTitle => 'Yardım talepleri';
+
+  @override
+  String get tabInventoryTitle => 'Envanter';
+
+  @override
+  String get tabDonationsTitle => 'Bağışlar';
+
+  @override
+  String get tabProfileTitle => 'Profil';
+
+  @override
+  String get tabPlaceholderBody =>
+      'Özellikler eklendikçe bu bölüm doldurulacaktır.';
+
+  @override
+  String get profileAccountEmailLabel => 'Oturum';
+
+  @override
+  String get donorProfileTitle => 'Bağışçı profiliniz';
+
+  @override
+  String get donorProfileSubtitle =>
+      'Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var. Bağışçı türü seçenekleri, iş etiketleri netleşene kadar arka uç sözleşmesine uygundur.';
+
+  @override
+  String get donorProfileDonorTypeLabel => 'Bağışçı türü';
+
+  @override
+  String get donorProfileDonorTypeOption1 => 'Tür 1 (eşlenmemiş)';
+
+  @override
+  String get donorProfileDonorTypeOption2 => 'Tür 2 (eşlenmemiş)';
+
+  @override
+  String get donorProfilePhoneLabel => 'Telefon';
+
+  @override
+  String get donorProfileAddressLabel => 'Adres (isteğe bağlı)';
+
+  @override
+  String get donorProfileCityLabel => 'Şehir (isteğe bağlı)';
+
+  @override
+  String get donorProfileCountryLabel => 'Ülke (isteğe bağlı)';
+
+  @override
+  String get donorProfileOrganizationLabel => 'Kuruluş (isteğe bağlı)';
+
+  @override
+  String get donorProfileSubmitButton => 'Kaydet ve devam et';
+
+  @override
+  String get donorProfileValidationPhoneRequired => 'Telefon numaranızı girin.';
+
+  @override
+  String get donorProfileValidationPhoneMinLength =>
+      'Geçerli bir telefon girin (en az 5 karakter).';
 }
