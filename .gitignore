@@ -1,3 +1,6 @@
+# Node (OpenAPI Generator CLI)
+node_modules/
+
 # Miscellaneous
 *.class
 *.log

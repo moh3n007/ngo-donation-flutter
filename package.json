@@ -1,0 +1,11 @@
+{
+  "name": "ngo-donation-app-tooling",
+  "private": true,
+  "devDependencies": {
+    "@openapitools/openapi-generator-cli": "^2.31.1"
+  },
+  "scripts": {
+    "generate:api": "openapi-generator-cli generate -i openapi/openapi.json -g dart-dio -o lib/generated/api_client --additional-properties=pubName=ngo_donation_api,pubVersion=0.0.1,serializationLibrary=json_serializable && node scripts/patch_generated_api_pubspec.js && npm run generate:api:build",
+    "generate:api:build": "cd lib/generated/api_client && dart pub get && dart run build_runner build --delete-conflicting-outputs"
+  }
+}
