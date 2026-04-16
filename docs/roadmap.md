@@ -193,6 +193,8 @@ Create scalable UI foundation.
 - error states
 - empty states
 
+**Documentation note:** All forms must use **client-side validation before any backend call**, localized error copy, and the patterns described in `docs/ui-ux-rules.md` (Forms). New screens should stay visually aligned with the **login / register** reference UI (theme colors, field decoration, snack bar feedback) — see `docs/ui-ux-rules.md` (Visual consistency).
+
 7.5 Image loading with:
 - placeholder
 - error fallback

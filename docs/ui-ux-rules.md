@@ -75,10 +75,37 @@ Rules:
 
 ## Forms
 
-- Validate input before submission
-- Show clear, inline error messages
-- Use proper input types (email keyboard, numeric keyboard, etc.)
-- Avoid unnecessarily long forms
+### Client-side validation (required)
+
+- **Every form must validate on the client before any request is sent to the backend.** Do not rely on the API as the first line of validation for required fields, formats, or length rules that the app can enforce locally.
+- Use Flutter’s **`Form`** with a **`GlobalKey<FormState>`**, **`TextFormField`** (or equivalent), and **`validator`** callbacks — not only `TextField` without validation.
+- Call **`_formKey.currentState?.validate()`** (or equivalent) in the submit handler; **only if validation passes** should the use case / repository run.
+- Prefer **`AutovalidateMode.onUserInteraction`** (or `onUserInteraction` after first submit) so users get timely feedback without guessing.
+- **All user-visible validation messages must be localized** (EN/TR via ARB), not hardcoded English strings.
+- Keep shared rules (e.g. minimum password length) in one place (constants + validators) so features stay consistent with auth.
+
+### Inline errors and inputs
+
+- Show clear, **inline** error text under fields when validation fails.
+- Use **theme-aligned** borders for normal, focused, and error states (see **Visual consistency** below).
+- Use proper input types (email keyboard, numeric keyboard, etc.).
+- Avoid unnecessarily long forms; split flows when needed.
+
+---
+
+## Visual consistency and reference UI
+
+New screens and reusable components should **match the established look and behavior** of the current app shell, not introduce a second design language.
+
+**Reference implementation:** the **login** and **register** flows under `lib/features/auth/presentation/`:
+
+- **Material 3** only; colors from **`Theme.of(context).colorScheme`** (no ad-hoc hex in feature widgets except where the design system already does so for a specific role, e.g. semantic snack bar colors).
+- **Outlined, filled** text fields with rounded corners, **prefix icons**, and distinct **focused** / **error** borders.
+- **Primary actions** as **`FilledButton`** with consistent padding and corner radius.
+- **Full-height aware** layouts: scroll views with **minimum height** constraints so content can center on large screens while still scrolling when the keyboard opens.
+- **Gradients / hero headers** are optional per screen, but **spacing, typography scale, card elevation, and corner radii** should feel the same family as auth unless a doc explicitly calls for a different pattern.
+
+**Feedback:** use the shared **`showAppSnackBar`** API (`lib/core/widgets/app_snackbar.dart`) with the appropriate **`AppSnackKind`** (error, info, warning, success) instead of raw **`SnackBar`** construction, so messaging stays colorful and consistent.
 
 ---
 
@@ -131,6 +158,7 @@ Every screen must implement all four states:
 - Show success messages when appropriate
 - Show error messages clearly
 - Never fail silently
+- Prefer typed, styled in-app notifications (**`showAppSnackBar`** with **`AppSnackKind`**) for transient feedback; keep **inline validation** on forms for field-level errors
 
 ---
 

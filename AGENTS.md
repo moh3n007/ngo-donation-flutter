@@ -232,6 +232,8 @@ The exact routes, modules, and feature boundaries must follow the referenced doc
 - Keep localization-ready strings out of widgets when possible.
 - Keep image loading resilient with placeholder and fallback handling.
 - Keep pagination handling consistent across list-based features.
+- **Forms:** validate all user input **on the client before any API call** (`Form` + validators + localized error copy). See `docs/ui-ux-rules.md`.
+- **UI consistency:** new screens and shared widgets should follow the same **Material 3 theme usage and interaction patterns** as the existing **login and register** flows (colors from `ColorScheme`, outlined filled fields, shared snack bar helper). See `docs/ui-ux-rules.md` (Visual consistency).
 
 ---
 
@@ -241,6 +243,8 @@ The exact routes, modules, and feature boundaries must follow the referenced doc
 - feature code mixed across unrelated folders
 - UI widgets calling API clients directly
 - business logic inside widgets
+- submitting forms **without** client-side validation when the backend will reject obvious invalid input
+- one-off visual styles that break consistency with the **auth** reference UI (hardcoded colors, mismatched radii/spacing) without a documented exception
 - duplicated DTO/domain mapping logic everywhere
 - manually maintained models that duplicate generated OpenAPI transport models without purpose
 - magical constants scattered across the codebase

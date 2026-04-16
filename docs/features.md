@@ -6,6 +6,8 @@ This document defines all features of the donor mobile application for v1.
 
 Each feature must follow Clean Architecture with feature-first structure as defined in `docs/architecture.md`.
 
+**UI and forms:** screens with user input must apply **client-side validation before backend calls** and stay visually consistent with the **login / register** patterns (theme, fields, feedback). See `docs/ui-ux-rules.md`.
+
 ---
 
 ## Feature list (v1)

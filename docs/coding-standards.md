@@ -26,6 +26,14 @@ For naming conventions, see `docs/folder-structure.md`. For layer responsibiliti
 
 ---
 
+## Forms (Flutter)
+
+- **Validate every form on the device before calling the backend** — see `docs/ui-ux-rules.md` (Forms) for the required pattern (`Form`, validators, localized messages).
+- Reuse the same **theme-driven** decoration and layout conventions as the **auth** login/register screens unless a feature doc specifies otherwise.
+- Do not submit raw `TextField` values without going through `FormState.validate()` (or an equivalent explicit validation step).
+
+---
+
 ## State management
 
 - Use Riverpod exclusively
