@@ -23,4 +23,12 @@ void main() {
     final pd = tryParseProblemDetails(r);
     expect(pd?.title, 'X');
   });
+
+  test('tryParseApiErrorUserMessage reads message key', () {
+    final r = Response<dynamic>(
+      requestOptions: RequestOptions(path: '/'),
+      data: <String, dynamic>{'message': 'Invalid email or password.'},
+    );
+    expect(tryParseApiErrorUserMessage(r), 'Invalid email or password.');
+  });
 }

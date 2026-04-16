@@ -35,6 +35,23 @@ void main() {
     expect(mapDioException(e), isA<UnauthorizedFailure>());
   });
 
+  test('401 JSON body with message maps to UnauthorizedFailure with that message', () {
+    final e = DioException(
+      requestOptions: RequestOptions(path: '/'),
+      response: Response(
+        requestOptions: RequestOptions(path: '/'),
+        statusCode: 401,
+        data: <String, dynamic>{
+          'message': 'Invalid email or password.',
+        },
+      ),
+      type: DioExceptionType.badResponse,
+      message: 'This exception was thrown because the response has a status code of 401',
+    );
+    final failure = mapDioException(e) as UnauthorizedFailure;
+    expect(failure.message, 'Invalid email or password.');
+  });
+
   test('503 maps to ServerFailure', () {
     final e = DioException(
       requestOptions: RequestOptions(path: '/'),

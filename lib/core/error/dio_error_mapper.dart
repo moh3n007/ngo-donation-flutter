@@ -32,7 +32,8 @@ Failure _fromBadResponse(DioException exception) {
   final response = exception.response;
   final pd = tryParseProblemDetails(response);
   final status = pd?.status ?? response?.statusCode;
-  final message = _messageFromProblemOrFallback(pd, exception);
+  final message = tryParseApiErrorUserMessage(response) ??
+      _messageFromProblemOrFallback(pd, exception);
 
   if (status == 401) {
     return UnauthorizedFailure(message: message);
