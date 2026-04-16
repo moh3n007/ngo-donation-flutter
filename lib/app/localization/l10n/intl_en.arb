@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "NGO Donation",
+  "@appTitle": {
+    "description": "Application title shown in the task switcher and where the OS displays an app name."
+  }
+}
