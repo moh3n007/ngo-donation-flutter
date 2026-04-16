@@ -35,13 +35,24 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get authTitle => 'Giriş';
+  String get authLoginHeadline => 'Tekrar hoş geldiniz';
 
   @override
-  String get authTabLogin => 'Giriş yap';
+  String get authLoginSubtitle =>
+      'Önem verdiğiniz yardım çalışmalarına bağış yapmaya devam edin.';
 
   @override
-  String get authTabRegister => 'Kayıt ol';
+  String get authRegisterHeadline => 'Bağışçı olarak katılın';
+
+  @override
+  String get authRegisterSubtitle =>
+      'Bağışlarınızı güvenle oluşturup takip etmek için hesap açın.';
+
+  @override
+  String get authNoAccountPrompt => 'Hesabınız yok mu?';
+
+  @override
+  String get authHasAccountPrompt => 'Zaten hesabınız var mı?';
 
   @override
   String get authLoginButton => 'Giriş yap';
@@ -64,4 +75,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get authLogoutTooltip => 'Çıkış yap';
+
+  @override
+  String get authValidationEmailRequired => 'E-posta adresinizi girin.';
+
+  @override
+  String get authValidationEmailInvalid => 'Geçerli bir e-posta adresi girin.';
+
+  @override
+  String get authValidationPasswordRequired => 'Şifrenizi girin.';
+
+  @override
+  String authValidationPasswordMinLength(int min) {
+    return 'Şifre en az $min karakter olmalıdır.';
+  }
+
+  @override
+  String get authValidationFullNameRequired => 'Ad ve soyadınızı girin.';
 }

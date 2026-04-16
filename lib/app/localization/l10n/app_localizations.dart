@@ -140,23 +140,41 @@ abstract class AppLocalizations {
   /// **'Request failed: {message}'**
   String healthCheckError(String message);
 
-  /// No description provided for @authTitle.
+  /// No description provided for @authLoginHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Sign in'**
-  String get authTitle;
+  /// **'Welcome back'**
+  String get authLoginHeadline;
 
-  /// No description provided for @authTabLogin.
+  /// No description provided for @authLoginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Login'**
-  String get authTabLogin;
+  /// **'Sign in to continue supporting causes you care about.'**
+  String get authLoginSubtitle;
 
-  /// No description provided for @authTabRegister.
+  /// No description provided for @authRegisterHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Register'**
-  String get authTabRegister;
+  /// **'Join as a donor'**
+  String get authRegisterHeadline;
+
+  /// No description provided for @authRegisterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account to make and track donations securely.'**
+  String get authRegisterSubtitle;
+
+  /// No description provided for @authNoAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get authNoAccountPrompt;
+
+  /// No description provided for @authHasAccountPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHasAccountPrompt;
 
   /// No description provided for @authLoginButton.
   ///
@@ -199,6 +217,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get authLogoutTooltip;
+
+  /// No description provided for @authValidationEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email.'**
+  String get authValidationEmailRequired;
+
+  /// No description provided for @authValidationEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get authValidationEmailInvalid;
+
+  /// No description provided for @authValidationPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get authValidationPasswordRequired;
+
+  /// No description provided for @authValidationPasswordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least {min} characters.'**
+  String authValidationPasswordMinLength(int min);
+
+  /// No description provided for @authValidationFullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name.'**
+  String get authValidationFullNameRequired;
 }
 
 class _AppLocalizationsDelegate

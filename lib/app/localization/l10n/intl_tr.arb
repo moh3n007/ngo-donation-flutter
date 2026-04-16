@@ -21,14 +21,29 @@
       }
     }
   },
-  "authTitle": "Giriş",
-  "authTabLogin": "Giriş yap",
-  "authTabRegister": "Kayıt ol",
+  "authLoginHeadline": "Tekrar hoş geldiniz",
+  "authLoginSubtitle": "Önem verdiğiniz yardım çalışmalarına bağış yapmaya devam edin.",
+  "authRegisterHeadline": "Bağışçı olarak katılın",
+  "authRegisterSubtitle": "Bağışlarınızı güvenle oluşturup takip etmek için hesap açın.",
+  "authNoAccountPrompt": "Hesabınız yok mu?",
+  "authHasAccountPrompt": "Zaten hesabınız var mı?",
   "authLoginButton": "Giriş yap",
   "authRegisterButton": "Hesap oluştur",
   "authFieldEmail": "E-posta",
   "authFieldPassword": "Şifre",
   "authFieldFullName": "Ad soyad",
   "authDonorOnlyHint": "Yalnızca bağışçı hesapları. Personel ve yönetici için ayrı uygulamalar kullanılır.",
-  "authLogoutTooltip": "Çıkış yap"
+  "authLogoutTooltip": "Çıkış yap",
+  "authValidationEmailRequired": "E-posta adresinizi girin.",
+  "authValidationEmailInvalid": "Geçerli bir e-posta adresi girin.",
+  "authValidationPasswordRequired": "Şifrenizi girin.",
+  "authValidationPasswordMinLength": "Şifre en az {min} karakter olmalıdır.",
+  "@authValidationPasswordMinLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authValidationFullNameRequired": "Ad ve soyadınızı girin."
 }

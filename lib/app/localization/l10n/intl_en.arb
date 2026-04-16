@@ -24,14 +24,29 @@
       }
     }
   },
-  "authTitle": "Sign in",
-  "authTabLogin": "Login",
-  "authTabRegister": "Register",
+  "authLoginHeadline": "Welcome back",
+  "authLoginSubtitle": "Sign in to continue supporting causes you care about.",
+  "authRegisterHeadline": "Join as a donor",
+  "authRegisterSubtitle": "Create your account to make and track donations securely.",
+  "authNoAccountPrompt": "Don't have an account?",
+  "authHasAccountPrompt": "Already have an account?",
   "authLoginButton": "Log in",
   "authRegisterButton": "Create account",
   "authFieldEmail": "Email",
   "authFieldPassword": "Password",
   "authFieldFullName": "Full name",
   "authDonorOnlyHint": "Donor accounts only. Staff and admin use separate apps.",
-  "authLogoutTooltip": "Log out"
+  "authLogoutTooltip": "Log out",
+  "authValidationEmailRequired": "Enter your email.",
+  "authValidationEmailInvalid": "Enter a valid email address.",
+  "authValidationPasswordRequired": "Enter your password.",
+  "authValidationPasswordMinLength": "Password must be at least {min} characters.",
+  "@authValidationPasswordMinLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "authValidationFullNameRequired": "Enter your full name."
 }

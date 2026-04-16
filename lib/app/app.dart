@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/auth/presentation/providers/auth_notifier.dart';
-import '../features/auth/presentation/screens/auth_flow_screen.dart';
+import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/session_splash_screen.dart';
 import '../features/auth/presentation/state/auth_state.dart';
 import 'home/home_screen.dart';
@@ -18,7 +18,7 @@ class NgoDonationApp extends ConsumerWidget {
 
     final Widget home = switch (phase) {
       AuthPhase.unknown => const SessionSplashScreen(),
-      AuthPhase.unauthenticated => const AuthFlowScreen(),
+      AuthPhase.unauthenticated => const LoginScreen(),
       AuthPhase.authenticated => const HomeScreen(),
     };
 

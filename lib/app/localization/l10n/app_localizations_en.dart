@@ -35,13 +35,24 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get authTitle => 'Sign in';
+  String get authLoginHeadline => 'Welcome back';
 
   @override
-  String get authTabLogin => 'Login';
+  String get authLoginSubtitle =>
+      'Sign in to continue supporting causes you care about.';
 
   @override
-  String get authTabRegister => 'Register';
+  String get authRegisterHeadline => 'Join as a donor';
+
+  @override
+  String get authRegisterSubtitle =>
+      'Create your account to make and track donations securely.';
+
+  @override
+  String get authNoAccountPrompt => 'Don\'t have an account?';
+
+  @override
+  String get authHasAccountPrompt => 'Already have an account?';
 
   @override
   String get authLoginButton => 'Log in';
@@ -64,4 +75,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLogoutTooltip => 'Log out';
+
+  @override
+  String get authValidationEmailRequired => 'Enter your email.';
+
+  @override
+  String get authValidationEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get authValidationPasswordRequired => 'Enter your password.';
+
+  @override
+  String authValidationPasswordMinLength(int min) {
+    return 'Password must be at least $min characters.';
+  }
+
+  @override
+  String get authValidationFullNameRequired => 'Enter your full name.';
 }
