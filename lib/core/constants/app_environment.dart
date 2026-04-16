@@ -5,10 +5,7 @@ import 'env_keys.dart';
 /// Example:
 /// `flutter run --dart-define=API_BASE_URL=https://api.example.com --dart-define=APP_ENV=dev`
 class AppEnvironment {
-  const AppEnvironment({
-    required this.apiBaseUrl,
-    required this.appEnv,
-  });
+  const AppEnvironment({required this.apiBaseUrl, required this.appEnv});
 
   /// Default is a non-production placeholder; override per deployment.
   static const String defaultApiBaseUrl = 'http://10.0.2.2:5049';

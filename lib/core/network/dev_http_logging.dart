@@ -12,10 +12,8 @@ void attachDevHttpLogging(Dio dio) {
       responseHeader: false,
       responseBody: true,
       error: true,
-      logPrint: (message) => developer.log(
-        message.toString(),
-        name: 'HttpClient',
-      ),
+      logPrint: (message) =>
+          developer.log(message.toString(), name: 'HttpClient'),
     ),
   );
 }

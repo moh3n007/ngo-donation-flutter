@@ -30,7 +30,9 @@ base class BaseApiService {
   }
 
   /// For endpoints whose generated contract allows a null body.
-  Future<T?> invokeDataOrNull<T>(Future<Response<T?>> Function() request) async {
+  Future<T?> invokeDataOrNull<T>(
+    Future<Response<T?>> Function() request,
+  ) async {
     try {
       final response = await request();
       return response.data;

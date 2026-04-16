@@ -8,10 +8,7 @@ void main() {
   test('tryParseProblemDetails reads JSON map', () {
     final r = Response<dynamic>(
       requestOptions: RequestOptions(path: '/'),
-      data: <String, dynamic>{
-        'title': 'T',
-        'status': 422,
-      },
+      data: <String, dynamic>{'title': 'T', 'status': 422},
     );
     final pd = tryParseProblemDetails(r);
     expect(pd?.title, 'T');
