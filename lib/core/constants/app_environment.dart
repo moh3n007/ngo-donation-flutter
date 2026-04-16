@@ -11,7 +11,7 @@ class AppEnvironment {
   });
 
   /// Default is a non-production placeholder; override per deployment.
-  static const String defaultApiBaseUrl = 'https://api.example.com';
+  static const String defaultApiBaseUrl = 'http://10.0.2.2:5049';
 
   static const String defaultAppEnv = 'dev';
 

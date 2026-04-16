@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'home/home_screen.dart';
 import 'localization/l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 
@@ -16,16 +17,7 @@ class NgoDonationApp extends StatelessWidget {
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: Builder(
-        builder: (context) {
-          final l10n = AppLocalizations.of(context)!;
-          return Scaffold(
-            body: Center(
-              child: Text(l10n.appTitle),
-            ),
-          );
-        },
-      ),
+      home: const HomeScreen(),
     );
   }
 }

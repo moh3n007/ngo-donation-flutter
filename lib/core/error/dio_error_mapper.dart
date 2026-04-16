@@ -12,7 +12,7 @@ Failure mapDioException(DioException exception) {
     case DioExceptionType.sendTimeout:
     case DioExceptionType.receiveTimeout:
     case DioExceptionType.connectionError:
-      return NetworkFailure(message: exception.message);
+      return NetworkFailure(message: _networkFailureMessage(exception.message));
     case DioExceptionType.badCertificate:
       return NetworkFailure(message: exception.message);
     case DioExceptionType.cancel:
@@ -44,6 +44,21 @@ Failure _fromBadResponse(DioException exception) {
     return ClientFailure(message: message, statusCode: status);
   }
   return UnknownFailure(message: message);
+}
+
+String _networkFailureMessage(String? dioMessage) {
+  final raw = dioMessage?.trim();
+  final base = (raw == null || raw.isEmpty) ? 'Network error' : raw;
+  final lower = base.toLowerCase();
+  if (lower.contains('connection refused') ||
+      lower.contains('failed host lookup') ||
+      lower.contains('network is unreachable')) {
+    return '$base\n\n'
+        'No server accepted the connection. Start the API (or fix the URL). '
+        'Use --dart-define=API_BASE_URL=https://host:port matching your backend. '
+        'From the Android emulator, use http://10.0.2.2:PORT instead of localhost.';
+  }
+  return base;
 }
 
 String? _messageFromProblemOrFallback(

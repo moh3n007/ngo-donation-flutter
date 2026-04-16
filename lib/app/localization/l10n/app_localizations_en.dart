@@ -10,4 +10,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appTitle => 'NGO Donation';
+
+  @override
+  String get healthCheckSectionTitle => 'Backend connectivity';
+
+  @override
+  String get healthCheckBaseUrlCaption =>
+      'Active API base URL (from dart-define or default):';
+
+  @override
+  String get healthCheckButton => 'Call GET /api/Health';
+
+  @override
+  String get healthCheckRunning => 'Calling…';
+
+  @override
+  String healthCheckSuccess(String status) {
+    return 'Server status: $status';
+  }
+
+  @override
+  String healthCheckError(String message) {
+    return 'Request failed: $message';
+  }
 }

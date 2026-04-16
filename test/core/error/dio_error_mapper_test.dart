@@ -12,6 +12,17 @@ void main() {
     expect(mapDioException(e), isA<NetworkFailure>());
   });
 
+  test('connection refused includes configuration hint', () {
+    final e = DioException(
+      requestOptions: RequestOptions(path: '/'),
+      message: 'Connection refused',
+      type: DioExceptionType.connectionError,
+    );
+    final f = mapDioException(e) as NetworkFailure;
+    expect(f.message, contains('10.0.2.2'));
+    expect(f.message, contains('API_BASE_URL'));
+  });
+
   test('401 maps to UnauthorizedFailure', () {
     final e = DioException(
       requestOptions: RequestOptions(path: '/'),

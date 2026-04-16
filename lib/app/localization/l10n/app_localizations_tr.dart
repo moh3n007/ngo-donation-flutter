@@ -10,4 +10,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appTitle => 'NGO Bağış';
+
+  @override
+  String get healthCheckSectionTitle => 'Sunucu bağlantısı';
+
+  @override
+  String get healthCheckBaseUrlCaption =>
+      'Kullanılan API taban adresi (dart-define veya varsayılan):';
+
+  @override
+  String get healthCheckButton => 'GET /api/Health çağır';
+
+  @override
+  String get healthCheckRunning => 'Çağrılıyor…';
+
+  @override
+  String healthCheckSuccess(String status) {
+    return 'Sunucu durumu: $status';
+  }
+
+  @override
+  String healthCheckError(String message) {
+    return 'İstek başarısız: $message';
+  }
 }

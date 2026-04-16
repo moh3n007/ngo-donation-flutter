@@ -1,4 +1,24 @@
 {
   "@@locale": "tr",
-  "appTitle": "NGO Bağış"
+  "appTitle": "NGO Bağış",
+  "healthCheckSectionTitle": "Sunucu bağlantısı",
+  "healthCheckBaseUrlCaption": "Kullanılan API taban adresi (dart-define veya varsayılan):",
+  "healthCheckButton": "GET /api/Health çağır",
+  "healthCheckRunning": "Çağrılıyor…",
+  "healthCheckSuccess": "Sunucu durumu: {status}",
+  "@healthCheckSuccess": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "healthCheckError": "İstek başarısız: {message}",
+  "@healthCheckError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  }
 }

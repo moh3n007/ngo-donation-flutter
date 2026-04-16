@@ -103,6 +103,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NGO Donation'**
   String get appTitle;
+
+  /// No description provided for @healthCheckSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backend connectivity'**
+  String get healthCheckSectionTitle;
+
+  /// No description provided for @healthCheckBaseUrlCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Active API base URL (from dart-define or default):'**
+  String get healthCheckBaseUrlCaption;
+
+  /// No description provided for @healthCheckButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Call GET /api/Health'**
+  String get healthCheckButton;
+
+  /// No description provided for @healthCheckRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling…'**
+  String get healthCheckRunning;
+
+  /// No description provided for @healthCheckSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Server status: {status}'**
+  String healthCheckSuccess(String status);
+
+  /// No description provided for @healthCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Request failed: {message}'**
+  String healthCheckError(String message);
 }
 
 class _AppLocalizationsDelegate
