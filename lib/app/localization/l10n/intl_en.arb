@@ -23,5 +23,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authTitle": "Sign in",
+  "authTabLogin": "Login",
+  "authTabRegister": "Register",
+  "authLoginButton": "Log in",
+  "authRegisterButton": "Create account",
+  "authFieldEmail": "Email",
+  "authFieldPassword": "Password",
+  "authFieldFullName": "Full name",
+  "authDonorOnlyHint": "Donor accounts only. Staff and admin use separate apps.",
+  "authLogoutTooltip": "Log out"
 }

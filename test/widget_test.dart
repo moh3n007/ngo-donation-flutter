@@ -6,11 +6,7 @@ import 'package:ngo_donation_app/app/app.dart';
 
 void main() {
   testWidgets('app builds', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(
-        child: NgoDonationApp(),
-      ),
-    );
+    await tester.pumpWidget(const ProviderScope(child: NgoDonationApp()));
     expect(find.byType(MaterialApp), findsOneWidget);
   });
 }

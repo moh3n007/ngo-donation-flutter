@@ -20,5 +20,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "authTitle": "Giriş",
+  "authTabLogin": "Giriş yap",
+  "authTabRegister": "Kayıt ol",
+  "authLoginButton": "Giriş yap",
+  "authRegisterButton": "Hesap oluştur",
+  "authFieldEmail": "E-posta",
+  "authFieldPassword": "Şifre",
+  "authFieldFullName": "Ad soyad",
+  "authDonorOnlyHint": "Yalnızca bağışçı hesapları. Personel ve yönetici için ayrı uygulamalar kullanılır.",
+  "authLogoutTooltip": "Çıkış yap"
 }

@@ -33,4 +33,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String healthCheckError(String message) {
     return 'Request failed: $message';
   }
+
+  @override
+  String get authTitle => 'Sign in';
+
+  @override
+  String get authTabLogin => 'Login';
+
+  @override
+  String get authTabRegister => 'Register';
+
+  @override
+  String get authLoginButton => 'Log in';
+
+  @override
+  String get authRegisterButton => 'Create account';
+
+  @override
+  String get authFieldEmail => 'Email';
+
+  @override
+  String get authFieldPassword => 'Password';
+
+  @override
+  String get authFieldFullName => 'Full name';
+
+  @override
+  String get authDonorOnlyHint =>
+      'Donor accounts only. Staff and admin use separate apps.';
+
+  @override
+  String get authLogoutTooltip => 'Log out';
 }

@@ -18,8 +18,9 @@ final class AuthTokenRefresher {
 
   /// Reads the stored refresh token, exchanges it for new tokens, and persists them.
   ///
+  /// Returns the response body (includes optional [AuthResponseDto.user]).
   /// Throws [Failure] subclasses on invalid refresh or transport errors.
-  Future<void> refreshAndPersist() async {
+  Future<AuthResponseDto> refreshAndPersist() async {
     final refresh = await _tokenStorage.readRefreshToken();
     if (refresh == null) {
       await _tokenStorage.clear();
@@ -37,6 +38,7 @@ final class AuthTokenRefresher {
       }
       final tokens = _tokensFromAuthResponse(data);
       await _tokenStorage.write(tokens);
+      return data;
     } on DioException catch (e) {
       final status = e.response?.statusCode;
       if (status == 401 || status == 403) {

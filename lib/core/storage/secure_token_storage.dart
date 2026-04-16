@@ -6,6 +6,7 @@ abstract final class SecureTokenKeys {
   static const refreshToken = 'ngo_refresh_token';
   static const accessExpiresAtUtc = 'ngo_access_expires_at_utc';
   static const refreshExpiresAtUtc = 'ngo_refresh_expires_at_utc';
+  static const cachedAuthUserJson = 'ngo_cached_auth_user_json';
 }
 
 /// In-memory representation of tokens loaded from secure storage.
@@ -80,6 +81,16 @@ final class SecureTokenStorage {
     await _storage.delete(key: SecureTokenKeys.refreshToken);
     await _storage.delete(key: SecureTokenKeys.accessExpiresAtUtc);
     await _storage.delete(key: SecureTokenKeys.refreshExpiresAtUtc);
+    await _storage.delete(key: SecureTokenKeys.cachedAuthUserJson);
+  }
+
+  /// Cached domain user JSON for session restore (no passwords; tokens are separate).
+  Future<void> writeCachedAuthUserJson(String json) async {
+    await _storage.write(key: SecureTokenKeys.cachedAuthUserJson, value: json);
+  }
+
+  Future<String?> readCachedAuthUserJson() async {
+    return _storage.read(key: SecureTokenKeys.cachedAuthUserJson);
   }
 
   String? _encodeDate(DateTime? value) {

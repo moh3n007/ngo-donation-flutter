@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:ngo_donation_api/ngo_donation_api.dart';
 
 import '../auth_paths.dart';
 import '../auth_token_refresher.dart';
@@ -15,7 +16,7 @@ final class RefreshTokenInterceptor extends Interceptor {
   final Dio _dio;
   final AuthTokenRefresher _refresher;
 
-  Future<void>? _inFlightRefresh;
+  Future<AuthResponseDto>? _inFlightRefresh;
 
   @override
   Future<void> onError(

@@ -139,6 +139,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request failed: {message}'**
   String healthCheckError(String message);
+
+  /// No description provided for @authTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authTitle;
+
+  /// No description provided for @authTabLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get authTabLogin;
+
+  /// No description provided for @authTabRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get authTabRegister;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLoginButton;
+
+  /// No description provided for @authRegisterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authRegisterButton;
+
+  /// No description provided for @authFieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authFieldEmail;
+
+  /// No description provided for @authFieldPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authFieldPassword;
+
+  /// No description provided for @authFieldFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get authFieldFullName;
+
+  /// No description provided for @authDonorOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor accounts only. Staff and admin use separate apps.'**
+  String get authDonorOnlyHint;
+
+  /// No description provided for @authLogoutTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get authLogoutTooltip;
 }
 
 class _AppLocalizationsDelegate

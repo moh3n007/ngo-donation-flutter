@@ -33,4 +33,35 @@ class AppLocalizationsTr extends AppLocalizations {
   String healthCheckError(String message) {
     return 'İstek başarısız: $message';
   }
+
+  @override
+  String get authTitle => 'Giriş';
+
+  @override
+  String get authTabLogin => 'Giriş yap';
+
+  @override
+  String get authTabRegister => 'Kayıt ol';
+
+  @override
+  String get authLoginButton => 'Giriş yap';
+
+  @override
+  String get authRegisterButton => 'Hesap oluştur';
+
+  @override
+  String get authFieldEmail => 'E-posta';
+
+  @override
+  String get authFieldPassword => 'Şifre';
+
+  @override
+  String get authFieldFullName => 'Ad soyad';
+
+  @override
+  String get authDonorOnlyHint =>
+      'Yalnızca bağışçı hesapları. Personel ve yönetici için ayrı uygulamalar kullanılır.';
+
+  @override
+  String get authLogoutTooltip => 'Çıkış yap';
 }
