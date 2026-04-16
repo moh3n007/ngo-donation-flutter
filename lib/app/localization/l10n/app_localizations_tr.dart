@@ -138,6 +138,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileAccountEmailLabel => 'Oturum';
 
   @override
+  String get profileSectionAccount => 'Hesap';
+
+  @override
+  String get profileSectionPreferences => 'Tercihler';
+
+  @override
+  String get profileTileTheme => 'Tema';
+
+  @override
+  String get profileTileLanguage => 'Dil';
+
+  @override
+  String get profileThemeSystem => 'Sistem varsayılanı';
+
+  @override
+  String get profileThemeLight => 'Açık';
+
+  @override
+  String get profileThemeDark => 'Koyu';
+
+  @override
+  String get profileLanguageSystem => 'Sistem varsayılanı';
+
+  @override
+  String get profileLanguageEnglish => 'İngilizce';
+
+  @override
+  String get profileLanguageTurkish => 'Türkçe';
+
+  @override
+  String get profileBottomSheetChooseTheme => 'Tema';
+
+  @override
+  String get profileBottomSheetChooseLanguage => 'Dil';
+
+  @override
+  String get profileNameFallback => 'Bağışçı';
+
+  @override
+  String get profileSignOutSubtitle =>
+      'Bu cihazdaki bağışçı oturumunuzu kapatın.';
+
+  @override
   String get donorProfileTitle => 'Bağışçı profiliniz';
 
   @override

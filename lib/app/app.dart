@@ -5,6 +5,8 @@ import '../features/donor_profile/presentation/screens/create_donor_profile_scre
 import 'localization/l10n/app_localizations.dart';
 import 'session/app_session_notifier.dart';
 import 'session/app_session_phase.dart';
+import 'settings/locale_preference_notifier.dart';
+import 'settings/theme_mode_notifier.dart';
 import 'shell/main_shell_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/auth_flow_shell.dart';
@@ -61,7 +63,8 @@ class _NgoDonationAppState extends ConsumerState<NgoDonationApp> {
     return MaterialApp(
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeModeProvider),
+      locale: ref.watch(localePreferenceProvider),
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,

@@ -332,6 +332,90 @@ abstract class AppLocalizations {
   /// **'Signed in as'**
   String get profileAccountEmailLabel;
 
+  /// No description provided for @profileSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profileSectionAccount;
+
+  /// No description provided for @profileSectionPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get profileSectionPreferences;
+
+  /// No description provided for @profileTileTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get profileTileTheme;
+
+  /// No description provided for @profileTileLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileTileLanguage;
+
+  /// No description provided for @profileThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get profileThemeSystem;
+
+  /// No description provided for @profileThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profileThemeLight;
+
+  /// No description provided for @profileThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profileThemeDark;
+
+  /// No description provided for @profileLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get profileLanguageSystem;
+
+  /// No description provided for @profileLanguageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get profileLanguageEnglish;
+
+  /// No description provided for @profileLanguageTurkish.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkish'**
+  String get profileLanguageTurkish;
+
+  /// No description provided for @profileBottomSheetChooseTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get profileBottomSheetChooseTheme;
+
+  /// No description provided for @profileBottomSheetChooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profileBottomSheetChooseLanguage;
+
+  /// No description provided for @profileNameFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor'**
+  String get profileNameFallback;
+
+  /// No description provided for @profileSignOutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of your donor account on this device.'**
+  String get profileSignOutSubtitle;
+
   /// No description provided for @donorProfileTitle.
   ///
   /// In en, this message translates to:

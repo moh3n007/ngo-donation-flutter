@@ -19,6 +19,7 @@ dependencies:
   json_annotation: ^4.9.0
   ngo_donation_api:
     path: lib/generated/api_client
+  shared_preferences: ^2.5.5
 
 dev_dependencies:
   flutter_test:

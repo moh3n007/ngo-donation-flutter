@@ -138,6 +138,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileAccountEmailLabel => 'Signed in as';
 
   @override
+  String get profileSectionAccount => 'Account';
+
+  @override
+  String get profileSectionPreferences => 'Preferences';
+
+  @override
+  String get profileTileTheme => 'Theme';
+
+  @override
+  String get profileTileLanguage => 'Language';
+
+  @override
+  String get profileThemeSystem => 'System default';
+
+  @override
+  String get profileThemeLight => 'Light';
+
+  @override
+  String get profileThemeDark => 'Dark';
+
+  @override
+  String get profileLanguageSystem => 'System default';
+
+  @override
+  String get profileLanguageEnglish => 'English';
+
+  @override
+  String get profileLanguageTurkish => 'Turkish';
+
+  @override
+  String get profileBottomSheetChooseTheme => 'Theme';
+
+  @override
+  String get profileBottomSheetChooseLanguage => 'Language';
+
+  @override
+  String get profileNameFallback => 'Donor';
+
+  @override
+  String get profileSignOutSubtitle =>
+      'Sign out of your donor account on this device.';
+
+  @override
   String get donorProfileTitle => 'Your donor profile';
 
   @override
