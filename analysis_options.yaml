@@ -4,4 +4,5 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
-    - "lib/generated/**"
+    # OpenAPI package only (see docs/openapi-regeneration.md)
+    - "lib/generated/api_client/**"

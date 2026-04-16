@@ -22,6 +22,9 @@ class AppEnvironment {
 
   bool get isProduction => appEnv == 'prod';
 
+  /// When true, the shared [Dio] logs requests/responses (dev/staging; off in prod).
+  bool get enableHttpLogging => !isProduction;
+
   /// Reads compile-time defines. Tests can use [AppEnvironment.test] instead.
   factory AppEnvironment.fromDefine() {
     return const AppEnvironment(

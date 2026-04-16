@@ -35,4 +35,23 @@ void main() {
     );
     expect(mapDioException(e), isA<ServerFailure>());
   });
+
+  test('ProblemDetails JSON body maps title and detail into message', () {
+    final e = DioException(
+      requestOptions: RequestOptions(path: '/'),
+      response: Response(
+        requestOptions: RequestOptions(path: '/'),
+        statusCode: 400,
+        data: <String, dynamic>{
+          'title': 'Validation',
+          'detail': 'Invalid email',
+          'status': 400,
+        },
+      ),
+      type: DioExceptionType.badResponse,
+    );
+    final failure = mapDioException(e);
+    expect(failure, isA<ClientFailure>());
+    expect(failure.message, 'Validation: Invalid email');
+  });
 }
