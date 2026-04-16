@@ -4,32 +4,25 @@
 
 This document defines how navigation works across the application.
 
-The app must follow a **clear, predictable, and guarded navigation flow**.
-
-Navigation must respect:
-
-- authentication state
-- donor profile completion
-- feature boundaries
+The app must follow a **clear, predictable, and guarded navigation flow** that respects authentication state, donor profile completion, and feature boundaries.
 
 ---
 
-## High-Level Flow
+## High-level flow
 
-The app flow is divided into 3 main stages:
+The app flow is divided into three stages:
 
-1. Splash / Session Restore
-2. Authentication Flow
-3. Main App (Bottom Navigation)
+1. **Splash / Session Restore** — decide where to navigate
+2. **Authentication Flow** — login or register
+3. **Main App** — bottom navigation with feature tabs
 
 ---
 
-## 1. Splash Flow
+## 1. Splash flow
 
 ### Purpose
 
-- restore session
-- decide where to navigate
+Restore session and determine initial route.
 
 ### Flow
 
@@ -40,15 +33,12 @@ The app flow is divided into 3 main stages:
 
 - No tokens → go to Auth Flow
 - Tokens exist → attempt session restore
-
-### After Restore
-
-- If restore fails → Auth Flow
-- If restore succeeds → check donor profile
+  - Restore succeeds → check donor profile
+  - Restore fails → go to Auth Flow
 
 ---
 
-## 2. Authentication Flow
+## 2. Authentication flow
 
 ### Screens
 
@@ -57,23 +47,23 @@ The app flow is divided into 3 main stages:
 
 ### Rules
 
-- user can switch between login/register
-- no access to main app from here
-- after success → go to profile check
+- User can switch between login and register
+- No access to the main app from this flow
+- After successful auth → proceed to profile check
 
 ---
 
-## 3. Donor Profile Flow
+## 3. Donor profile flow
 
 ### Purpose
 
-Ensure donor profile is completed.
+Ensure the donor profile is completed before accessing the main app.
 
 ### Flow
 
 1. Call GetDonorProfile
-2. If profile exists → go to Main App
-3. If profile missing → force profile creation
+2. Profile exists → go to Main App
+3. Profile missing → force profile creation
 
 ### Screens
 
@@ -82,102 +72,45 @@ Ensure donor profile is completed.
 
 ### Rules
 
-- user cannot skip this step
-- block navigation to main app until completed
+- User cannot skip this step
+- Navigation to the main app is blocked until the profile is completed
 
 ---
 
-## 4. Main App Shell
+## 4. Main app shell
 
 ### Structure
 
-Bottom Navigation with 5 tabs:
+Bottom navigation with 5 tabs:
 
-- Home
-- Aid Requests
-- Inventory
-- Donations
-- Profile
+- **Home** — entry point, may show summary, quick actions, notifications preview
+- **Aid Requests** — list with optional search/filter
+- **Inventory** — list with search, filtering, and item detail navigation
+- **Donations** — list with navigation to donation detail and create donation
+- **Profile** — user information, edit profile, settings (theme, language, logout)
 
----
+### Tab behavior
 
-## Navigation Rules
-
-- switching tabs should preserve state
-- each tab has its own navigation stack
-- back button should behave naturally per tab
+- Switching tabs should preserve state
+- Each tab has its own navigation stack
+- Back button pops within the current tab
 
 ---
 
-## Tab Details
+## Sub-flows
 
-### Home
+### Donation flow
 
-- entry point after login
-- may show summary, quick actions, notifications preview
-
----
-
-### Aid Requests
-
-- list of aid requests
-- optional search/filter
-
----
-
-### Inventory
-
-- list of items
-- search and filtering
-- item detail navigation
-
----
-
-### Donations
-
-- list of user donations
-- navigate to:
-  - donation detail
-  - create donation
-
----
-
-### Profile
-
-- user information
-- edit profile
-- settings (theme, language, logout)
-
----
-
-## Sub-Flows
-
-### Donation Flow
-
-From:
-
-- Inventory
-- Donations tab
-- Home (optional)
-
-Flow:
+Entry points: Inventory tab, Donations tab, Home (optional)
 
 1. Start donation
 2. Fill form
 3. Submit
-4. Navigate to success / list
+4. Navigate to success or donation list
 
----
+### Notification flow
 
-### Notification Flow
-
-Access from:
-
-- Home
-- AppBar
-- Profile
-
-Flow:
+Entry points: Home, AppBar, Profile
 
 1. Open notifications list
 2. View details (if needed)
@@ -185,110 +118,55 @@ Flow:
 
 ---
 
-## Route Guarding
+## Route guarding
 
-### Rule 1: Authentication
+### Rule 1 — Authentication required
 
-If user is NOT authenticated:
+If the user is NOT authenticated, block all routes except login and register.
 
-- block all routes except:
-  - login
-  - register
+### Rule 2 — Profile completion required
 
----
+If the profile is NOT completed, block all routes except profile creation.
 
-### Rule 2: Profile Completion
+### Rule 3 — Session validity
 
-If profile NOT completed:
-
-- block all routes except:
-  - profile creation
+If the session becomes invalid, redirect to login and clear the navigation stack.
 
 ---
 
-### Rule 3: Valid Session
+## Back navigation (Android)
 
-If session becomes invalid:
-
-- redirect to login
-- clear navigation stack
+- Inside a tab → pop the current screen
+- At the root of a tab → switch to previous tab or exit app
 
 ---
 
-## Navigation Stack Rules
+## Implementation rules
 
-- avoid deep nested stacks
-- keep flows simple
-- pop back correctly
-- do not duplicate routes unnecessarily
-
----
-
-## Back Navigation Behavior
-
-### Android Back Button
-
-- inside tab → pop current screen
-- at root of tab → switch to previous tab OR exit app
+- Centralize all routes in `router.dart` inside `app/`
+- Do not hardcode navigation paths across widgets
+- Use named routes or structured routing
 
 ---
 
-## Deep Linking (Future)
+## Error navigation
 
-Not required for v1.
-
-Do not implement deep linking.
-
----
-
-## Navigation Implementation Rules
-
-- centralize routes in router.dart
-- do not hardcode navigation everywhere
-- use named routes or structured routing
+- Unauthorized → redirect to login
+- Session expired → redirect to login
+- Critical failure → show error screen
 
 ---
 
-## Error Navigation
+## What to avoid
 
-### Cases
-
-- unauthorized → go to login
-- session expired → go to login
-- critical failure → show error screen
-
----
-
-## UX Expectations
-
-- navigation must be smooth
-- no unexpected jumps
-- clear user flow
-- no dead ends
+- Skipping auth or profile enforcement checks
+- Multiple uncontrolled navigation sources
+- Deep nesting of routes
+- Inconsistent back behavior across tabs
+- Dead-end screens with no way back
 
 ---
 
-## What to Avoid
+## Deep linking
 
-- skipping auth checks
-- skipping profile enforcement
-- multiple navigation sources without control
-- deep nesting of routes
-- inconsistent back behavior
-
----
-
-## Summary
-
-Navigation must be:
-
-- predictable
-- controlled
-- guarded
-- simple
-
-The user should always understand:
-
-- where they are
-- how they got there
-- how to go back
+Not required for v1. Do not implement.

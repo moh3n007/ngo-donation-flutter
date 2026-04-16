@@ -2,250 +2,108 @@
 
 ## Overview
 
-This document defines coding standards for the project.
+This document defines Dart and Flutter coding standards for the project.
 
-The goal is to ensure:
-
-- consistency
-- readability
-- maintainability
-- scalability
-
-All code must follow these rules.
+For naming conventions, see `docs/folder-structure.md`. For layer responsibilities and dependency rules, see `docs/architecture.md`.
 
 ---
 
-## General Principles
+## General principles
 
-- write clean and simple code
-- avoid unnecessary complexity
-- prefer readability over cleverness
-- follow single responsibility principle
-- keep files small and focused
-
----
-
-## Naming Conventions
-
-### Files
-
-- use snake_case
-
-Examples:
-
-- donation_repository_impl.dart
-- get_donations_usecase.dart
-- donation_screen.dart
-
----
-
-### Classes
-
-- use PascalCase
-
-Examples:
-
-- DonationRepository
-- GetDonationsUseCase
-- DonationScreen
-
----
-
-### Variables
-
-- use camelCase
-
----
-
-### Constants
-
-- use camelCase or lowerCamelCase
-- group constants logically
-
----
-
-## File Structure Rules
-
-- one main class per file
-- avoid multiple unrelated classes in one file
-- keep files short and focused
-
----
-
-## Layer Rules
-
-### Presentation Layer
-
-- no business logic
-- no API calls
-- use providers to access use cases
-
----
-
-### Domain Layer
-
-- pure Dart only
-- no Flutter imports
-- no external dependencies
-- contains:
-  - entities
-  - repositories (interfaces)
-  - use cases
-
----
-
-### Data Layer
-
-- handles API and data mapping
-- contains:
-  - datasources
-  - DTOs
-  - mappers
-  - repository implementations
+- Write clean and simple code
+- Prefer readability over cleverness
+- Follow the single responsibility principle
+- Keep files small and focused — one main class per file
 
 ---
 
 ## Widgets
 
-### Rules
-
-- keep widgets small
-- split large widgets into smaller ones
-- avoid deeply nested widget trees
-- use const constructors when possible
+- Keep widgets small and composable
+- Split large widgets into smaller ones
+- Avoid deeply nested widget trees
+- Use `const` constructors when possible
 
 ---
 
-## State Management
+## State management
 
-### Rules
-
-- use Riverpod
-- do not store business logic inside widgets
-- keep state minimal and clear
+- Use Riverpod exclusively
+- Never store business logic inside widgets
+- Keep state minimal and clear
 
 ---
 
-## Use Cases
+## Use cases
 
-### Rules
-
-- one use case = one responsibility
-- no UI logic inside use cases
-- no API logic inside use cases
-- return domain models only
+- One use case per file, single responsibility
+- No UI logic inside use cases
+- No API logic inside use cases
+- Must return domain models only
 
 ---
 
-## Repositories
+## Error handling
 
-### Rules
-
-- defined in domain
-- implemented in data layer
-- hide implementation details
+- Handle errors at the repository level
+- Convert API errors into domain failures
+- UI must show user-friendly messages, never raw API errors
 
 ---
 
-## Error Handling
+## Async code
 
-### Rules
-
-- handle errors at repository level
-- convert to domain failures
-- UI must show user-friendly messages
+- Always use `async`/`await`
+- Avoid unhandled futures
+- Handle loading states properly in providers
 
 ---
 
-## Async Code
+## Null safety
 
-### Rules
-
-- always use async/await
-- avoid unhandled futures
-- handle loading states properly
+- Avoid nullable types when possible
+- Validate inputs early
+- Use the `required` keyword for mandatory parameters
 
 ---
 
-## Null Safety
+## Code duplication
 
-### Rules
-
-- avoid nullable types when possible
-- validate inputs
-- use required keyword where needed
-
----
-
-## Code Duplication
-
-### Rules
-
-- avoid duplicate logic
-- extract reusable components
-- use shared utilities in core/
+- Extract reusable components into `core/`
+- Avoid duplicating mapping or transformation logic
+- Prefer shared utilities over copy-pasted code
 
 ---
 
 ## Comments
 
-### Rules
-
-- write comments only when needed
-- explain WHY, not WHAT
-- avoid obvious comments
+- Write comments only to explain WHY, not WHAT
+- Avoid obvious or redundant comments
 
 ---
 
 ## Formatting
 
-### Rules
-
-- use standard Dart formatting
-- keep consistent indentation
-- avoid long lines
-
----
-
-## Testing
-
-### Rules
-
-- write testable code
-- avoid tightly coupled logic
-- separate concerns clearly
+- Use standard Dart formatting (`dart format`)
+- Keep consistent indentation
+- Avoid excessively long lines
 
 ---
 
 ## Logging
 
-### Rules
-
-- log only useful information
-- do not log sensitive data
-- disable heavy logs in production
+- Log only useful information
+- Never log sensitive data (tokens, passwords)
+- Disable heavy logging in production builds
 
 ---
 
-## What to Avoid
+## What to avoid
 
-- large classes with multiple responsibilities
-- business logic in UI
+- Large classes with multiple responsibilities
+- Business logic in UI
 - API calls inside widgets
-- duplicated code
-- unclear naming
-- unused code
-- deep nesting
-
----
-
-## Summary
-
-Code must be:
-
-- clean
-- consistent
-- modular
-- easy to understand
-
-Every file and function must have a clear purpose.
+- Duplicated code across features
+- Unclear or abbreviated naming
+- Unused code left in the codebase
+- Deep nesting without extraction

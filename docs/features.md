@@ -2,21 +2,13 @@
 
 ## Overview
 
-This document defines all features of the donor mobile application for version 1 (v1).
+This document defines all features of the donor mobile application for v1.
 
-Each feature must follow:
-
-- Clean Architecture
-- feature-first structure
-- strict separation of layers
-
-No feature should violate donor-only boundaries.
+Each feature must follow Clean Architecture with feature-first structure as defined in `docs/architecture.md`.
 
 ---
 
-## Feature List (v1)
-
-The application consists of the following features:
+## Feature list (v1)
 
 1. Auth
 2. Donor Profile
@@ -29,243 +21,122 @@ The application consists of the following features:
 
 ---
 
-# 1. Auth Feature
+# 1. Auth
 
-## Purpose
+**Purpose:** Handle user authentication.
 
-Handle user authentication.
+**Scope:** register, login, refresh token, logout, session restore
 
-## Scope
+**Use cases:** RegisterUser, LoginUser, RefreshSession, LogoutUser, RestoreSession
 
-- register
-- login
-- refresh token
-- logout
-- session restore
-
-## Use Cases
-
-- RegisterUser
-- LoginUser
-- RefreshSession
-- LogoutUser
-- RestoreSession
-
-## Notes
-
-- everything requires authentication
-- no guest mode
-- tokens must be securely stored
+**Notes:**
+- Everything requires authentication — no guest mode
+- Tokens must be stored securely
 
 ---
 
-# 2. Donor Profile Feature
+# 2. Donor Profile
 
-## Purpose
+**Purpose:** Manage donor identity.
 
-Manage donor identity.
+**Scope:** create donor profile, fetch profile, update profile
 
-## Scope
+**Use cases:** CreateDonorProfile, GetDonorProfile, UpdateDonorProfile
 
-- create donor profile
-- fetch profile
-- update profile
-
-## Use Cases
-
-- CreateDonorProfile
-- GetDonorProfile
-- UpdateDonorProfile
-
-## Rules
-
-- must be completed after authentication
-- user cannot access main app without it
+**Rules:**
+- Must be completed immediately after authentication
+- User cannot access the main app without a completed profile
 
 ---
 
-# 3. App Shell Feature
+# 3. App Shell
 
-## Purpose
+**Purpose:** Provide main app structure and navigation.
 
-Provide main app structure and navigation.
+**Scope:** splash screen, auth flow routing, bottom navigation
 
-## Scope
-
-- splash screen
-- auth flow routing
-- bottom navigation
-
-## Main Sections
-
-- Home
-- Aid Requests
-- Inventory
-- Donations
-- Profile
+**Main sections:** Home, Aid Requests, Inventory, Donations, Profile
 
 ---
 
-# 4. Aid Requests Feature
+# 4. Aid Requests
 
-## Purpose
+**Purpose:** Display existing aid requests for donor motivation.
 
-Display existing aid requests.
+**Scope:** list aid requests, search/filter
 
-## Scope
+**Use cases:** GetAidRequests
 
-- list aid requests
-- search/filter aid requests
-
-## Use Cases
-
-- GetAidRequests
-
-## Notes
-
-- read-only feature
-- used for donor motivation
-- no create/update/delete
+**Notes:**
+- Read-only feature — no create/update/delete
+- Exists to help donors understand current needs
 
 ---
 
-# 5. Inventory Feature
+# 5. Inventory
 
-## Purpose
+**Purpose:** Allow donors to explore available items.
 
-Allow users to explore available items.
+**Scope:** list items, search, filter, view item details
 
-## Scope
+**Use cases:** GetInventoryList, GetInventoryDetails
 
-- list inventory items
-- search inventory
-- filter inventory
-- view item details
-
-## Use Cases
-
-- GetInventoryList
-- GetInventoryDetails
-
-## Notes
-
-- read-only
-- used for in-kind donation
+**Notes:**
+- Read-only — used to support in-kind donation selection
 
 ---
 
-# 6. Donation Feature
+# 6. Donation
 
-## Purpose
+**Purpose:** Enable donation creation and tracking.
 
-Enable donation creation and tracking.
+**Scope:** create donation, list donations, view details, delete donation (if allowed)
 
-## Scope
+**Types:** cash donation, in-kind donation
 
-- create donation
-- list donations
-- view donation details
-- delete donation (if allowed)
+**Use cases:** CreateDonation, GetDonations, GetDonationDetails, DeleteDonation, DonationsSummary
 
-## Types
-
-- cash donation
-- in-kind donation
-
-## Use Cases
-
-- CreateDonation
-- GetDonations
-- GetDonationDetails
-- DeleteDonation
-- DonationsSummary
-
-## Rules
-
-- deletion only allowed when backend permits (e.g. pending)
-- backend is source of truth
+**Rules:**
+- Deletion only allowed when backend permits (e.g. pending status)
+- Backend is the source of truth for all donation rules
 
 ---
 
-# 7. Notifications Feature
+# 7. Notifications
 
-## Purpose
+**Purpose:** Provide in-app notifications.
 
-Provide in-app notifications.
+**Scope:** list notifications, view details, mark as read
 
-## Scope
+**Use cases:** GetNotifications, GetNotificationDetails, MarkNotificationAsRead
 
-- list notifications
-- view notification details
-- mark as read
-
-## Use Cases
-
-- GetNotifications
-- GetNotificationDetails
-- MarkNotificationAsRead
-
-## Notes
-
-- polling-based updates
-- no push notifications
+**Notes:**
+- Polling-based updates — no push notifications in v1
 
 ---
 
-# 8. Settings / Profile Feature
+# 8. Settings / Profile
 
-## Purpose
+**Purpose:** Allow user to manage preferences and account.
 
-Allow user to manage preferences.
-
-## Scope
-
-- view profile
-- update profile
-- change language
-- change theme
-- logout
+**Scope:** view profile, update profile, change language, change theme, logout
 
 ---
 
-## Feature Relationships
+## Feature relationships
 
 - Auth → required for all features
-- Donor Profile → required before App Shell
-- Donation depends on:
-  - Inventory (for in-kind)
-  - Auth
+- Donor Profile → required before App Shell access
+- Donation depends on Inventory (for in-kind) and Auth
 - Notifications depend on Auth
-
----
-
-## Feature Rules
-
-- each feature must be isolated
-- no shared business logic across features unless placed in core
-- each feature must have:
-  - domain layer
-  - data layer
-  - presentation layer
 
 ---
 
 ## What NOT to build
 
-Do not implement:
-
-- staff features
-- admin features
-- aid request management
-- inventory management
-- push notifications
-- uploads
-- offline sync
-
----
-
-## Summary
-
-This feature set defines the full v1 scope of the application.
-
-Cursor must implement features one by one, following the roadmap and architecture.
+- Staff or admin features
+- Aid request management (create/edit/delete)
+- Inventory management (create/edit/delete)
+- Push notifications
+- File/image uploads
+- Offline sync

@@ -2,31 +2,17 @@
 
 ## Overview
 
-This document defines the UI and UX rules for the donor mobile application.
+This document defines UI and UX rules for the donor mobile application.
 
-The goal is to ensure:
-
-- consistency
-- simplicity
-- scalability
-- accessibility
-- a clean donor-friendly experience
+For navigation structure and route guards, see `docs/navigation-flow.md`. For theme and localization tooling, see `docs/tech-stack.md`.
 
 ---
 
-## Design Principles
+## Design principles
 
-The UI must feel:
-
-- simple
-- clean
-- calm
-- trustworthy
-- structured
-- easy to understand
+The UI must feel simple, clean, calm, trustworthy, and easy to understand.
 
 Avoid:
-
 - cluttered layouts
 - overly complex interactions
 - unnecessary animations
@@ -34,297 +20,175 @@ Avoid:
 
 ---
 
-## Design System
+## Design system
 
-### Material 3 (required)
-
-- use Flutter Material 3
-- follow Material guidelines
-- do not mix different design systems
+Use Flutter Material 3 exclusively. Do not mix different design systems.
 
 ---
 
 ## Theme
 
-### Required
+Light and dark themes are both required.
 
-- light theme
-- dark theme
-
-### Rules
-
-- define themes centrally
-- do not hardcode colors in widgets
-- use theme extensions where needed
-- maintain contrast and readability
+Rules:
+- Define themes centrally in `lib/app/theme/`
+- Never hardcode colors in widgets — always use theme colors
+- Use theme extensions where needed
+- Maintain contrast and readability in both themes
+- Avoid pure black/white extremes in dark mode
 
 ---
 
 ## Colors
 
-### Guidelines
-
-- primary color → main actions
-- secondary color → accents
-- error color → errors only
-
-### Rules
-
-- do not invent random colors
-- use theme colors only
-- maintain consistent color usage
+- Primary color for main actions
+- Secondary color for accents
+- Error color for errors only
+- Do not invent random colors — use theme palette consistently
 
 ---
 
 ## Typography
 
-### Rules
-
-- use Material typography
-- avoid custom fonts unless required
-- maintain hierarchy:
-  - title
-  - subtitle
-  - body
-  - caption
+- Use Material typography scale
+- Avoid custom fonts unless explicitly required
+- Maintain clear hierarchy: title, subtitle, body, caption
 
 ---
 
 ## Spacing
 
-### Rules
-
-- use consistent spacing scale (e.g. 8px grid)
-- avoid arbitrary margins/paddings
-- prefer reusable spacing constants
+- Use a consistent spacing scale (e.g. 8px grid)
+- Avoid arbitrary margins and paddings
+- Prefer reusable spacing constants
 
 ---
 
 ## Layout
 
-### Rules
-
-- use responsive layouts
-- avoid fixed sizes when possible
-- use flexible widgets (Expanded, Flexible)
-- support different screen sizes
-
----
-
-## Navigation
-
-### Structure
-
-Bottom navigation is required after authentication.
-
-Main sections:
-
-- Home
-- Aid Requests
-- Inventory
-- Donations
-- Profile
-
----
-
-### Rules
-
-- navigation must be predictable
-- avoid deep nested navigation
-- use clear back behavior
+- Use responsive layouts
+- Avoid fixed sizes when possible
+- Use flexible widgets (Expanded, Flexible)
+- Support different screen sizes
 
 ---
 
 ## Forms
 
-### Rules
-
-- validate input
-- show clear error messages
-- use proper input types (email, number, etc.)
-- avoid long forms when possible
+- Validate input before submission
+- Show clear, inline error messages
+- Use proper input types (email keyboard, numeric keyboard, etc.)
+- Avoid unnecessarily long forms
 
 ---
 
 ## Buttons
 
-### Types
+Types:
+- Primary — main actions
+- Secondary — optional actions
+- Text — low priority
 
-- primary → main actions
-- secondary → optional actions
-- text → low priority
-
-### Rules
-
-- one primary action per screen
-- avoid multiple competing primary buttons
-- disable button when invalid
+Rules:
+- One primary action per screen
+- Avoid multiple competing primary buttons
+- Disable buttons when input is invalid
 
 ---
 
 ## Lists
 
-### Rules
-
-- support loading state
-- support empty state
-- support error state
-- support pagination when needed
-
----
-
-## States (IMPORTANT)
-
-Every screen must support:
-
-### Loading State
-
-- show loader
-- block interaction
+Every list must handle:
+- loading state
+- empty state
+- error state
+- pagination when the backend supports it
 
 ---
 
-### Success State
+## Screen states (IMPORTANT)
 
-- show data clearly
+Every screen must implement all four states:
 
----
-
-### Empty State
-
-- show message
-- guide user what to do next
-
----
-
-### Error State
-
-- show clear error message
-- allow retry
+- **Loading** — show a loader and block interaction
+- **Success** — display data clearly
+- **Empty** — show a message and guide the user on what to do next
+- **Error** — show a clear error message with a retry option
 
 ---
 
 ## Images
 
-### Rules
-
-- use network images
-- include:
+- Use network images with:
   - loading placeholder
   - error fallback
-- avoid layout breaking on image failure
+- Prevent layout breaking on image failure
 
 ---
 
 ## Feedback
 
-### Rules
-
-- show success messages when needed
-- show error messages clearly
-- avoid silent failures
+- Show success messages when appropriate
+- Show error messages clearly
+- Never fail silently
 
 ---
 
-## Notifications (UI)
+## Notifications UI
 
-### Rules
-
-- show unread indicator
-- distinguish read vs unread
-- keep layout simple
+- Show an unread indicator (badge or dot)
+- Visually distinguish read vs unread items
+- Keep the layout simple
 
 ---
 
 ## Localization
 
-### Required languages
+Supported languages: English (EN) and Turkish (TR).
 
-- English (EN)
-- Turkish (TR)
-
-### Rules
-
-- do not hardcode strings
-- all text must be localizable
-- support text expansion (TR may be longer)
+Rules:
+- Never hardcode user-facing strings
+- All text must be localizable
+- Account for text expansion (Turkish text may be longer than English)
 
 ---
 
 ## Accessibility
 
-### Rules
-
-- use readable font sizes
-- maintain color contrast
-- avoid tiny clickable areas
-- support screen readers (basic level)
-
----
-
-## Dark Mode
-
-### Rules
-
-- ensure readability
-- adjust colors properly
-- avoid pure black/white extremes
+- Use readable font sizes
+- Maintain sufficient color contrast
+- Avoid tiny touch targets
+- Support screen readers at a basic level
 
 ---
 
 ## Animation
 
-### Rules
-
-- keep animations subtle
-- avoid heavy transitions
-- do not block user interaction
+- Keep animations subtle and purposeful
+- Avoid heavy transitions
+- Never block user interaction with animations
 
 ---
 
 ## Error UX
 
-### Rules
-
-- never show raw API errors
-- map errors to user-friendly messages
-- provide retry option
+- Never show raw API errors to users
+- Map all errors to user-friendly messages
+- Always provide a retry option on error screens
 
 ---
 
 ## Performance UX
 
-### Rules
-
-- avoid UI jank
-- avoid unnecessary rebuilds
-- use efficient widgets
+- Avoid UI jank and unnecessary rebuilds
+- Use efficient widgets (ListView.builder, const constructors)
 
 ---
 
-## What to Avoid
+## What to avoid
 
-- inconsistent UI patterns
-- hardcoded styles
-- missing states (loading/empty/error)
-- too many colors
-- deep navigation stacks
-- complex interactions without value
-
----
-
-## Summary
-
-The UI must be:
-
-- consistent
-- simple
-- responsive
-- user-friendly
-- scalable
-
-Every screen must:
-
-- follow theme
-- handle all states
-- be predictable for the user
+- Inconsistent UI patterns across features
+- Hardcoded styles instead of theme references
+- Missing states (loading/empty/error)
+- Too many colors outside the theme palette
+- Complex interactions without clear user value

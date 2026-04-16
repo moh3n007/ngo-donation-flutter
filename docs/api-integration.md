@@ -2,176 +2,96 @@
 
 ## Overview
 
-This document defines how the mobile application must integrate with the backend APIs.
+This document defines how the mobile application integrates with the backend APIs.
 
-The backend is the **single source of truth**.
+The backend is the **single source of truth**. All API interactions must flow through the Clean Architecture layers.
 
-All API interactions must follow a structured approach using:
-
-- generated OpenAPI client
-- data sources
-- repositories
-- mappers
+For OpenAPI client generation and regeneration, see `docs/openapi-regeneration.md`. For folder layout, see `docs/folder-structure.md`.
 
 ---
 
-## Core Principle
+## Data flow
 
-Never call APIs directly from:
+Forward:
 
-- UI (widgets/screens)
-- providers
-- domain layer
-
-All API communication must go through:
-
-data layer → repository → use case → presentation
-
----
-
-## OpenAPI Client
-
-### Requirements
-
-- must be generated using OpenAPI Generator
-- must use `dart-dio` generator
-- must be placed inside:
-lib/generated/api_client/
-
-
-### Rules
-
-- do NOT edit generated files manually
-- do NOT move generated files
-- regenerate when API changes
-
----
-
-## Data Flow
+```
 UI → Provider → UseCase → Repository → DataSource → API Client
+```
 
-Reverse flow:
+Reverse:
+
+```
 API → DTO → Mapper → Domain Entity → UI State
+```
 
-
----
-
-## Data Layer Structure
-
-Each feature must implement:
-data/
-datasources/
-dto/
-mappers/
-repositories/
-
+Never call APIs directly from UI, providers, or domain layer.
 
 ---
 
-## Data Sources
+## Data sources
 
-### Purpose
-
-- interact with generated API client
-- handle raw responses
-
-### Rules
-
-- no business logic
-- no UI logic
-- return DTOs or raw models
+- Wrap the generated API client
+- Handle raw responses
+- Return DTOs or raw models
+- Contain no business logic or UI logic
 
 ---
 
 ## Repositories
 
-### Purpose
-
-- implement domain repository interfaces
-- coordinate data sources
-- map DTOs to domain entities
-
-### Rules
-
-- convert all API data into domain models
-- handle errors and failures
-- never expose DTOs outside data layer
+- Implement domain repository interfaces
+- Coordinate data sources
+- Map DTOs to domain entities using mappers
+- Handle errors and convert them into domain failures
+- Never expose DTOs outside the data layer
 
 ---
 
-## DTO (Data Transfer Objects)
+## DTOs
 
-### Purpose
-
-- represent API request/response structure
-
-### Rules
-
-- must match backend structure
-- may wrap generated models if needed
-- must not be used in domain or presentation
+- Represent API request/response structures
+- Must match backend structure exactly
+- May wrap generated models if needed
+- Must not appear in domain or presentation layers
 
 ---
 
 ## Mappers
 
-### Purpose
-
-Convert between:
-
-- DTO ↔ Domain Entity
-
-### Rules
-
-- explicit mapping
-- no implicit conversions
-- reusable functions/classes
+- Convert between DTO and Domain Entity
+- Must be explicit — no implicit conversions
+- Keep mapping logic centralized and reusable
 
 ---
 
-## Error Handling
-
-### Backend error model
+## Error handling
 
 The API uses a structured error format (e.g. ProblemDetails).
 
-### Strategy
-
-- map API errors to domain failures
-- expose clean error states to UI
-
-### Rules
-
-- UI must not depend on raw API error format
-- do not pass HTTP responses to UI
+Strategy:
+- Map API errors to domain-level failure objects
+- Expose clean error states to UI
+- UI must never depend on raw API error format or HTTP response details
 
 ---
 
-## Authentication Handling
+## Authentication in API calls
 
-### Access Token
+- Access token is attached automatically via auth interceptor
+- Refresh token is handled centrally by refresh interceptor
+- Do not handle tokens manually in individual API calls
 
-- attached automatically via interceptor
-
-### Refresh Token
-
-- handled centrally
-- triggered when access token expires
-
-### Rules
-
-- do not handle tokens manually in each API call
-- centralize logic in network layer
+For full auth flow details, see `docs/auth-session-rules.md`.
 
 ---
 
 ## Interceptors
 
-Must include:
+Required interceptors:
 
-- auth interceptor (adds token)
-- refresh interceptor (handles expired tokens)
-- logging interceptor (dev only)
+- **Auth interceptor** — attaches access token to every request
+- **Refresh interceptor** — detects 401, triggers refresh, retries original request
+- **Logging interceptor** — logs requests/responses in development only
 
 ---
 
@@ -179,148 +99,62 @@ Must include:
 
 Many endpoints support pagination.
 
-### Rules
-
-- always use page and pageSize parameters
-- handle totalCount and totalPages
-- implement consistent pagination model across features
-
----
-
-## Filtering & Searching
-
-Some endpoints support:
-
-- search
-- filtering
-- sorting
-
-### Rules
-
-- pass query parameters correctly
-- do not hardcode filters
-- expose flexibility to domain/use cases
+Rules:
+- Always use `page` and `pageSize` parameters
+- Handle `totalCount` and `totalPages` from responses
+- Implement a consistent pagination model reused across features
 
 ---
 
-## API Features Mapping
+## Filtering and searching
 
-The following backend modules are available:
+Some endpoints support search, filtering, and sorting.
 
-- Auth
-- Donor
-- Donation
-- Inventory
-- AidRequest
-- Notifications
-- Health
-
-Each must map to a feature in the app.
+Rules:
+- Pass query parameters correctly
+- Do not hardcode filter values
+- Expose flexibility to domain use cases
 
 ---
 
-## Enum Handling
+## API features mapping
 
-Some enums are numeric and not fully described.
+Backend modules available:
 
-### Rules
-
-- do NOT guess enum meanings
-- refer to docs/enum-mapping.md
-- if missing, treat values safely and leave TODO
-
----
-
-## API Response Handling
-
-### Success
-
-- map to domain entity
-- return clean data
-
-### Failure
-
-- map to domain failure
-- propagate to UI as error state
+| Backend module | App feature |
+|---------------|-------------|
+| Auth | Auth |
+| Donor | Donor Profile |
+| Donation | Donation |
+| Inventory | Inventory |
+| AidRequest | Aid Requests |
+| Notifications | Notifications |
+| Health | (internal/diagnostic) |
 
 ---
 
-## Logging
+## Enum handling
 
-### Development
+Some backend enums are numeric without clear labels.
 
-- log requests
-- log responses
-- log errors
-
-### Production
-
-- disable logs
-- do not log sensitive data
+Rules:
+- Never guess enum meanings
+- Refer to `docs/enum-mapping.md` for mappings
+- If mapping is missing, treat values safely and leave a TODO
 
 ---
 
-## Time Handling
+## Time handling
 
-- treat all timestamps as UTC unless specified
-- convert to local time only in presentation layer
-
----
-
-## File Upload
-
-Not supported.
-
-Do not implement:
-
-- multipart uploads
-- file selection
-- media handling
+- Treat all timestamps as UTC unless specified otherwise
+- Convert to local time only in the presentation layer
 
 ---
 
-## Offline Behavior
+## What to avoid
 
-Not required.
-
-### Rules
-
-- do not implement offline sync
-- do not cache complex data
-- minimal caching allowed only if needed
-
----
-
-## Regeneration Rules
-
-When API changes:
-
-1. regenerate client
-2. do NOT edit generated files
-3. update mappers if needed
-4. update repositories if needed
-5. test affected features
-
----
-
-## What to Avoid
-
-- direct API usage in UI
-- exposing DTOs to UI
-- mixing API logic with business logic
-- duplicating mapping logic
-- guessing backend behavior
-
----
-
-## Summary
-
-API integration must be:
-
-- structured
-- centralized
-- type-safe
-- cleanly mapped
-- fully aligned with backend contract
-
-All API usage must follow this document strictly.
+- Direct API usage in UI
+- Exposing DTOs to domain or presentation
+- Mixing API logic with business logic
+- Duplicating mapping logic across features
+- Guessing backend behavior not documented in the contract

@@ -2,13 +2,9 @@
 
 ## Overview
 
-This document defines the exact folder structure of the project.
+This document defines the exact folder structure of the project. All code generation must strictly follow this layout.
 
-All code generation must strictly follow this structure.
-
-Do not place files randomly.  
-Do not mix layers.  
-Do not break feature boundaries.
+For layer responsibilities and dependency rules, see `docs/architecture.md`.
 
 ---
 
@@ -37,213 +33,107 @@ lib/
 
 ---
 
-## app layer
+## app/
 
 ```text
 app/
   app.dart
   router.dart
   theme/
+    app_theme.dart
+    light_theme.dart
+    dark_theme.dart
   localization/
+    l10n/
+      intl_en.arb
+      intl_tr.arb
 ```
 
-### Responsibilities
-
-- application bootstrap
-- routing setup
-- theme setup (light/dark)
-- localization setup (EN/TR)
+Responsibilities: application bootstrap, routing, theme setup (light/dark), localization setup (EN/TR).
 
 ---
 
-## core layer
+## core/
 
 ```text
 core/
   constants/
   error/
   network/
+    client/
+    interceptors/
   storage/
   utils/
   widgets/
 ```
 
-### Responsibilities
+Contains reusable, feature-independent logic:
 
-Reusable, feature-independent logic.
-
-### core/constants/
-
-- app constants
-- API base URL keys
-- static configuration values
-
-### core/error/
-
-- error models
-- failure classes
-- error mapping utilities
-
-### core/network/
-
-```text
-network/
-  client/
-  interceptors/
-```
-
-- Dio configuration
-- interceptors (auth, logging)
-- base API setup
-
-### core/storage/
-
-- secure storage service
-- shared preferences wrapper (if needed)
-
-### core/utils/
-
-- helper functions
-- extensions
-
-### core/widgets/
-
-- reusable UI components
-- buttons
-- loaders
-- empty states
-- shared presentational widgets
+- **constants/** — app constants, API base URL keys, static configuration
+- **error/** — error models, failure classes, error mapping utilities
+- **network/** — Dio configuration, interceptors (auth, logging), base API setup
+- **storage/** — secure storage service, shared preferences wrapper (if needed)
+- **utils/** — helper functions, extensions
+- **widgets/** — reusable UI components (buttons, loaders, empty states)
 
 ---
 
-## features layer
+## features/
 
-Each feature must follow the same internal structure.
+Each feature follows the same internal structure:
 
 ```text
 features/
   feature_name/
     data/
+      datasources/
+      dto/
+      mappers/
+      repositories/
     domain/
+      entities/
+      repositories/
+      usecases/
     presentation/
+      providers/
+      screens/
+      widgets/
+      state/
 ```
+
+### data/
+- **datasources/** — API calls using generated client, no business logic
+- **dto/** — API request/response models, may wrap generated models
+- **mappers/** — convert DTO ↔ domain entities
+- **repositories/** — implement domain repository interfaces
+
+### domain/
+- **entities/** — pure, immutable business models
+- **repositories/** — abstract repository contracts
+- **usecases/** — one file per use case, single responsibility
+
+### presentation/
+- **providers/** — Riverpod providers connecting UI to use cases
+- **screens/** — full pages, one screen per file recommended
+- **widgets/** — reusable feature-specific UI components
+- **state/** — state classes (Freezed), UI state models
 
 ---
 
-## Feature structure details
-
-### data layer
-
-```text
-data/
-  datasources/
-  dto/
-  mappers/
-  repositories/
-```
-
-#### datasources/
-
-- API calls using generated client
-- no business logic
-
-#### dto/
-
-- API models
-- request/response objects
-- may wrap or adapt generated models if needed
-
-#### mappers/
-
-- convert DTO ↔ domain entities
-
-#### repositories/
-
-- implement domain repository interfaces
-- coordinate datasources
-- map data to domain
-
----
-
-### domain layer
-
-```text
-domain/
-  entities/
-  repositories/
-  usecases/
-```
-
-#### entities/
-
-- pure business models
-- immutable
-
-#### repositories/
-
-- abstract repository contracts
-
-#### usecases/
-
-- one file per use case
-- single responsibility
-
----
-
-### presentation layer
-
-```text
-presentation/
-  providers/
-  screens/
-  widgets/
-  state/
-```
-
-#### providers/
-
-- Riverpod providers
-- connect UI to use cases
-
-#### screens/
-
-- full pages
-- one screen per file (recommended)
-
-#### widgets/
-
-- reusable feature-specific UI components
-
-#### state/
-
-- state classes (Freezed)
-- UI state models
-
----
-
-## Generated API client
+## generated/
 
 ```text
 lib/generated/api_client/
 ```
 
-### Rules
-
-- must contain OpenAPI generated code
-- must not be edited manually
-- must not be used directly outside data layer
+Rules:
+- Contains OpenAPI generated code only
+- Must not be edited manually
+- Must not be used directly outside the data layer
 
 ---
 
-## Tests structure
-
-```text
-test/
-  features/
-  core/
-```
-
-Example:
+## test/
 
 ```text
 test/
@@ -254,58 +144,29 @@ test/
     utils/
 ```
 
+Mirrors the feature structure under `lib/`.
+
 ---
 
 ## Naming conventions
 
-### Files
+### Files — snake_case
 
-- snake_case
+- `donation_repository_impl.dart`
+- `get_donations_usecase.dart`
+- `donation_screen.dart`
 
-Examples:
+### Classes — PascalCase
 
-- donation_repository_impl.dart
-- get_donations_usecase.dart
-- donation_screen.dart
+- `DonationRepository`
+- `GetDonationsUseCase`
+- `DonationScreen`
 
-### Classes
+### Variables — camelCase
 
-- PascalCase
+### Feature folders — singular, descriptive
 
-Examples:
-
-- DonationRepository
-- GetDonationsUseCase
-- DonationScreen
-
-### Variables
-
-- camelCase
-
----
-
-## Feature naming rules
-
-Use singular, descriptive names:
-
-- auth
-- donor_profile
-- donation
-- inventory
-- aid_request
-- notifications
-
----
-
-## Layer rules
-
-### Forbidden
-
-- presentation importing data layer
-- domain importing data layer
-- UI using DTOs
-- API client used directly in UI
-- business logic inside widgets
+- `auth`, `donor_profile`, `donation`, `inventory`, `aid_request`, `notifications`
 
 ---
 
@@ -321,7 +182,6 @@ features/
       mappers/
       repositories/
         donation_repository_impl.dart
-
     domain/
       entities/
         donation.dart
@@ -330,7 +190,6 @@ features/
       usecases/
         create_donation.dart
         get_donations.dart
-
     presentation/
       providers/
         donation_providers.dart
@@ -344,13 +203,6 @@ features/
 
 ---
 
-## Routing placement
-
-- router.dart inside `app/`
-- screen-level navigation handled in presentation
-
----
-
 ## Asset structure (optional)
 
 ```text
@@ -361,55 +213,19 @@ assets/
 
 ---
 
-## Localization files
-
-```text
-lib/app/localization/l10n/
-  intl_en.arb
-  intl_tr.arb
-```
-
----
-
-## Theme structure
-
-```text
-lib/app/theme/
-  app_theme.dart
-  light_theme.dart
-  dark_theme.dart
-```
-
----
-
 ## Scaling rules
 
 When adding new features:
-
-- create a new folder under `features/`
-- follow the exact same structure
-- do not mix with existing features
+- Create a new folder under `features/`
+- Follow the exact same internal structure
+- Do not mix with existing features
 
 ---
 
 ## What to avoid
 
-- dumping files into core
-- skipping domain layer
-- mixing DTO and entity
-- large unstructured folders
-- multiple responsibilities in one file
-
----
-
-## Summary
-
-This structure ensures:
-
-- clean separation
-- feature isolation
-- scalability
-- maintainability
-- predictable file locations
-
-Cursor must strictly follow this structure when generating code.
+- Dumping unrelated files into `core/`
+- Mixing DTO and entity models in the same location
+- Large unstructured folders
+- Multiple responsibilities in one file
+- Skipping domain layer for "simple" features

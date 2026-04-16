@@ -4,75 +4,37 @@
 
 This document defines the **mandatory technology stack** for the donor mobile application.
 
-All implementations must follow this stack to ensure:
-
-- consistency
-- scalability
-- maintainability
-- compatibility with Clean Architecture
-
 Do not introduce alternative libraries without strong justification.
+
+For architecture rules, see `docs/architecture.md`. For folder layout, see `docs/folder-structure.md`.
 
 ---
 
 ## Core framework
 
-### Flutter
-
-- cross-platform mobile framework
-- Android-first target
-- must follow Flutter best practices
-- avoid platform-specific hacks unless necessary
+- **Flutter** — cross-platform mobile framework, Android-first target
+- **Dart** — null safety enabled, strong typing preferred, avoid `dynamic`
 
 ---
 
-## Language
-
-### Dart
-
-- use null safety
-- prefer strong typing
-- avoid dynamic where possible
-
----
-
-## Architecture
-
-### Clean Architecture
-
-- presentation layer
-- domain layer
-- data layer
-
-### Feature-first structure
-
-- each feature is isolated
-- no cross-feature tight coupling
-
----
-
-## State Management
+## State management
 
 ### Riverpod (required)
 
-Use:
+Package: `flutter_riverpod`
 
-- flutter_riverpod
-
-Reasons:
+Why Riverpod:
 
 - scalable for large applications
 - compile-time safety
-- testability
-- no reliance on BuildContext
-- supports dependency injection patterns
+- testable without BuildContext
+- supports dependency injection naturally
 
-Rules:
+Forbidden alternatives:
 
-- do not use Provider package
-- do not use Bloc/Cubit
-- do not use setState for business logic
-- UI-only state can use simple local state if trivial
+- Provider package
+- Bloc / Cubit
+- setState for business logic (trivial UI-only state is acceptable)
 
 ---
 
@@ -80,109 +42,49 @@ Rules:
 
 ### OpenAPI Generated Client (required)
 
-- use OpenAPI Generator
-- use generator: dart-dio
-- do not write manual API clients
+- Generator: OpenAPI Generator with `dart-dio`
+- HTTP client: Dio (provided by generated client)
+- Manual API client implementations are forbidden
+
+For generation details, see `docs/openapi-regeneration.md`.
+
+---
+
+## Code generation
+
+Required tools:
+
+- **build_runner** — code generation runner
+- **freezed** — immutable models, union/sealed classes, equality, copyWith
+- **json_serializable** — JSON parsing and DTO serialization
+
+Always run `build_runner` after model changes. Never manually edit generated files.
+
+---
+
+## Dependency injection
+
+Use Riverpod providers for all dependency wiring. Avoid service locators (GetIt) unless absolutely justified.
+
+---
+
+## Local storage
+
+### Secure storage (required)
+
+Package: `flutter_secure_storage`
+
+Used for: access token, refresh token
 
 Rules:
+- Never store tokens in plain storage (SharedPreferences)
+- Never expose tokens outside the data layer
 
-- generated code must be isolated
-- do not modify generated files
-- wrap generated APIs in data sources
+### Lightweight storage (optional)
 
----
+Package: `SharedPreferences`
 
-### HTTP Client
-
-- Dio (used by generated client)
-
-Responsibilities:
-
-- interceptors
-- logging (dev only)
-- error handling
-
----
-
-## Code Generation
-
-### Required tools
-
-- build_runner
-- freezed
-- json_serializable
-
----
-
-### Freezed
-
-Used for:
-
-- immutable models
-- union/sealed classes (states)
-- equality and copyWith
-
-Rules:
-
-- use for domain models where beneficial
-- use for state classes
-
----
-
-### json_serializable
-
-Used for:
-
-- JSON parsing
-- DTO serialization/deserialization
-
----
-
-## Dependency Injection
-
-### Approach
-
-- Riverpod providers
-
-Rules:
-
-- no service locator (GetIt) unless absolutely needed
-- dependencies must be explicit
-
----
-
-## Local Storage
-
-### Secure Storage (required)
-
-- flutter_secure_storage
-
-Used for:
-
-- access token
-- refresh token
-
-Rules:
-
-- do not store tokens in plain storage
-- do not expose tokens outside data layer
-
----
-
-### Optional lightweight storage
-
-If needed:
-
-- SharedPreferences
-
-Used for:
-
-- non-sensitive data (theme, language)
-
-Do NOT use for:
-
-- tokens
-- sensitive user data
+Used for: non-sensitive preferences (theme, language selection)
 
 ---
 
@@ -190,17 +92,11 @@ Do NOT use for:
 
 ### Flutter gen_l10n (required)
 
-- built-in Flutter localization system
-
-Supported languages:
-
-- English (EN)
-- Turkish (TR)
+Supported languages: English (EN), Turkish (TR)
 
 Rules:
-
-- do not hardcode strings in widgets
-- all user-facing text must be localizable
+- Do not hardcode user-facing strings in widgets
+- All text must be localizable
 
 ---
 
@@ -208,176 +104,72 @@ Rules:
 
 ### Material 3 (required)
 
-- use Flutter Material 3 design system
-
-Must support:
-
-- light theme
-- dark theme
+Must support light and dark themes.
 
 Rules:
-
-- define centralized theme
-- avoid inline styling everywhere
+- Define themes centrally
+- Avoid inline styling
 
 ---
 
 ## Navigation
 
-### Flutter routing (Navigator 2 or simple structured routing)
+Use Navigator 2 or structured routing.
 
-Rules:
-
-- must support guarded routes
-- must support auth flow + main app shell
-- must support bottom navigation structure
+Must support:
+- guarded routes (auth, profile completion)
+- auth flow and main app shell
+- bottom navigation structure
 
 ---
 
-## Image Handling
+## Image handling
 
-### Network Images
-
-Use:
-
-- Image.network or equivalent wrapper
-
-Must include:
-
+Use `Image.network` or an equivalent wrapper with:
 - loading placeholder
 - error fallback
 - optional caching
 
 ---
 
-## Notifications
+## Testing tools
 
-### In-app notifications only
+- `flutter_test`
+- `mocktail` or `mockito` (choose one, stay consistent)
 
-- no push notifications in v1
-- use polling strategy
-
----
-
-## Testing
-
-### Required
-
-- unit tests
-- widget tests
+For testing rules and structure, see `docs/testing-guidelines.md`.
 
 ---
 
-### Tools
+## Linting
 
-- flutter_test
-- mocktail or mockito (choose one)
+Package: `flutter_lints`
 
-Rules:
-
-- domain layer must be easily testable
-- repositories must be mockable
+Do not ignore lint warnings without documented justification.
 
 ---
 
-## Linting & Code Quality
+## Environment configuration
 
-### Recommended
-
-- flutter_lints
-
-Rules:
-
-- do not ignore lints without reason
-- keep code clean and consistent
-
----
-
-## Build Tools
-
-### build_runner
-
-Used for:
-
-- generating code (freezed, json_serializable)
-
-Rules:
-
-- always run after model changes
-- do not manually edit generated files
-
----
-
-## Environment Configuration
-
-### Basic setup
-
-- base API URL
-- environment flags (dev/prod)
-
-Rules:
-
-- do not hardcode environment values inside features
-
----
-
-## Logging
-
-### Development
-
-- enable API logging
-- enable debug logs
-
-### Production
-
-- minimize logs
-- avoid sensitive data logging
-
----
-
-## Error Handling
-
-### Strategy
-
-- map API errors to domain errors
-- UI must not depend on raw API error formats
+- Base API URL and environment flags (dev/prod) must be centralized
+- Never hardcode environment values inside feature code
 
 ---
 
 ## Forbidden technologies
 
-Do NOT use:
-
 - Bloc / Cubit
 - Provider package
 - GetIt (unless justified)
-- manual API client implementations
-- storing tokens in SharedPreferences
-- direct API calls from UI
-- tightly coupled UI logic
+- Manual API client implementations
+- Storing tokens in SharedPreferences
+- Direct API calls from UI
 
 ---
 
 ## Future considerations (not for v1)
 
-These may be added later but should not be implemented now:
-
-- push notifications (Firebase)
-- offline-first database (Hive/Isar)
-- analytics (Firebase Analytics)
-- crash reporting (Crashlytics)
-
----
-
-## Summary
-
-This stack ensures:
-
-- scalable architecture
-- strong typing
-- maintainable codebase
-- clear separation of concerns
-- safe API integration
-- testability
-
-All code must strictly follow this stack.
+- Push notifications (Firebase)
+- Offline-first database (Hive/Isar)
+- Analytics (Firebase Analytics)
+- Crash reporting (Crashlytics)

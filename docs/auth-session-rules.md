@@ -2,327 +2,174 @@
 
 ## Overview
 
-This document defines how authentication and session management must work in the app.
+This document defines how authentication and session management must work.
 
-The app is fully authenticated.
-
-There is no guest mode.
+The app is fully authenticated with no guest mode. All auth logic must be centralized — no feature should implement its own auth handling.
 
 ---
 
-## Authentication Model
+## Authentication model
 
-The backend provides:
+The backend provides an access token and a refresh token.
 
-- access token
-- refresh token
-
-The app must:
-
-- use access token for API requests
-- use refresh token to maintain session
+- Access token is used for API requests
+- Refresh token is used to maintain the session when the access token expires
 
 ---
 
-## Core Rules
+## Core rules
 
-1. User must be logged in to use the app  
-2. Session must persist across app restarts  
-3. Tokens must be stored securely  
-4. Token refresh must be automatic  
-5. User should not be forced to login again unless session is invalid  
-6. All auth logic must be centralized  
-7. No feature should implement its own auth logic  
+1. User must be logged in to use the app
+2. Session must persist across app restarts
+3. Tokens must be stored in secure storage only
+4. Token refresh must be automatic and transparent
+5. User should not be forced to re-login unless the session is truly invalid
+6. All auth logic must be centralized in the auth feature and core network layer
 
 ---
 
-## Auth Flow
+## Auth flows
 
 ### Register
 
-1. User enters:
-   - full name
-   - email
-   - password
-
-2. API call:
-   - register endpoint
-
-3. Expected result:
-   - authentication response (tokens + user)
-
----
+1. User enters full name, email, and password
+2. API call to register endpoint
+3. Response contains tokens and user data
 
 ### Login
 
-1. User enters:
-   - email
-   - password
+1. User enters email and password
+2. API call to login endpoint
+3. Response contains tokens and user data
 
-2. API call:
-   - login endpoint
+### After authentication (login or register)
 
-3. Expected result:
-   - authentication response (tokens + user)
-
----
-
-### After Authentication
-
-Immediately after login/register:
-
-1. Save tokens securely  
-2. Update auth state  
-3. Check donor profile  
-4. If profile is missing → force profile creation flow  
-5. If profile exists → go to main app  
+1. Save tokens securely
+2. Update auth state
+3. Check donor profile
+4. If profile missing → force profile creation flow
+5. If profile exists → navigate to main app
 
 ---
 
-## Session Persistence
+## Session persistence
 
-### On App Start
+### On app start
 
-1. Load tokens from secure storage  
-2. If no tokens:
-   - go to login screen  
+1. Load tokens from secure storage
+2. No tokens → go to login screen
+3. Tokens exist → attempt session restore
 
-3. If tokens exist:
-   - attempt session restore  
+### Session restore
 
----
-
-### Session Restore
-
-- try a lightweight authenticated request OR rely on token validity
-- if access token expired → trigger refresh
-- if refresh succeeds → continue session
-- if refresh fails → logout
+- Try a lightweight authenticated request or validate token locally
+- If access token expired → trigger refresh
+- If refresh succeeds → continue session
+- If refresh fails → logout and redirect to login
 
 ---
 
-## Token Storage
+## Token storage
 
-Use secure storage.
-
-### Store:
-
+Store in secure storage:
 - access token
 - refresh token
 - expiry timestamp (if available)
 
-### Rules
-
-- never store tokens in plain storage
-- never expose tokens outside data layer
-- never log tokens
-- always overwrite tokens on refresh
-
----
-
-## Token Refresh
-
-### When to refresh
-
-- when API returns 401 Unauthorized
-- optionally before expiry (proactive refresh)
+Rules:
+- Never store tokens in plain storage (SharedPreferences)
+- Never expose tokens outside the data layer
+- Never log tokens
+- Always overwrite tokens on refresh
 
 ---
+
+## Token refresh
+
+### Trigger conditions
+
+- API returns 401 Unauthorized
+- Optionally before expiry (proactive refresh)
 
 ### Flow
 
-1. request fails with 401  
-2. interceptor pauses request  
-3. call refresh endpoint  
-4. receive new tokens  
-5. store tokens  
-6. retry original request  
+1. Request fails with 401
+2. Interceptor pauses the request
+3. Call refresh endpoint
+4. Receive new tokens
+5. Store new tokens
+6. Retry the original request
+
+### Concurrency handling (IMPORTANT)
+
+When multiple requests fail simultaneously:
+- Only ONE refresh request must execute
+- All other requests must wait for the refresh to complete
+- Once refresh completes, retry all pending requests
+
+### Retry strategy
+
+- Retry the original request only AFTER successful refresh
+- Maximum retry count: 1
+- Do NOT create infinite retry loops
 
 ---
 
-### Concurrency Handling (IMPORTANT)
+## Refresh failure
 
-Multiple requests may fail at the same time.
-
-Rules:
-
-- only ONE refresh request must be executed
-- other requests must wait for refresh to complete
-- once refresh completes:
-  - retry all pending requests
-
----
-
-## Refresh Failure
-
-If refresh fails:
-
-- clear all tokens
-- reset auth state
-- redirect user to login screen
+If the refresh fails:
+- Clear all tokens from storage
+- Reset auth state
+- Redirect user to login screen
 
 ---
 
 ## Logout
 
-### Actions
-
-- clear secure storage
-- clear in-memory auth state
-- cancel pending requests (if possible)
-- redirect to login screen
+Actions:
+- Clear secure storage
+- Clear in-memory auth state
+- Cancel pending requests if possible
+- Redirect to login screen
 
 ---
 
-## Auth State Management
+## Auth state
 
 Auth state must include:
-
-- isAuthenticated
-- isLoading
-- user (optional)
-- error (optional)
-
-Optional:
-
-- isRefreshing
+- `isAuthenticated`
+- `isLoading`
+- `user` (optional)
+- `error` (optional)
+- `isRefreshing` (optional)
 
 ---
 
-## Navigation Rules
+## Edge cases
 
-### Unauthenticated
-
-User can only access:
-
-- login
-- register
-
----
-
-### Authenticated
-
-User can access:
-
-- donor profile flow
-- main app
+| Case | Behavior |
+|------|----------|
+| App opens with expired token | Attempt refresh immediately; logout if it fails |
+| Network failure during refresh | Show error; allow retry or logout |
+| User logs out during refresh | Cancel refresh; clear tokens immediately |
+| Invalid refresh token | Logout immediately |
 
 ---
 
-### Profile Enforcement
+## Security rules
 
-After authentication:
-
-- call GetDonorProfile
-- if profile not found or incomplete:
-  - redirect to profile creation screen
-- block main navigation until completed
+- Never expose tokens to the UI layer
+- Never log sensitive data
+- Do not store tokens outside secure storage
+- Minimize long-lived in-memory token exposure
 
 ---
 
-## Interceptor Rules
+## What to avoid
 
-Must implement:
-
-### Auth Interceptor
-
-- attach access token to every request
-
----
-
-### Refresh Interceptor
-
-- detect 401 responses
-- trigger refresh logic
-- retry original request
-
----
-
-### Logging Interceptor
-
-- log requests/responses in development only
-
----
-
-## Retry Strategy
-
-- retry original request only AFTER successful refresh
-- do NOT retry infinitely
-- maximum retry: 1
-
----
-
-## Edge Cases
-
-### Case 1: App opens with expired token
-
-- attempt refresh immediately
-- if success → continue
-- if fail → logout
-
----
-
-### Case 2: Network failure during refresh
-
-- show error
-- allow retry OR logout depending on UX decision
-
----
-
-### Case 3: User logs out during refresh
-
-- cancel refresh process
-- clear tokens immediately
-
----
-
-### Case 4: Invalid refresh token
-
-- logout immediately
-
----
-
-## Security Rules
-
-- never expose tokens to UI
-- never log sensitive data
-- do not store tokens outside secure storage
-- avoid long-lived in-memory exposure
-
----
-
-## UX Expectations
-
-- seamless login experience
-- no unnecessary interruptions
-- automatic session recovery
-- clear error messages on failure
-
----
-
-## What to Avoid
-
-- storing tokens in SharedPreferences
-- manual token injection in API calls
-- multiple refresh calls running simultaneously
-- retry loops without limit
-- auth logic scattered across features
-- exposing raw API errors to UI
-
----
-
-## Summary
-
-Authentication must be:
-
-- centralized
-- secure
-- automatic
-- resilient
-
-Session management must ensure:
-
-- persistence
-- correctness
-- minimal friction
-- safe recovery from failures
+- Storing tokens in SharedPreferences
+- Manual token injection in individual API calls
+- Multiple simultaneous refresh calls
+- Retry loops without a limit
+- Auth logic scattered across multiple features
+- Exposing raw API errors to UI

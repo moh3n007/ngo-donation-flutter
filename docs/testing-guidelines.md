@@ -2,201 +2,132 @@
 
 ## Overview
 
-This document defines testing rules and strategy for the application.
+This document defines the testing strategy for the application.
 
-The goal is to ensure:
+Testing is required for domain logic, data logic (where meaningful), and critical UI flows.
 
-- reliability
-- correctness
-- maintainability
-- confidence in changes
-
-Testing is required for:
-
-- domain logic
-- data logic (where meaningful)
-- critical UI flows
+For testing tools, see `docs/tech-stack.md`.
 
 ---
 
-## Testing Types
+## Testing types
 
-### 1. Unit Tests
+### Unit tests
 
-Focus on:
+Focus on: use cases, repositories (with mocks), mappers, utility functions
 
-- use cases
-- repositories (with mocks)
-- mappers
-- utility functions
+### Widget tests
 
----
+Focus on: screens, UI states, user interactions
 
-### 2. Widget Tests
+### Not required in v1
 
-Focus on:
-
-- screens
-- UI states
-- user interactions
+Integration tests, golden tests, end-to-end tests
 
 ---
 
-## Not Required (v1)
+## Test structure
 
-- integration tests
-- golden tests
-- end-to-end tests
-
----
-
-## Tools
-
-- flutter_test
-- mocktail or mockito (choose one)
-
----
-
-## Test Structure
+```text
 test/
-features/
-feature_name/
-core/
+  features/
+    auth/
+    donation/
+  core/
+    utils/
+```
 
-Example:
-test/
-features/
-auth/
-donation/
-core/
-utils/
-
+Mirrors the feature structure under `lib/`.
 
 ---
 
-## Naming Rules
+## Naming rules
 
 ### Files
 
-- *_test.dart
+Use `*_test.dart` suffix:
+- `login_usecase_test.dart`
+- `donation_repository_test.dart`
+- `donation_screen_test.dart`
 
-Examples:
+### Test cases
 
-- login_usecase_test.dart
-- donation_repository_test.dart
-- donation_screen_test.dart
-
----
-
-### Test Cases
-
-- use descriptive names
-
-Example:
-
-- should_return_user_when_login_successful
-- should_throw_error_when_api_fails
+Use descriptive names:
+- `should return user when login is successful`
+- `should throw error when API call fails`
 
 ---
 
-## Unit Testing Rules
+## Unit testing rules
 
-### Use Cases
-
-- test success scenarios
-- test failure scenarios
-- mock repositories
-
----
+### Use cases
+- Test both success and failure scenarios
+- Mock repositories
 
 ### Repositories
-
-- mock data sources
-- verify mapping logic
-- verify error handling
-
----
+- Mock data sources
+- Verify mapping logic
+- Verify error handling
 
 ### Mappers
-
-- test DTO → entity
-- test entity → DTO (if needed)
+- Test DTO → entity conversion
+- Test entity → DTO conversion (if applicable)
 
 ---
 
-## Widget Testing Rules
+## Widget testing rules
 
-### Must Test
+### Required states to test
 
+Every screen must be tested for:
 - loading state
 - success state
 - empty state
 - error state
 
----
+### Interaction testing
 
-### Interaction Testing
-
-- button clicks
-- form input
-- navigation triggers (basic)
+- Button clicks
+- Form input and validation
+- Basic navigation triggers
 
 ---
 
 ## Mocking
 
-### Rules
-
-- mock external dependencies
-- do not use real API in tests
-- isolate unit under test
+- Mock all external dependencies
+- Never use real API calls in tests
+- Isolate the unit under test
 
 ---
 
-## Test Data
+## Test data
 
-### Rules
-
-- use simple, readable data
-- avoid large complex fixtures
-- reuse test builders if needed
+- Use simple, readable data
+- Avoid large complex fixtures
+- Reuse test builders when helpful
 
 ---
 
-## Error Testing
+## Error testing
 
-### Rules
-
-- test API failure cases
-- test invalid input cases
-- test edge cases
+- Test API failure cases
+- Test invalid input cases
+- Test edge cases and boundary conditions
 
 ---
 
-## Coverage Goals
+## Coverage priority
 
-### Priority
-
-1. Domain layer → highest priority
-2. Data layer → medium
-3. Presentation layer → important but selective
+1. **Domain layer** — highest priority
+2. **Data layer** — medium priority
+3. **Presentation layer** — important but selective
 
 ---
 
-## What to Avoid
-
-- testing implementation details
-- over-mocking everything
-- brittle tests tied to UI structure
-- skipping error cases
-- writing tests without assertions
-
----
-
-## Test Quality Rules
+## Test quality
 
 Good tests must be:
-
 - readable
 - isolated
 - deterministic
@@ -204,19 +135,16 @@ Good tests must be:
 
 ---
 
-## CI Consideration (Future)
+## What to avoid
 
-- tests should be runnable via:
-  flutter test
+- Testing implementation details instead of behavior
+- Over-mocking everything
+- Brittle tests tightly coupled to UI structure
+- Skipping error and edge cases
+- Writing tests without meaningful assertions
 
 ---
 
-## Summary
+## CI consideration (future)
 
-Testing must ensure:
-
-- business logic works correctly
-- UI behaves correctly
-- errors are handled properly
-
-Tests should give confidence without slowing development.
+All tests should be runnable via `flutter test`.

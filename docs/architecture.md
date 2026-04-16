@@ -4,39 +4,23 @@
 
 This project follows **Clean Architecture with feature-first modular structure**.
 
-The goal is to achieve:
-
-- strong separation of concerns
-- high testability
-- scalability for future features
-- maintainability over time
-- independence from external frameworks and generated code
+For the exact folder layout, see `docs/folder-structure.md`. For the tech stack, see `docs/tech-stack.md`.
 
 ---
 
-## High-level structure
-
-The app is divided into:
-
-- presentation layer
-- domain layer
-- data layer
-
-Each feature must follow this structure independently.
-
----
-
-## Dependency direction (very important)
+## Dependency direction (critical)
 
 Dependencies must always flow inward:
 
-presentation → domain → data
+```
+presentation → domain ← data
+```
 
-- presentation depends on domain
-- data depends on domain
-- domain depends on nothing
+- Presentation depends on domain
+- Data depends on domain
+- Domain depends on nothing
 
-### Forbidden
+### Forbidden dependencies
 
 - presentation → data (direct)
 - domain → presentation
@@ -45,96 +29,53 @@ presentation → domain → data
 
 ---
 
-## Feature-first organization
-
-Each feature must be self-contained.
-
-Example:
-
-lib/
-  features/
-    auth/
-    donor_profile/
-    donation/
-    inventory/
-    aid_request/
-    notifications/
-
-Each feature contains its own layers.
-
----
-
 ## Layer responsibilities
 
-### 1) Presentation layer
+### Presentation layer
 
 Responsible for:
-
-- UI (widgets/screens)
-- state management (Riverpod)
-- user interaction
-- UI state (loading, error, empty)
+- UI (widgets and screens)
+- State management (Riverpod providers)
+- User interaction handling
+- UI state (loading, error, empty, success)
 
 Must NOT:
-
 - contain business logic
 - call API directly
-- depend on DTOs from API
+- depend on DTOs
 
 ---
 
-### 2) Domain layer
+### Domain layer
 
 Responsible for:
+- Business logic
+- Use cases (one responsibility each)
+- Entities (immutable business objects)
+- Repository interfaces (abstract contracts)
 
-- business logic
-- use cases
-- entities
-- repository interfaces
-
-Must:
-
-- be pure Dart
-- have no Flutter dependency
-- have no external library dependency
+Must be:
+- Pure Dart — no Flutter imports
+- Free of external library dependencies
 
 Must NOT:
-
 - depend on data layer
 - depend on API models
 - depend on UI
 
 ---
 
-### 3) Data layer
+### Data layer
 
 Responsible for:
-
-- API communication
+- API communication through data sources
 - DTOs (data transfer objects)
-- mapping DTO → domain entities
-- repository implementations
+- Mapping DTOs to/from domain entities
+- Repository implementations
 
 Must:
-
-- isolate generated OpenAPI client
-- convert API responses into domain models
-
----
-
-## Folder structure (conceptual)
-
-lib/
-  core/
-  features/
-    feature_name/
-      data/
-      domain/
-      presentation/
-
-Each layer has its own responsibility and must not leak into others.
-
-Exact structure is defined in docs/folder-structure.md.
+- Isolate the generated OpenAPI client
+- Convert all API responses into domain models
 
 ---
 
@@ -142,113 +83,57 @@ Exact structure is defined in docs/folder-structure.md.
 
 ### Entities
 
-- represent core business objects
-- must be immutable
-- must not depend on API or UI
+Represent core business objects. Must be immutable and independent of API or UI.
 
-Example:
-- Donor
-- Donation
-- InventoryItem
-- AidRequest
-- Notification
-
----
+Examples: Donor, Donation, InventoryItem, AidRequest, Notification
 
 ### Use cases
 
-Each action in the app must be represented as a use case.
-
-Examples:
-
-- RegisterUser
-- LoginUser
-- GetDonorProfile
-- CreateDonation
-- GetInventoryList
-- GetNotifications
+Each user action maps to a dedicated use case.
 
 Rules:
+- One use case = one responsibility
+- Must return domain models only
+- Must not expose DTOs
 
-- one use case = one responsibility
-- must return domain models
-- must not expose DTOs
-
----
+Examples: RegisterUser, LoginUser, GetDonorProfile, CreateDonation, GetInventoryList
 
 ### Repository interfaces
 
-Define contracts for data access.
+Define abstract contracts for data access. Declared in domain, implemented in data.
 
-Example:
-
+```dart
 abstract class DonationRepository {
   Future<List<Donation>> getDonations();
   Future<Donation> createDonation(...);
 }
-
-- defined in domain
-- implemented in data layer
+```
 
 ---
 
 ## Data layer design
 
-### Generated API client
-
-- must be placed in a dedicated folder
-- must never be edited manually
-- must not be used directly by UI or domain
-
----
-
 ### Data sources
 
-Wrap generated API client.
-
-Example:
-
-RemoteDataSource
+Wrap the generated API client.
 
 Responsibilities:
-
-- call API methods
-- handle raw responses
-- pass DTOs upward
-
----
+- Call API methods
+- Handle raw responses
+- Pass DTOs upward
+- No business logic
 
 ### DTOs
 
-- mirror API responses
-- may be generated or manually defined
-- must not leak into domain or presentation
-
----
+Mirror API response shapes. May be generated or manually defined. Must never leak into domain or presentation.
 
 ### Mappers
 
-Convert:
-
-DTO ↔ Domain Entity
-
-Must be:
-
-- explicit
-- centralized
-- reusable
-
----
+Convert DTO ↔ Domain Entity. Must be explicit, centralized, and reusable.
 
 ### Repository implementations
 
-Implement domain repository interfaces.
-
-Responsibilities:
-
-- coordinate data sources
-- map DTOs to domain
-- handle errors
+Implement domain repository interfaces. Coordinate data sources, map DTOs to domain models, and handle errors.
 
 ---
 
@@ -256,35 +141,18 @@ Responsibilities:
 
 ### State management
 
-Use Riverpod.
-
-Responsibilities:
-
-- manage UI state
-- call use cases
-- expose state to UI
-
----
+Use Riverpod providers to manage UI state, call use cases, and expose state to widgets.
 
 ### UI states
 
-Each screen must handle:
-
-- loading
-- success
-- empty
-- error
-
-Do not create UI without handling these states.
-
----
+Every screen must handle: loading, success, empty, error. Do not create screens without handling all four states.
 
 ### Screens vs widgets
 
-- screens = full pages
-- widgets = reusable UI components
+- Screens = full pages
+- Widgets = reusable UI components
 
-Keep them separate.
+Keep them in separate files.
 
 ---
 
@@ -292,111 +160,58 @@ Keep them separate.
 
 ### Error handling
 
-- centralize error mapping
-- convert API errors into domain-level failures
-- UI must not deal with raw API errors
-
----
+Centralize error mapping. Convert API errors into domain-level failures. UI must not deal with raw API errors.
 
 ### Pagination
 
-- must be consistent across features
-- handled at repository/use case level
-- UI consumes paginated results
-
----
+Handle consistently at the repository/use case level. UI consumes paginated results.
 
 ### Authentication
 
-- handled centrally
-- token injection via interceptor
-- refresh logic centralized (not per feature)
-
----
+Handle centrally via interceptors. Token injection and refresh logic must not be per-feature.
 
 ### Logging
 
-- enabled in development
-- disabled or minimal in production
+Enabled in development, disabled or minimal in production.
 
 ---
 
 ## Feature boundaries
 
 Each feature must:
+- Define its own models, use cases, and providers
+- Avoid cross-feature tight coupling
 
-- define its own models
-- define its own use cases
-- define its own providers
-- avoid cross-feature tight coupling
-
-Shared logic goes to:
-
-core/
-
----
-
-## Core module
-
-Contains reusable, feature-independent logic:
-
-- network config
-- interceptors
-- base classes
-- common widgets
-- error models
-- constants
+Shared, feature-independent logic belongs in `core/`.
 
 ---
 
 ## Anti-patterns to avoid
 
-- putting everything in core
-- skipping domain layer
-- calling API directly from UI
-- using DTOs inside widgets
-- mixing multiple features in one folder
-- creating shared repositories that break feature boundaries
-- adding business logic into providers without use cases
-- writing huge providers handling multiple responsibilities
+- Putting everything in core instead of feature folders
+- Skipping the domain layer
+- Calling API directly from UI
+- Using DTOs inside widgets
+- Mixing multiple features in one folder
+- Creating shared repositories that break feature boundaries
+- Adding business logic directly into providers instead of use cases
+- Writing oversized providers with multiple responsibilities
 
 ---
 
 ## Scaling rules
 
 When the app grows:
-
-- add new features under features/
-- do not expand existing features unnecessarily
-- keep domain independent
-- keep dependencies minimal
+- Add new features under `features/`
+- Do not expand existing features unnecessarily
+- Keep domain independent and dependencies minimal
 
 ---
 
-## Testing alignment
-
-Architecture must support:
-
-- unit testing domain layer easily
-- mocking repositories
-- testing presentation layer without real API
-
----
-
-## Summary
-
-This architecture enforces:
-
-- separation of concerns
-- scalability
-- maintainability
-- testability
-- API independence
-
-Every piece of code must respect its layer responsibility.
+## Quick reference
 
 If unsure where code belongs:
 
-- business logic → domain
+- Business logic → domain
 - UI state → presentation
-- API/DTO/mapping → data
+- API calls, DTOs, mapping → data

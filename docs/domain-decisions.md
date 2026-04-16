@@ -2,129 +2,65 @@
 
 ## Overview
 
-This document is used to capture **business rules, assumptions, and decisions** that are NOT explicitly defined in the OpenAPI or backend contract.
+This document captures **business rules, assumptions, and decisions** that are NOT explicitly defined in the OpenAPI or backend contract.
 
-It acts as a **source of truth for frontend domain behavior** when backend details are unclear or evolving.
+It acts as a source of truth for frontend domain behavior when backend details are unclear or evolving.
+
+For project-level boundaries (donor-only scope, no offline, no uploads, etc.), see `AGENTS.md`. This file only tracks decisions that required interpretation or assumption.
 
 ---
 
-## IMPORTANT RULES
+## Rules
 
 - Do NOT invent business logic in code
-- If a rule is unclear → check this file
-- If still unclear → implement minimal safe behavior and add a TODO
+- If a rule is unclear, check this file first
+- If still unclear, implement minimal safe behavior and add a TODO below
 - Always prefer backend truth over frontend assumptions
 
 ---
 
-## Current Decisions
+## Current decisions
 
-### 1. Donation Deletion Rule
+### 1. Donation deletion rule
 
-- Donations can only be deleted when backend allows it
-- Known constraint: only pending donations are deletable
+Donations can only be deleted when the backend allows it.
+
+Known constraint: only pending donations are deletable.
 
 UI behavior:
-
-- show delete option only for eligible donations (if status mapping available)
-- still rely on backend validation
-
----
-
-### 2. Donor Profile Requirement
-
-- User must complete donor profile after authentication
-- Main app is blocked until profile exists
+- Show the delete option only for eligible donations (when status mapping is available)
+- Always rely on backend validation as final authority
 
 ---
 
-### 3. Auth Requirement
+## Pending decisions
 
-- Entire app requires authentication
-- No guest mode
-
----
-
-### 4. Notifications
-
-- Notifications are in-app only
-- Use polling (no push notifications in v1)
+Add new decisions here as they arise during development.
 
 ---
 
-### 5. Inventory Usage
+## TODO template
 
-- Inventory is read-only
-- Used for in-kind donation only
+When a business rule is unclear, add an entry here using this format:
 
----
-
-### 6. Aid Requests Usage
-
-- Aid requests are read-only
-- Used for donor motivation only
-
----
-
-### 7. Offline Behavior
-
-- No offline-first logic
-- No sync queues
-- Minimal caching only if necessary
-
----
-
-### 8. File Upload
-
-- Not supported in v1
-
----
-
-### 9. Platform Scope
-
-- Android-first
-- Must still avoid platform-specific hacks
-
----
-
-## Pending Decisions
-
-Add new decisions here when needed.
-
----
-
-## TODO Template
-
-When something is unclear, add:
-
-- Description:
-- Current assumption:
-- Risk:
-- Needs backend confirmation:
+- **Description:**
+- **Current assumption:**
+- **Risk:**
+- **Needs backend confirmation:** Yes / No
 
 ---
 
 ## Example TODO
 
-Description: meaning of DonationStatus  
-Current assumption: 1 = Pending, 2 = Approved, 3 = Rejected  
-Risk: UI may show incorrect status  
-Needs backend confirmation: Yes  
+- **Description:** Meaning of DonationStatus enum values
+- **Current assumption:** 1 = Pending, 2 = Approved, 3 = Rejected
+- **Risk:** UI may display incorrect status labels
+- **Needs backend confirmation:** Yes
 
 ---
 
 ## Maintenance
 
-- update this file when new rules are discovered
-- keep it synchronized with backend understanding
-- remove TODOs once confirmed
-
----
-
-## Summary
-
-This file ensures:
-
-- no hidden assumptions
-- clear business logic
-- consistent behavior across the app
+- Update this file when new rules are discovered during development
+- Keep it synchronized with evolving backend understanding
+- Remove TODOs once confirmed with the backend team
