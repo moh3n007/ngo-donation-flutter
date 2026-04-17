@@ -507,9 +507,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String donationListTracking(String code) {
-    return 'Code $code';
-  }
+  String get donationListTrackingPrefix => 'Code';
 
   @override
   String get donationTypeUnknown => 'Unknown type';
@@ -616,6 +614,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get donationDetailTrackingLabel => 'Tracking code';
+
+  @override
+  String get donationDetailTrackingCopyTooltip => 'Copy to clipboard';
+
+  @override
+  String get donationDetailTrackingCopied => 'Tracking code copied';
 
   @override
   String get donationDetailItemsHeading => 'Items';

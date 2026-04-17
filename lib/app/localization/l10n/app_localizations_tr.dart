@@ -507,9 +507,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String donationListTracking(String code) {
-    return 'Kod $code';
-  }
+  String get donationListTrackingPrefix => 'Kod';
 
   @override
   String get donationTypeUnknown => 'Bilinmeyen tür';
@@ -617,6 +615,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get donationDetailTrackingLabel => 'Takip kodu';
+
+  @override
+  String get donationDetailTrackingCopyTooltip => 'Panoya kopyala';
+
+  @override
+  String get donationDetailTrackingCopied => 'Takip kodu kopyalandı';
 
   @override
   String get donationDetailItemsHeading => 'Kalemler';

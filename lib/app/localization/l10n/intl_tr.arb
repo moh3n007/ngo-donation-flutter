@@ -212,14 +212,7 @@
       }
     }
   },
-  "donationListTracking": "Kod {code}",
-  "@donationListTracking": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
+  "donationListTrackingPrefix": "Kod",
   "donationTypeCash": "Nakit",
   "donationTypeInKind": "Ayni",
   "donationTypeUnknown": "Bilinmeyen tür",
@@ -266,6 +259,8 @@
   "donationDetailAmountLabel": "Tutar",
   "donationDetailSubmittedLabel": "Gönderim",
   "donationDetailTrackingLabel": "Takip kodu",
+  "donationDetailTrackingCopyTooltip": "Panoya kopyala",
+  "donationDetailTrackingCopied": "Takip kodu kopyalandı",
   "donationDetailItemsHeading": "Kalemler",
   "donationDetailInventoryLine": "Envanter #{id} × {qty}",
   "@donationDetailInventoryLine": {

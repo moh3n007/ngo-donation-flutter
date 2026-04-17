@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../app/localization/l10n/app_localizations.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import 'donation_surface_card.dart';
 import '../../domain/entities/donation_detail.dart';
 import '../../domain/entities/donation_enums.dart';
 import 'donation_shared_visuals.dart';
+import 'donation_tracking_code_text.dart';
 
 /// Shared body content for [DonationDetailScreen] and any surface that needs the same layout.
 class DonationDetailSections extends StatelessWidget {
@@ -124,9 +127,16 @@ class DonationDetailSections extends StatelessWidget {
               iconColor: scheme.primary,
               label: l10n.donationDetailTrackingLabel,
               value: tracking,
+              valueChild: DonationTrackingCodeText(
+                code: tracking,
+                variant: DonationTrackingCodeVariant.detail,
+              ),
               scheme: scheme,
               textTheme: textTheme,
               emphasizeValue: true,
+              copyText: tracking,
+              copyTooltip: l10n.donationDetailTrackingCopyTooltip,
+              copiedMessage: l10n.donationDetailTrackingCopied,
             ),
           ),
         ],
@@ -224,6 +234,10 @@ class _DetailRow extends StatelessWidget {
     required this.scheme,
     required this.textTheme,
     this.emphasizeValue = false,
+    this.valueChild,
+    this.copyText,
+    this.copyTooltip,
+    this.copiedMessage,
   });
 
   final IconData icon;
@@ -233,9 +247,38 @@ class _DetailRow extends StatelessWidget {
   final ColorScheme scheme;
   final TextTheme textTheme;
   final bool emphasizeValue;
+  /// When set, shown instead of a plain [Text] for [value] (e.g. tracking code styling).
+  final Widget? valueChild;
+  final String? copyText;
+  final String? copyTooltip;
+  final String? copiedMessage;
+
+  Future<void> _copy(BuildContext context) async {
+    final text = copyText?.trim();
+    if (text == null || text.isEmpty || copiedMessage == null) {
+      return;
+    }
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!context.mounted) {
+      return;
+    }
+    showAppSnackBar(context, copiedMessage!, kind: AppSnackKind.success);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final valueStyle = emphasizeValue
+        ? textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)
+        : textTheme.bodyLarge;
+    final showCopy =
+        copyText != null &&
+        copyText!.trim().isNotEmpty &&
+        copyTooltip != null &&
+        copiedMessage != null;
+
+    final Widget valueWidget =
+        valueChild ?? Text(value, style: valueStyle);
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -253,12 +296,24 @@ class _DetailRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
-                value,
-                style: emphasizeValue
-                    ? textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)
-                    : textTheme.bodyLarge,
-              ),
+              if (showCopy)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: valueWidget),
+                    IconButton(
+                      tooltip: copyTooltip,
+                      visualDensity: VisualDensity.compact,
+                      style: IconButton.styleFrom(
+                        foregroundColor: scheme.primary,
+                      ),
+                      onPressed: () => _copy(context),
+                      icon: const Icon(Icons.copy_rounded, size: 22),
+                    ),
+                  ],
+                )
+              else
+                valueWidget,
             ],
           ),
         ),

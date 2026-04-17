@@ -1034,11 +1034,11 @@ abstract class AppLocalizations {
   /// **'{count} inventory lines'**
   String donationListInKindLines(int count);
 
-  /// No description provided for @donationListTracking.
+  /// No description provided for @donationListTrackingPrefix.
   ///
   /// In en, this message translates to:
-  /// **'Code {code}'**
-  String donationListTracking(String code);
+  /// **'Code'**
+  String get donationListTrackingPrefix;
 
   /// No description provided for @donationTypeUnknown.
   ///
@@ -1243,6 +1243,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tracking code'**
   String get donationDetailTrackingLabel;
+
+  /// No description provided for @donationDetailTrackingCopyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to clipboard'**
+  String get donationDetailTrackingCopyTooltip;
+
+  /// No description provided for @donationDetailTrackingCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code copied'**
+  String get donationDetailTrackingCopied;
 
   /// No description provided for @donationDetailItemsHeading.
   ///

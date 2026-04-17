@@ -5,6 +5,7 @@ import '../../../../app/localization/l10n/app_localizations.dart';
 import 'donation_surface_card.dart';
 import '../models/donation_card_view_model.dart';
 import 'donation_shared_visuals.dart';
+import 'donation_tracking_code_text.dart';
 
 /// Bordered card row for a donation (list + home activity).
 class DonationActivityCard extends StatelessWidget {
@@ -99,24 +100,42 @@ class DonationActivityCard extends StatelessWidget {
           ),
           if (tracking != null && tracking.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Icon(
-                  Icons.tag_rounded,
-                  size: 16,
-                  color: scheme.primary.withValues(alpha: 0.85),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    l10n.donationListTracking(tracking),
-                    style: textTheme.labelSmall?.copyWith(
-                      color: scheme.primary,
-                      fontWeight: FontWeight.w600,
+            Semantics(
+              label: '${l10n.donationListTrackingPrefix} $tracking',
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.tag_rounded,
+                    size: 16,
+                    color: scheme.primary.withValues(alpha: 0.85),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          l10n.donationListTrackingPrefix,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w500,
+                            height: DonationTrackingCodeText.compactLineHeight,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Expanded(
+                          child: DonationTrackingCodeText(
+                            code: tracking,
+                            variant: DonationTrackingCodeVariant.compact,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ],

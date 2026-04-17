@@ -215,14 +215,7 @@
       }
     }
   },
-  "donationListTracking": "Code {code}",
-  "@donationListTracking": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
+  "donationListTrackingPrefix": "Code",
   "donationTypeCash": "Cash",
   "donationTypeInKind": "In-kind",
   "donationTypeUnknown": "Unknown type",
@@ -269,6 +262,8 @@
   "donationDetailAmountLabel": "Amount",
   "donationDetailSubmittedLabel": "Submitted",
   "donationDetailTrackingLabel": "Tracking code",
+  "donationDetailTrackingCopyTooltip": "Copy to clipboard",
+  "donationDetailTrackingCopied": "Tracking code copied",
   "donationDetailItemsHeading": "Items",
   "donationDetailInventoryLine": "Inventory #{id} × {qty}",
   "@donationDetailInventoryLine": {
