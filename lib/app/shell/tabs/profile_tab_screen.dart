@@ -31,158 +31,118 @@ class ProfileTabScreen extends ConsumerWidget {
         children: [
           Expanded(
             child: CustomScrollView(
+              physics: const BouncingScrollPhysics(),
               slivers: [
-                SliverAppBar.large(
-                  pinned: true,
-                  backgroundColor: scheme.surface,
-                  surfaceTintColor: Colors.transparent,
-                  title: Text(l10n.tabProfileTitle),
+                SliverToBoxAdapter(
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                      child: Text(
+                        l10n.tabProfileTitle,
+                        style: textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                   sliver: SliverToBoxAdapter(
                     child: _ProfileHeaderCard(
                       user: user,
                       l10n: l10n,
                       scheme: scheme,
+                      textTheme: textTheme,
                     ),
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   sliver: SliverToBoxAdapter(
                     child: _SettingsCard(
                       scheme: scheme,
-                      children: [
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          leading: Icon(
-                            Icons.badge_outlined,
-                            color: scheme.primary,
-                          ),
-                          title: Text(l10n.profileTileEditDonorProfile),
-                          subtitle: Text(
-                            l10n.profileTileEditDonorProfileSubtitle,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                          trailing: Icon(
-                            Icons.chevron_right_rounded,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          onTap: () => _openEditDonorProfile(context, ref, l10n),
-                        ),
-                      ],
+                      child: _ProfileMenuTile(
+                        scheme: scheme,
+                        textTheme: textTheme,
+                        icon: Icons.badge_outlined,
+                        title: l10n.profileTileEditDonorProfile,
+                        subtitle: l10n.profileTileEditDonorProfileSubtitle,
+                        onTap: () =>
+                            _openEditDonorProfile(context, ref, l10n),
+                      ),
                     ),
                   ),
                 ),
                 SliverToBoxAdapter(
-                  child: _SectionHeading(text: l10n.profileSectionPreferences),
+                  child: _SectionHeading(
+                    text: l10n.profileSectionPreferences,
+                  ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                   sliver: SliverToBoxAdapter(
                     child: _SettingsCard(
                       scheme: scheme,
-                      children: [
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _ProfileMenuTile(
+                            scheme: scheme,
+                            textTheme: textTheme,
+                            icon: Icons.dark_mode_outlined,
+                            title: l10n.profileTileTheme,
+                            subtitle: _themeModeLabel(l10n, themeMode),
+                            onTap: () => _showThemeSheet(context, ref),
+                            showDividerBelow: true,
                           ),
-                          leading: Icon(
-                            Icons.dark_mode_outlined,
-                            color: scheme.primary,
+                          _ProfileMenuTile(
+                            scheme: scheme,
+                            textTheme: textTheme,
+                            icon: Icons.language_outlined,
+                            title: l10n.profileTileLanguage,
+                            subtitle: _localeLabel(l10n, localePref),
+                            onTap: () => _showLanguageSheet(context, ref),
                           ),
-                          title: Text(l10n.profileTileTheme),
-                          subtitle: Text(
-                            _themeModeLabel(l10n, themeMode),
-                            style: textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                          trailing: Icon(
-                            Icons.chevron_right_rounded,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          onTap: () => _showThemeSheet(context, ref),
-                        ),
-                        Divider(height: 1, color: scheme.outlineVariant),
-                        ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          leading: Icon(
-                            Icons.language_outlined,
-                            color: scheme.primary,
-                          ),
-                          title: Text(l10n.profileTileLanguage),
-                          subtitle: Text(
-                            _localeLabel(l10n, localePref),
-                            style: textTheme.bodySmall?.copyWith(
-                              color: scheme.onSurfaceVariant,
-                            ),
-                          ),
-                          trailing: Icon(
-                            Icons.chevron_right_rounded,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          onTap: () => _showLanguageSheet(context, ref),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          Material(
-            color: scheme.surface,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+              child: FilledButton.tonal(
+                style: FilledButton.styleFrom(
+                  foregroundColor: scheme.error,
+                  backgroundColor:
+                      scheme.errorContainer.withValues(alpha: 0.35),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: () {
+                  ref.read(appSessionNotifierProvider.notifier).logout();
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Divider(height: 1, color: scheme.outlineVariant),
-                    const SizedBox(height: 12),
+                    Icon(Icons.logout_rounded, color: scheme.error, size: 22),
+                    const SizedBox(width: 10),
                     Text(
-                      l10n.profileSectionAccount,
+                      l10n.authLogoutTooltip,
                       style: textTheme.titleSmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
+                        color: scheme.error,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: 0.5,
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.profileSignOutSubtitle,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: scheme.error,
-                        side: BorderSide(color: scheme.outlineVariant),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed: () {
-                        ref.read(appSessionNotifierProvider.notifier).logout();
-                      },
-                      icon: const Icon(Icons.logout_rounded),
-                      label: Text(l10n.authLogoutTooltip),
                     ),
                   ],
                 ),
@@ -269,7 +229,10 @@ class ProfileTabScreen extends ConsumerWidget {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      isScrollControlled: false,
+      backgroundColor: scheme.surfaceContainerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (BuildContext ctx) {
         Future<void> pick(ThemeMode mode) async {
           await ref.read(themeModeProvider.notifier).setThemeMode(mode);
@@ -292,10 +255,12 @@ class ProfileTabScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
                   child: Text(
                     l10n.profileBottomSheetChooseTheme,
-                    style: Theme.of(ctx).textTheme.titleMedium,
+                    style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 ListTile(
@@ -331,6 +296,10 @@ class ProfileTabScreen extends ConsumerWidget {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      backgroundColor: scheme.surfaceContainerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
       builder: (BuildContext ctx) {
         bool matches(Locale? a, Locale? b) {
           if (a == null && b == null) {
@@ -363,10 +332,12 @@ class ProfileTabScreen extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
                   child: Text(
                     l10n.profileBottomSheetChooseLanguage,
-                    style: Theme.of(ctx).textTheme.titleMedium,
+                    style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 ListTile(
@@ -398,71 +369,131 @@ class _ProfileHeaderCard extends StatelessWidget {
     required this.user,
     required this.l10n,
     required this.scheme,
+    required this.textTheme,
   });
 
   final AuthUser? user;
   final AppLocalizations l10n;
   final ColorScheme scheme;
+  final TextTheme textTheme;
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
     final name = (user?.fullName.trim().isNotEmpty ?? false)
         ? user!.fullName.trim()
         : l10n.profileNameFallback;
     final email = user?.email ?? '—';
     final initials = _initialsFromUser(user);
 
-    return Card(
-      elevation: 0,
-      color: scheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: scheme.outlineVariant.withValues(alpha: 0.45),
+        ),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            scheme.primaryContainer.withValues(alpha: 0.45),
+            scheme.surfaceContainerLow,
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: scheme.primary.withValues(alpha: 0.06),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircleAvatar(
-              radius: 36,
-              backgroundColor: scheme.primaryContainer,
-              foregroundColor: scheme.onPrimaryContainer,
-              child: Text(
-                initials,
-                style: textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: scheme.onPrimaryContainer,
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  colors: [
+                    scheme.primary.withValues(alpha: 0.85),
+                    scheme.tertiary.withValues(alpha: 0.75),
+                  ],
+                ),
+              ),
+              child: CircleAvatar(
+                radius: 34,
+                backgroundColor: scheme.surface,
+                child: CircleAvatar(
+                  radius: 31,
+                  backgroundColor: scheme.primaryContainer,
+                  foregroundColor: scheme.onPrimaryContainer,
+                  child: Text(
+                    initials,
+                    style: textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 18),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     name,
-                    style: textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
+                    style: textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.25,
+                      height: 1.2,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.profileAccountEmailLabel,
-                    style: textTheme.labelMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      letterSpacing: 0.2,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    email,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurface,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Icon(
+                          Icons.mail_outline_rounded,
+                          size: 16,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.profileAccountEmailLabel,
+                              style: textTheme.labelMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                                letterSpacing: 0.15,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              email,
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurface,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -506,15 +537,15 @@ class _SectionHeading extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
           text,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
             color: scheme.onSurfaceVariant,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.5,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.8,
           ),
         ),
       ),
@@ -523,24 +554,111 @@ class _SectionHeading extends StatelessWidget {
 }
 
 class _SettingsCard extends StatelessWidget {
-  const _SettingsCard({required this.scheme, required this.children});
+  const _SettingsCard({required this.scheme, required this.child});
 
   final ColorScheme scheme;
-  final List<Widget> children;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 0,
+    return Material(
       color: scheme.surfaceContainerLow,
+      elevation: 0,
+      shadowColor: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: scheme.outlineVariant.withValues(alpha: 0.35),
+        ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: children,
-      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
+
+class _ProfileMenuTile extends StatelessWidget {
+  const _ProfileMenuTile({
+    required this.scheme,
+    required this.textTheme,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.showDividerBelow = false,
+  });
+
+  final ColorScheme scheme;
+  final TextTheme textTheme;
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+  final bool showDividerBelow;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              child: Row(
+                children: [
+                  Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      color: scheme.primaryContainer.withValues(alpha: 0.55),
+                    ),
+                    child: Icon(icon, color: scheme.primary, size: 22),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.2,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          subtitle,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (showDividerBelow)
+          Divider(
+            height: 1,
+            thickness: 1,
+            indent: 76,
+            endIndent: 16,
+            color: scheme.outlineVariant.withValues(alpha: 0.45),
+          ),
+      ],
     );
   }
 }
