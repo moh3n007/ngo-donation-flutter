@@ -13,8 +13,14 @@ import '../widgets/inventory_picker_field.dart';
 enum _CreateKind { cash, inKind }
 
 /// Create cash or in-kind donation (client-validated before API).
+///
+/// When [prefillInKindInventory] is set (e.g. from inventory list), the form
+/// opens in in-kind mode with that product selected on the first line.
 class CreateDonationScreen extends ConsumerStatefulWidget {
-  const CreateDonationScreen({super.key});
+  const CreateDonationScreen({super.key, this.prefillInKindInventory});
+
+  /// Optional inventory row to pre-select for an in-kind donation.
+  final InventoryItem? prefillInKindInventory;
 
   @override
   ConsumerState<CreateDonationScreen> createState() =>
@@ -33,6 +39,17 @@ class _CreateDonationScreenState extends ConsumerState<CreateDonationScreen> {
   final _amount = TextEditingController();
   _CreateKind _kind = _CreateKind.cash;
   final List<_InKindLine> _lines = [_InKindLine()];
+
+  @override
+  void initState() {
+    super.initState();
+    final pre = widget.prefillInKindInventory;
+    final id = pre?.id;
+    if (pre != null && id != null && id >= 1) {
+      _kind = _CreateKind.inKind;
+      _lines[0].selectedInventory = pre;
+    }
+  }
 
   @override
   void dispose() {

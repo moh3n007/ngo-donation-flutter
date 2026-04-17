@@ -16,9 +16,6 @@ abstract final class AppRoutes {
   /// Pushed on the active tab’s [Navigator] from home (notifications inbox).
   static const String notificationsList = '/notifications/list';
 
-  /// Inventory item detail (Inventory tab stack).
-  static const String inventoryDetail = '/inventory/detail';
-
   /// Donations tab stack.
   static const String donationDetail = '/donations/detail';
   static const String donationCreate = '/donations/create';

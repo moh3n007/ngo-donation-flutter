@@ -457,9 +457,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inventoryItemFallback => '—';
 
   @override
-  String get inventoryDetailCategoryLabel => 'Category';
-
-  @override
   String get donationFABTooltip => 'New donation';
 
   @override

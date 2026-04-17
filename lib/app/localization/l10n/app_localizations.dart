@@ -938,12 +938,6 @@ abstract class AppLocalizations {
   /// **'—'**
   String get inventoryItemFallback;
 
-  /// No description provided for @inventoryDetailCategoryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get inventoryDetailCategoryLabel;
-
   /// No description provided for @donationFABTooltip.
   ///
   /// In en, this message translates to:

@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../features/inventory/domain/entities/inventory_list_sort.dart';
 import '../../../features/inventory/presentation/providers/inventory_notifier.dart';
-import '../../../features/inventory/presentation/screens/inventory_detail_screen.dart';
+import '../../../features/donations/presentation/screens/create_donation_screen.dart';
+import '../../../features/inventory/domain/entities/inventory_item.dart';
 import '../../../features/inventory/presentation/state/inventory_state.dart';
 import '../../../features/inventory/presentation/widgets/inventory_list_tile.dart';
 import '../../localization/l10n/app_localizations.dart';
@@ -94,11 +95,12 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
     }
   }
 
-  Future<void> _openDetail(int id) async {
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        settings: const RouteSettings(name: AppRoutes.inventoryDetail),
-        builder: (BuildContext context) => InventoryDetailScreen(itemId: id),
+  Future<void> _openDonateWithInventory(InventoryItem item) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        settings: const RouteSettings(name: AppRoutes.donationCreate),
+        builder: (BuildContext context) =>
+            CreateDonationScreen(prefillInKindInventory: item),
       ),
     );
   }
@@ -298,7 +300,7 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
                       item: item,
                       missingTitleFallback: l10n.inventoryItemFallback,
                       onTap: id != null
-                          ? () => unawaited(_openDetail(id))
+                          ? () => unawaited(_openDonateWithInventory(item))
                           : null,
                     ),
                   );

@@ -457,9 +457,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get inventoryItemFallback => '—';
 
   @override
-  String get inventoryDetailCategoryLabel => 'Kategori';
-
-  @override
   String get donationFABTooltip => 'Yeni bağış';
 
   @override

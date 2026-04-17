@@ -192,7 +192,6 @@
   "inventoryEmpty": "Try adjusting search, category, or sort.",
   "inventoryLoadError": "Could not load inventory.",
   "inventoryItemFallback": "—",
-  "inventoryDetailCategoryLabel": "Category",
   "donationFABTooltip": "New donation",
   "donationFilterAction": "Filter",
   "donationFilterSheetTitle": "Filters",

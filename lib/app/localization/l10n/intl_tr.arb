@@ -189,7 +189,6 @@
   "inventoryEmpty": "Arama, kategori veya sıralamayı değiştirin.",
   "inventoryLoadError": "Envanter yüklenemedi.",
   "inventoryItemFallback": "—",
-  "inventoryDetailCategoryLabel": "Kategori",
   "donationFABTooltip": "Yeni bağış",
   "donationFilterAction": "Filtre",
   "donationFilterSheetTitle": "Filtreler",
