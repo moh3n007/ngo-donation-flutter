@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/widgets/widgets.dart';
+import '../../../../core/widgets/app_outlined_surface_card.dart';
 import '../../domain/entities/aid_request_list_item.dart';
 import '../mappers/aid_request_category_icon_mapper.dart';
 
-/// Single aid request row: category icon, titles, category chip, date.
+/// Aid request row: outlined transparent card (inventory / donations list style).
 class AidRequestListTile extends StatelessWidget {
   const AidRequestListTile({
     super.key,
@@ -36,40 +36,39 @@ class AidRequestListTile extends StatelessWidget {
       dateLine = DateFormat.yMMMd(localeName).format(local);
     }
 
-    final radius = BorderRadius.circular(12);
-    const double leadingSize = 72;
-
-    return AppCard(
+    return AppOutlinedSurfaceCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: leadingSize,
-            height: leadingSize,
+            width: 48,
+            height: 48,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: scheme.primaryContainer.withValues(alpha: 0.75),
-                borderRadius: radius,
+                color: scheme.primaryContainer.withValues(alpha: 0.88),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Center(
                 child: Icon(
                   aidRequestCategoryIcon(item.category),
-                  size: 34,
+                  size: 24,
                   color: scheme.onPrimaryContainer,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  style: textTheme.titleMedium?.copyWith(
+                  style: textTheme.titleSmall?.copyWith(
                     color: scheme.onSurface,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
                   ),
                 ),
                 if (subtitle != null && subtitle.isNotEmpty) ...[
@@ -78,32 +77,13 @@ class AidRequestListTile extends StatelessWidget {
                     subtitle,
                     style: textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
+                      height: 1.35,
                     ),
                   ),
                 ],
                 if (category != null && category.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: scheme.primaryContainer.withValues(alpha: 0.65),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        child: Text(
-                          category,
-                          style: textTheme.labelMedium?.copyWith(
-                            color: scheme.onPrimaryContainer,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  _AidCategoryChip(label: category),
                 ],
                 if (dateLine != null) ...[
                   const SizedBox(height: 8),
@@ -118,6 +98,39 @@ class AidRequestListTile extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _AidCategoryChip extends StatelessWidget {
+  const _AidCategoryChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final fg = scheme.onSecondaryContainer;
+    final bg = scheme.secondaryContainer.withValues(alpha: 0.42);
+    final border = scheme.outline.withValues(
+      alpha: Theme.of(context).brightness == Brightness.dark ? 0.45 : 0.38,
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: border),
+      ),
+      child: Text(
+        label,
+        style: textTheme.labelSmall?.copyWith(
+          color: fg,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.1,
+        ),
       ),
     );
   }

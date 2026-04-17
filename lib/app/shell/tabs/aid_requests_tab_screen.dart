@@ -8,6 +8,9 @@ import '../../../features/aid_request/presentation/providers/aid_requests_notifi
 import '../../../features/aid_request/presentation/state/aid_requests_state.dart';
 import '../../../features/aid_request/presentation/widgets/aid_request_list_tile.dart';
 import '../../localization/l10n/app_localizations.dart';
+import '../main_shell_tab_indices.dart';
+import '../main_shell_tab_provider.dart';
+import '../tab_scroll_registry.dart';
 import '../widgets/shell_tab_app_bar_title.dart';
 
 class AidRequestsTabScreen extends ConsumerStatefulWidget {
@@ -30,6 +33,7 @@ class _AidRequestsTabScreenState extends ConsumerState<AidRequestsTabScreen> {
   @override
   void initState() {
     super.initState();
+    TabScrollRegistry.register(MainShellTab.aidRequests, _scrollToTop);
     _scrollController.addListener(_onScroll);
     _searchController.addListener(_onSearchControllerChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -39,6 +43,7 @@ class _AidRequestsTabScreenState extends ConsumerState<AidRequestsTabScreen> {
 
   @override
   void dispose() {
+    TabScrollRegistry.unregister(MainShellTab.aidRequests);
     _searchDebounce?.cancel();
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
@@ -54,6 +59,12 @@ class _AidRequestsTabScreenState extends ConsumerState<AidRequestsTabScreen> {
     }
   }
 
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
   void _onSearchChanged(String value) {
     _searchDebounce?.cancel();
     _searchDebounce = Timer(const Duration(milliseconds: 400), () {
@@ -65,6 +76,11 @@ class _AidRequestsTabScreenState extends ConsumerState<AidRequestsTabScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(mainShellTabIndexProvider, (int? prev, int next) {
+      if (next == MainShellTab.aidRequests && prev != next) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTop());
+      }
+    });
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final localeName = Localizations.localeOf(context).toString();

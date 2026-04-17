@@ -12,6 +12,9 @@ import '../../../features/inventory/presentation/state/inventory_state.dart';
 import '../../../features/inventory/presentation/widgets/inventory_list_tile.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../router.dart';
+import '../main_shell_tab_indices.dart';
+import '../main_shell_tab_provider.dart';
+import '../tab_scroll_registry.dart';
 import '../widgets/shell_tab_app_bar_title.dart';
 
 class InventoryTabScreen extends ConsumerStatefulWidget {
@@ -35,6 +38,7 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
   @override
   void initState() {
     super.initState();
+    TabScrollRegistry.register(MainShellTab.inventory, _scrollToTop);
     _scrollController.addListener(_onScroll);
     _searchController.addListener(_onTextControllersChanged);
     _categoryController.addListener(_onTextControllersChanged);
@@ -45,6 +49,7 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
 
   @override
   void dispose() {
+    TabScrollRegistry.unregister(MainShellTab.inventory);
     _searchDebounce?.cancel();
     _categoryDebounce?.cancel();
     _scrollController.removeListener(_onScroll);
@@ -60,6 +65,12 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
     final position = _scrollController.position;
     if (position.pixels > position.maxScrollExtent - 240) {
       unawaited(ref.read(inventoryNotifierProvider.notifier).loadMore());
+    }
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
     }
   }
 
@@ -159,6 +170,11 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(mainShellTabIndexProvider, (int? prev, int next) {
+      if (next == MainShellTab.inventory && prev != next) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTop());
+      }
+    });
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final state = ref.watch(inventoryNotifierProvider);

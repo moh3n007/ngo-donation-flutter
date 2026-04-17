@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/widgets.dart';
+import '../../../../core/widgets/app_outlined_surface_card.dart';
 import '../../domain/entities/inventory_item.dart';
 import '../mappers/inventory_category_icon_mapper.dart';
 
-/// Single inventory row: category-mapped leading icon, title, category chip.
+/// Inventory row: outlined transparent card (donations / shared list style).
 class InventoryListTile extends StatelessWidget {
   const InventoryListTile({
     super.key,
@@ -27,73 +27,91 @@ class InventoryListTile extends StatelessWidget {
         : missingTitleFallback;
     final category = item.category?.trim();
 
-    final radius = BorderRadius.circular(12);
-    const double leadingSize = 72;
-
-    final leading = SizedBox(
-      width: leadingSize,
-      height: leadingSize,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: scheme.primaryContainer.withValues(alpha: 0.75),
-          borderRadius: radius,
-        ),
-        child: Center(
-          child: Icon(
-            inventoryCategoryIcon(category),
-            size: 34,
-            color: scheme.onPrimaryContainer,
-          ),
-        ),
-      ),
-    );
-
-    return AppCard(
+    return AppOutlinedSurfaceCard(
       onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          leading,
-          const SizedBox(width: 16),
+          SizedBox(
+            width: 48,
+            height: 48,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer.withValues(alpha: 0.88),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Center(
+                child: Icon(
+                  inventoryCategoryIcon(category),
+                  size: 24,
+                  color: scheme.onPrimaryContainer,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
-                  style: textTheme.titleMedium?.copyWith(
+                  style: textTheme.titleSmall?.copyWith(
                     color: scheme.onSurface,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
+                    height: 1.25,
                   ),
                 ),
                 if (category != null && category.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: scheme.primaryContainer.withValues(alpha: 0.65),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        child: Text(
-                          category,
-                          style: textTheme.labelMedium?.copyWith(
-                            color: scheme.onPrimaryContainer,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  _InventoryCategoryChip(label: category),
                 ],
               ],
             ),
           ),
+          if (onTap != null) ...[
+            const SizedBox(width: 4),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: scheme.outlineVariant,
+              size: 22,
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _InventoryCategoryChip extends StatelessWidget {
+  const _InventoryCategoryChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final fg = scheme.onSecondaryContainer;
+    final bg = scheme.secondaryContainer.withValues(alpha: 0.42);
+    final border = scheme.outline.withValues(
+      alpha: Theme.of(context).brightness == Brightness.dark ? 0.45 : 0.38,
+    );
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: border),
+      ),
+      child: Text(
+        label,
+        style: textTheme.labelSmall?.copyWith(
+          color: fg,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.1,
+        ),
       ),
     );
   }

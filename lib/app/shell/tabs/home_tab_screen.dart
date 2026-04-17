@@ -14,13 +14,47 @@ import '../../../features/home/presentation/providers/notification_unread_provid
 import '../../../features/notifications/presentation/pages/notifications_list_page.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../router.dart';
+import '../main_shell_tab_indices.dart';
+import '../main_shell_tab_provider.dart';
+import '../tab_scroll_registry.dart';
 
 /// Donor home: donation summary, recent donations & notifications.
-class HomeTabScreen extends ConsumerWidget {
+class HomeTabScreen extends ConsumerStatefulWidget {
   const HomeTabScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeTabScreen> createState() => _HomeTabScreenState();
+}
+
+class _HomeTabScreenState extends ConsumerState<HomeTabScreen> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    TabScrollRegistry.register(MainShellTab.home, _scrollToTop);
+  }
+
+  @override
+  void dispose() {
+    TabScrollRegistry.unregister(MainShellTab.home);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<int>(mainShellTabIndexProvider, (int? prev, int next) {
+      if (next == MainShellTab.home && prev != next) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTop());
+      }
+    });
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final topPad = MediaQuery.paddingOf(context).top;
@@ -64,6 +98,7 @@ class HomeTabScreen extends ConsumerWidget {
                           .refresh();
                     },
                     child: CustomScrollView(
+                      controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(
                         parent: BouncingScrollPhysics(),
                       ),

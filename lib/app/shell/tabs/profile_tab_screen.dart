@@ -11,12 +11,46 @@ import '../../localization/l10n/app_localizations.dart';
 import '../../session/app_session_notifier.dart';
 import '../../settings/locale_preference_notifier.dart';
 import '../../settings/theme_mode_notifier.dart';
+import '../main_shell_tab_indices.dart';
+import '../main_shell_tab_provider.dart';
+import '../tab_scroll_registry.dart';
 
-class ProfileTabScreen extends ConsumerWidget {
+class ProfileTabScreen extends ConsumerStatefulWidget {
   const ProfileTabScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ProfileTabScreen> createState() => _ProfileTabScreenState();
+}
+
+class _ProfileTabScreenState extends ConsumerState<ProfileTabScreen> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    TabScrollRegistry.register(MainShellTab.profile, _scrollToTop);
+  }
+
+  @override
+  void dispose() {
+    TabScrollRegistry.unregister(MainShellTab.profile);
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen<int>(mainShellTabIndexProvider, (int? prev, int next) {
+      if (next == MainShellTab.profile && prev != next) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTop());
+      }
+    });
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -31,6 +65,7 @@ class ProfileTabScreen extends ConsumerWidget {
         children: [
           Expanded(
             child: CustomScrollView(
+              controller: _scrollController,
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverToBoxAdapter(

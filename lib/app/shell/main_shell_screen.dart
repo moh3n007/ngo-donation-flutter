@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../localization/l10n/app_localizations.dart';
+import 'main_shell_tab_indices.dart';
 import 'main_shell_tab_provider.dart';
+import 'tab_scroll_registry.dart';
 import 'tabs/aid_requests_tab_screen.dart';
 import 'tabs/donations_tab_screen.dart';
 import 'tabs/home_tab_screen.dart';
@@ -20,7 +22,16 @@ class MainShellScreen extends ConsumerStatefulWidget {
 
 class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   final List<GlobalKey<NavigatorState>> _tabNavigatorKeys =
-      List<GlobalKey<NavigatorState>>.generate(5, (_) => GlobalKey());
+      List<GlobalKey<NavigatorState>>.generate(
+        MainShellTab.count,
+        (_) => GlobalKey(),
+      );
+
+  late final List<NavigatorObserver> _tabScrollObservers =
+      List<NavigatorObserver>.generate(
+        MainShellTab.count,
+        TabRoutePopScrollObserver.new,
+      );
 
   static const List<Widget> _tabRoots = [
     HomeTabScreen(),
@@ -58,9 +69,10 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
         backgroundColor: scheme.surfaceContainer,
         body: IndexedStack(
           index: index,
-          children: List<Widget>.generate(5, (int i) {
+          children: List<Widget>.generate(MainShellTab.count, (int i) {
             return Navigator(
               key: _tabNavigatorKeys[i],
+              observers: <NavigatorObserver>[_tabScrollObservers[i]],
               onGenerateRoute: (RouteSettings settings) {
                 return MaterialPageRoute<void>(
                   settings: settings,
@@ -74,6 +86,14 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
           backgroundColor: scheme.surfaceContainer,
           selectedIndex: index,
           onDestinationSelected: (int i) {
+            final previous = ref.read(mainShellTabIndexProvider);
+            if (i != previous) {
+              // Each tab has its own [Navigator]; without this, pushed routes
+              // (e.g. create donation) stay on the stack when switching tabs.
+              _tabNavigatorKeys[previous].currentState?.popUntil(
+                (Route<dynamic> route) => route.isFirst,
+              );
+            }
             ref.read(mainShellTabIndexProvider.notifier).setTab(i);
           },
           destinations: [

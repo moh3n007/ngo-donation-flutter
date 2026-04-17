@@ -12,6 +12,9 @@ import '../../../features/donations/presentation/widgets/donation_list_tile.dart
 import '../../../features/donations/presentation/widgets/donations_summary_card.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../router.dart';
+import '../main_shell_tab_indices.dart';
+import '../main_shell_tab_provider.dart';
+import '../tab_scroll_registry.dart';
 import '../widgets/shell_tab_app_bar_title.dart';
 
 class DonationsTabScreen extends ConsumerStatefulWidget {
@@ -27,6 +30,7 @@ class _DonationsTabScreenState extends ConsumerState<DonationsTabScreen> {
   @override
   void initState() {
     super.initState();
+    TabScrollRegistry.register(MainShellTab.donations, _scrollToTop);
     _scrollController.addListener(_onScroll);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(ref.read(donationNotifierProvider.notifier).refresh());
@@ -35,9 +39,16 @@ class _DonationsTabScreenState extends ConsumerState<DonationsTabScreen> {
 
   @override
   void dispose() {
+    TabScrollRegistry.unregister(MainShellTab.donations);
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+    }
   }
 
   void _onScroll() {
@@ -198,6 +209,11 @@ class _DonationsTabScreenState extends ConsumerState<DonationsTabScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<int>(mainShellTabIndexProvider, (int? prev, int next) {
+      if (next == MainShellTab.donations && prev != next) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToTop());
+      }
+    });
     final l10n = AppLocalizations.of(context)!;
     final state = ref.watch(donationNotifierProvider);
     final notifier = ref.read(donationNotifierProvider.notifier);
