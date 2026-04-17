@@ -1,8 +1,7 @@
-import 'dart:convert';
-
 import 'package:ngo_donation_api/ngo_donation_api.dart';
 
 import '../../../app/localization/l10n/app_localizations.dart';
+import 'notification_payload_parse.dart';
 
 /// Result of formatting [NotificationDto.data] for display.
 sealed class NotificationBodyContent {
@@ -59,7 +58,7 @@ NotificationBodyDonation _formatDonationOutcome(
   String raw,
 ) {
   final verified = messageType == NotificationMessageType.number11;
-  final map = _tryJsonMap(raw);
+  final map = tryNotificationDataJsonMap(raw);
   var code = _resolveDonationCode(map, raw);
   if (code.isEmpty) {
     code = '—';
@@ -85,7 +84,7 @@ String _resolveDonationCode(Map<String, dynamic>? map, String raw) {
     if (tc != null && tc.toString().trim().isNotEmpty) {
       return tc.toString().trim();
     }
-    final id = _coerceToInt(map['donationId'] ?? map['id']);
+    final id = coerceNotificationInt(map['donationId'] ?? map['id']);
     if (id != null) {
       return '#$id';
     }
@@ -99,32 +98,4 @@ String _resolveDonationCode(Map<String, dynamic>? map, String raw) {
   }
 
   return '';
-}
-
-Map<String, dynamic>? _tryJsonMap(String raw) {
-  try {
-    final decoded = jsonDecode(raw);
-    if (decoded is Map) {
-      return Map<String, dynamic>.from(decoded);
-    }
-  } on Object {
-    // Not JSON.
-  }
-  return null;
-}
-
-int? _coerceToInt(Object? v) {
-  if (v == null) {
-    return null;
-  }
-  if (v is int) {
-    return v;
-  }
-  if (v is num) {
-    return v.toInt();
-  }
-  if (v is String) {
-    return int.tryParse(v.trim());
-  }
-  return null;
 }

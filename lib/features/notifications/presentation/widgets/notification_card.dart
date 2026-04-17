@@ -3,7 +3,10 @@ import 'package:intl/intl.dart';
 import 'package:ngo_donation_api/ngo_donation_api.dart';
 
 import '../../../../app/localization/l10n/app_localizations.dart';
+import '../../domain/notification_tap_action.dart';
+import '../mappers/notification_tap_mapper.dart';
 import '../notification_data_formatter.dart';
+import '../notification_tap_navigation.dart';
 
 /// Single notification row in [NotificationsListView].
 class NotificationCard extends StatelessWidget {
@@ -25,14 +28,20 @@ class NotificationCard extends StatelessWidget {
     final read = notification.isRead == true;
     final visual = notificationMessageVisual(scheme, msgType);
     final title = notificationMessageTitle(l10n, msgType);
-    final body = formatNotificationDataBody(
-      l10n,
-      msgType,
-      notification.data,
-    );
+    final body = formatNotificationDataBody(l10n, msgType, notification.data);
     final hasBody = switch (body) {
       NotificationBodyPlain(:final text) => text.isNotEmpty,
       NotificationBodyDonation() => true,
+    };
+
+    final tapAction = mapNotificationTapAction(notification);
+    final borderRadius = BorderRadius.circular(20);
+    final VoidCallback? onTap = switch (tapAction) {
+      NotificationTapNone() => null,
+      NotificationTapOpenDonation() => () => navigateForNotificationTap(
+        context,
+        tapAction,
+      ),
     };
 
     return Material(
@@ -42,7 +51,7 @@ class NotificationCard extends StatelessWidget {
           ? scheme.surfaceContainerHighest.withValues(alpha: 0.45)
           : scheme.surfaceContainerHighest.withValues(alpha: 0.85),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: borderRadius,
         side: BorderSide(
           color: read
               ? scheme.outlineVariant.withValues(alpha: 0.25)
@@ -50,119 +59,127 @@ class NotificationCard extends StatelessWidget {
           width: read ? 1 : 1.2,
         ),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(
-                width: 5,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      visual.accent,
-                      visual.accent.withValues(alpha: 0.65),
-                    ],
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: borderRadius,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  width: 5,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        visual.accent,
+                        visual.accent.withValues(alpha: 0.65),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: visual.accent.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(14),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: visual.accent.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Icon(
+                                visual.icon,
+                                size: 22,
+                                color: visual.accent,
+                              ),
                             ),
-                            child: Icon(
-                              visual.icon,
-                              size: 22,
-                              color: visual.accent,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 6,
-                                  crossAxisAlignment:
-                                      WrapCrossAlignment.center,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: visual.accent
-                                            .withValues(alpha: 0.12),
-                                        borderRadius:
-                                            BorderRadius.circular(20),
-                                      ),
-                                      child: Text(
-                                        title,
-                                        style: textTheme.labelLarge?.copyWith(
-                                          color: visual.accent,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 0.2,
-                                        ),
-                                      ),
-                                    ),
-                                    if (!read)
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 6,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    children: [
                                       Container(
-                                        width: 8,
-                                        height: 8,
-                                        margin: const EdgeInsets.only(left: 2),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 4,
+                                        ),
                                         decoration: BoxDecoration(
-                                          color: scheme.primary,
-                                          shape: BoxShape.circle,
+                                          color: visual.accent.withValues(
+                                            alpha: 0.12,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            20,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          title,
+                                          style: textTheme.labelLarge?.copyWith(
+                                            color: visual.accent,
+                                            fontWeight: FontWeight.w700,
+                                            letterSpacing: 0.2,
+                                          ),
                                         ),
                                       ),
-                                  ],
-                                ),
-                                if (hasBody) ...[
-                                  const SizedBox(height: 10),
-                                  NotificationBodyParagraph(
-                                    body: body,
-                                    read: read,
-                                    scheme: scheme,
-                                    textTheme: textTheme,
-                                    accent: visual.accent,
+                                      if (!read)
+                                        Container(
+                                          width: 8,
+                                          height: 8,
+                                          margin: const EdgeInsets.only(
+                                            left: 2,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: scheme.primary,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
+                                    ],
                                   ),
+                                  if (hasBody) ...[
+                                    const SizedBox(height: 10),
+                                    NotificationBodyParagraph(
+                                      body: body,
+                                      read: read,
+                                      scheme: scheme,
+                                      textTheme: textTheme,
+                                      accent: visual.accent,
+                                    ),
+                                  ],
                                 ],
-                              ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (notification.createdAt != null) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            '${DateFormat.yMMMd(locale).format(notification.createdAt!)} · '
+                            '${DateFormat.jm(locale).format(notification.createdAt!)}',
+                            style: textTheme.labelMedium?.copyWith(
+                              color: scheme.onSurfaceVariant,
                             ),
                           ),
                         ],
-                      ),
-                      if (notification.createdAt != null) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          '${DateFormat.yMMMd(locale).format(notification.createdAt!)} · '
-                          '${DateFormat.jm(locale).format(notification.createdAt!)}',
-                          style: textTheme.labelMedium?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                          ),
-                        ),
                       ],
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -193,13 +210,13 @@ class NotificationBodyParagraph extends StatelessWidget {
 
     return switch (body) {
       NotificationBodyPlain(:final text) => Text(
-          text,
-          style: textTheme.bodyLarge?.copyWith(
-            height: 1.4,
-            fontWeight: read ? FontWeight.w400 : FontWeight.w600,
-            color: scheme.onSurface,
-          ),
+        text,
+        style: textTheme.bodyLarge?.copyWith(
+          height: 1.4,
+          fontWeight: read ? FontWeight.w400 : FontWeight.w600,
+          color: scheme.onSurface,
         ),
+      ),
       NotificationBodyDonation(:final prefix, :final code, :final suffix) =>
         Text.rich(
           TextSpan(
@@ -263,41 +280,36 @@ String notificationMessageTitle(
   NotificationMessageType? t,
 ) {
   return switch (t) {
-    null => (
-        icon: Icons.notifications_outlined,
-        accent: scheme.primary,
-      ),
+    null => (icon: Icons.notifications_outlined, accent: scheme.primary),
     NotificationMessageType.number1 ||
     NotificationMessageType.number2 ||
     NotificationMessageType.number3 ||
-    NotificationMessageType.number4 =>
-      (
-        icon: Icons.mark_email_read_outlined,
-        accent: scheme.tertiary,
-      ),
+    NotificationMessageType.number4 => (
+      icon: Icons.mark_email_read_outlined,
+      accent: scheme.tertiary,
+    ),
     NotificationMessageType.number10 => (
-        icon: Icons.volunteer_activism_outlined,
-        accent: scheme.primary,
-      ),
+      icon: Icons.volunteer_activism_outlined,
+      accent: scheme.primary,
+    ),
     NotificationMessageType.number11 => (
-        icon: Icons.volunteer_activism_outlined,
-        accent: const Color(0xFF66BB6A),
-      ),
+      icon: Icons.volunteer_activism_outlined,
+      accent: const Color(0xFF66BB6A),
+    ),
     NotificationMessageType.number12 => (
-        icon: Icons.volunteer_activism_outlined,
-        accent: const Color(0xFFEF5350),
-      ),
+      icon: Icons.volunteer_activism_outlined,
+      accent: const Color(0xFFEF5350),
+    ),
     NotificationMessageType.number20 ||
     NotificationMessageType.number21 ||
     NotificationMessageType.number22 ||
-    NotificationMessageType.number23 =>
-      (
-        icon: Icons.campaign_outlined,
-        accent: scheme.secondary,
-      ),
+    NotificationMessageType.number23 => (
+      icon: Icons.campaign_outlined,
+      accent: scheme.secondary,
+    ),
     NotificationMessageType.number30 => (
-        icon: Icons.local_shipping_outlined,
-        accent: scheme.primary,
-      ),
+      icon: Icons.local_shipping_outlined,
+      accent: scheme.primary,
+    ),
   };
 }
