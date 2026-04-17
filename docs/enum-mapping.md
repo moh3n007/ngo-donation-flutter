@@ -98,6 +98,20 @@ Mapping:
 
 ---
 
+## NotificationMessageType — `data` field
+
+The `NotificationDto.data` string is **type-specific**. The app formats it in
+`lib/features/notifications/presentation/notification_data_formatter.dart`.
+Extend that module when new payload shapes are confirmed.
+
+| Message type | Expected `data` (initial) |
+|--------------|-------------------------|
+| 11 DonationVerified | Donation payload: JSON with optional `donationType` / `type` / `donation_type` (1 cash, 2 in-kind), `amount`, `currency`, `donationId` / `id`, `trackingCode` / `tracking`; or a single digit `1`/`2` for donation type only. |
+| 12 DonationRejected | Same as 11. |
+| Others | Shown as plain text until a formatter exists. |
+
+---
+
 ## Usage rules by layer
 
 ### Domain layer

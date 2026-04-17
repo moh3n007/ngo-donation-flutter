@@ -620,6 +620,24 @@ abstract class AppLocalizations {
   /// **'In-kind - {count} items'**
   String homeActivityInKindWithCount(int count);
 
+  /// No description provided for @homeNotificationIconTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotificationIconTooltip;
+
+  /// No description provided for @notificationsInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsInboxTitle;
+
+  /// No description provided for @notificationsInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get notificationsInboxEmpty;
+
   /// No description provided for @homeSectionActivity.
   ///
   /// In en, this message translates to:
@@ -793,6 +811,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get notificationFallback;
+
+  /// No description provided for @notificationDataDonationVerifiedBodyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donation with code '**
+  String get notificationDataDonationVerifiedBodyBefore;
+
+  /// No description provided for @notificationDataDonationVerifiedBodyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **' was approved.'**
+  String get notificationDataDonationVerifiedBodyAfter;
+
+  /// No description provided for @notificationDataDonationRejectedBodyBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donation with code '**
+  String get notificationDataDonationRejectedBodyBefore;
+
+  /// No description provided for @notificationDataDonationRejectedBodyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **' was not approved.'**
+  String get notificationDataDonationRejectedBodyAfter;
 }
 
 class _AppLocalizationsDelegate

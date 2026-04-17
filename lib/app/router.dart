@@ -12,6 +12,9 @@ abstract final class AppRoutes {
 
   static const String authLogin = '/auth/login';
   static const String authRegister = '/auth/register';
+
+  /// Pushed on the active tab’s [Navigator] from home (notifications inbox).
+  static const String notificationsList = '/notifications/list';
 }
 
 /// Builds routes for the **auth-only** nested [Navigator] (login ↔ register).

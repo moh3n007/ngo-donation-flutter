@@ -51,6 +51,15 @@ final class HomeRemoteDataSource extends BaseApiService {
     );
   }
 
+  /// PATCH `/api/Notifications/{id}/read`
+  Future<void> markNotificationAsRead(int id) async {
+    try {
+      await client.notifications.apiNotificationsIdReadPatch(id: id);
+    } on DioException catch (e) {
+      throw mapDioException(e);
+    }
+  }
+
   /// Uses raw JSON so `currency` can be `"TL"` / `"TRY"` (not only enum `1`).
   Future<DonationListPageParsed> fetchDonationsPage({
     int page = 1,

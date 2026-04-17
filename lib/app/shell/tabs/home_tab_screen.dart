@@ -7,7 +7,10 @@ import '../../../features/auth/presentation/providers/auth_notifier.dart';
 import '../../../features/donor_profile/presentation/widgets/donor_profile_screen_decor.dart';
 import '../../../features/home/presentation/models/home_dashboard_data.dart';
 import '../../../features/home/presentation/providers/home_dashboard_provider.dart';
+import '../../../features/home/presentation/providers/notification_unread_provider.dart';
+import '../../../features/notifications/presentation/pages/notifications_list_page.dart';
 import '../../localization/l10n/app_localizations.dart';
+import '../../router.dart';
 
 /// Donor home: donation summary, recent donations & notifications.
 class HomeTabScreen extends ConsumerWidget {
@@ -30,78 +33,202 @@ class HomeTabScreen extends ConsumerWidget {
               gradient: donorProfilePageBackdrop(scheme),
             ),
           ),
-          dashboard.when(
-            loading: () => Center(
-              child: Padding(
-                padding: EdgeInsets.only(top: topPad + 48),
-                child: const CircularProgressIndicator(),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, topPad + 8, 20, 12),
+                child: const _HomeAppHeader(),
               ),
-            ),
-            error: (Object? _, StackTrace? _) => _HomeError(
-              onRetry: () => ref.invalidate(homeDashboardProvider),
-            ),
-            data: (data) => RefreshIndicator(
-              color: scheme.primary,
-              onRefresh: () async {
-                ref.invalidate(homeDashboardProvider);
-                await ref.read(homeDashboardProvider.future);
-              },
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
+              Expanded(
+                child: dashboard.when(
+                  loading: () => const Center(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 32),
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
+                  error: (Object? _, StackTrace? _) => _HomeError(
+                    onRetry: () => ref.invalidate(homeDashboardProvider),
+                  ),
+                  data: (data) => RefreshIndicator(
+                    color: scheme.primary,
+                    onRefresh: () async {
+                      ref.invalidate(homeDashboardProvider);
+                      await ref.read(homeDashboardProvider.future);
+                      await ref
+                          .read(notificationUnreadProvider.notifier)
+                          .refresh();
+                    },
+                    child: CustomScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                            child: _HomeHeader(ref: ref),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                            child: Text(
+                              AppLocalizations.of(context)!.homeSectionImpact,
+                              style: textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: _ImpactCard(data: data),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
+                            child: Text(
+                              AppLocalizations.of(context)!.homeSectionActivity,
+                              style: textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: _ActivityList(
+                              data: data,
+                              locale: Localizations.localeOf(context),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(20, topPad + 16, 20, 8),
-                      child: _HomeHeader(ref: ref),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-                      child: Text(
-                        AppLocalizations.of(context)!.homeSectionImpact,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: _ImpactCard(data: data),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
-                      child: Text(
-                        AppLocalizations.of(context)!.homeSectionActivity,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: _ActivityList(
-                        data: data,
-                        locale: Localizations.localeOf(context),
-                      ),
-                    ),
-                  ),
-                ],
               ),
-            ),
+            ],
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Top bar: screen title and notifications entry (not overlapping the hero card).
+class _HomeAppHeader extends ConsumerWidget {
+  const _HomeAppHeader();
+
+  Future<void> _openInbox(BuildContext context, WidgetRef ref) async {
+    // Root navigator: cover the whole shell (tabs + bottom bar) so notifications
+    // is a separate full-screen flow, not a nested route under the Home tab.
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: AppRoutes.notificationsList),
+        builder: (context) => const NotificationsListPage(),
+      ),
+    );
+    if (!context.mounted) {
+      return;
+    }
+    await ref.read(notificationUnreadProvider.notifier).refresh();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasUnread = ref.watch(notificationUnreadProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          l10n.navHome,
+          style: textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.4,
+          ),
+        ),
+        const Spacer(),
+        Tooltip(
+          message: l10n.homeNotificationIconTooltip,
+          child: Material(
+            elevation: 1.5,
+            shadowColor: scheme.shadow.withValues(alpha: 0.18),
+            color: Colors.transparent,
+            borderRadius: BorderRadius.circular(18),
+            child: InkWell(
+              onTap: () => _openInbox(context, ref),
+              borderRadius: BorderRadius.circular(18),
+              child: Ink(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      scheme.primaryContainer.withValues(alpha: 0.75),
+                      scheme.secondaryContainer.withValues(alpha: 0.35),
+                    ],
+                  ),
+                  border: Border.all(
+                    color: scheme.outlineVariant.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: SizedBox(
+                  width: 50,
+                  height: 50,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    alignment: Alignment.center,
+                    children: [
+                      Icon(
+                        Icons.notifications_rounded,
+                        size: 26,
+                        color: scheme.primary,
+                      ),
+                      if (hasUnread)
+                        Positioned(
+                          right: 9,
+                          top: 9,
+                          child: Container(
+                            width: 11,
+                            height: 11,
+                            decoration: BoxDecoration(
+                              color: scheme.error,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: scheme.surface,
+                                width: 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: scheme.error.withValues(alpha: 0.5),
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 1),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

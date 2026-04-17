@@ -139,6 +139,9 @@
       }
     }
   },
+  "homeNotificationIconTooltip": "Notifications",
+  "notificationsInboxTitle": "Notifications",
+  "notificationsInboxEmpty": "No notifications yet.",
   "homeSectionActivity": "Recent donations",
   "homeSectionUpdates": "Updates",
   "homeEmptyActivity": "No donations yet — they will appear here.",
@@ -167,5 +170,9 @@
   "notificationMsg22": "Distribution",
   "notificationMsg23": "Aid rejected",
   "notificationMsg30": "Delivered",
-  "notificationFallback": "Update"
+  "notificationFallback": "Update",
+  "notificationDataDonationVerifiedBodyBefore": "Your donation with code ",
+  "notificationDataDonationVerifiedBodyAfter": " was approved.",
+  "notificationDataDonationRejectedBodyBefore": "Your donation with code ",
+  "notificationDataDonationRejectedBodyAfter": " was not approved."
 }

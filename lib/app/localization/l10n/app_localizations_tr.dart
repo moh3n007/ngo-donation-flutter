@@ -296,6 +296,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get homeNotificationIconTooltip => 'Bildirimler';
+
+  @override
+  String get notificationsInboxTitle => 'Bildirimler';
+
+  @override
+  String get notificationsInboxEmpty => 'Henüz bildirim yok.';
+
+  @override
   String get homeSectionActivity => 'Son bağışlar';
 
   @override
@@ -381,4 +390,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notificationFallback => 'Güncelleme';
+
+  @override
+  String get notificationDataDonationVerifiedBodyBefore => 'Kodu ';
+
+  @override
+  String get notificationDataDonationVerifiedBodyAfter =>
+      ' olan bağışınız onaylandı.';
+
+  @override
+  String get notificationDataDonationRejectedBodyBefore => 'Kodu ';
+
+  @override
+  String get notificationDataDonationRejectedBodyAfter =>
+      ' olan bağışınız reddedildi.';
 }

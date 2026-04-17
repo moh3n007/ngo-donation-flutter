@@ -296,6 +296,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeNotificationIconTooltip => 'Notifications';
+
+  @override
+  String get notificationsInboxTitle => 'Notifications';
+
+  @override
+  String get notificationsInboxEmpty => 'No notifications yet.';
+
+  @override
   String get homeSectionActivity => 'Recent donations';
 
   @override
@@ -381,4 +390,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationFallback => 'Update';
+
+  @override
+  String get notificationDataDonationVerifiedBodyBefore =>
+      'Your donation with code ';
+
+  @override
+  String get notificationDataDonationVerifiedBodyAfter => ' was approved.';
+
+  @override
+  String get notificationDataDonationRejectedBodyBefore =>
+      'Your donation with code ';
+
+  @override
+  String get notificationDataDonationRejectedBodyAfter => ' was not approved.';
 }

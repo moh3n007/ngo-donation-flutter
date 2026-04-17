@@ -136,6 +136,9 @@
       }
     }
   },
+  "homeNotificationIconTooltip": "Bildirimler",
+  "notificationsInboxTitle": "Bildirimler",
+  "notificationsInboxEmpty": "Henüz bildirim yok.",
   "homeSectionActivity": "Son bağışlar",
   "homeSectionUpdates": "Güncellemeler",
   "homeEmptyActivity": "Henüz bağış yok — burada görünecek.",
@@ -164,5 +167,9 @@
   "notificationMsg22": "Dağıtım",
   "notificationMsg23": "Talep reddedildi",
   "notificationMsg30": "Teslim edildi",
-  "notificationFallback": "Güncelleme"
+  "notificationFallback": "Güncelleme",
+  "notificationDataDonationVerifiedBodyBefore": "Kodu ",
+  "notificationDataDonationVerifiedBodyAfter": " olan bağışınız onaylandı.",
+  "notificationDataDonationRejectedBodyBefore": "Kodu ",
+  "notificationDataDonationRejectedBodyAfter": " olan bağışınız reddedildi."
 }
