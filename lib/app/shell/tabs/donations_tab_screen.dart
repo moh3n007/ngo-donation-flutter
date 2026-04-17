@@ -12,6 +12,7 @@ import '../../../features/donations/presentation/widgets/donation_list_tile.dart
 import '../../../features/donations/presentation/widgets/donations_summary_card.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../router.dart';
+import '../widgets/shell_tab_app_bar_title.dart';
 
 class DonationsTabScreen extends ConsumerStatefulWidget {
   const DonationsTabScreen({super.key});
@@ -209,23 +210,9 @@ class _DonationsTabScreenState extends ConsumerState<DonationsTabScreen> {
       appBar: AppBar(
         backgroundColor: scheme.surfaceContainer,
         surfaceTintColor: Colors.transparent,
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: scheme.primaryContainer.withValues(alpha: 0.55),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.volunteer_activism_rounded,
-                size: 22,
-                color: scheme.onPrimaryContainer,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(child: Text(l10n.tabDonationsTitle)),
-          ],
+        title: ShellTabAppBarTitle(
+          icon: Icons.volunteer_activism_rounded,
+          title: l10n.tabDonationsTitle,
         ),
         actions: [
           Padding(

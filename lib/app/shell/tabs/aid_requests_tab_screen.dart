@@ -8,6 +8,7 @@ import '../../../features/aid_request/presentation/providers/aid_requests_notifi
 import '../../../features/aid_request/presentation/state/aid_requests_state.dart';
 import '../../../features/aid_request/presentation/widgets/aid_request_list_tile.dart';
 import '../../localization/l10n/app_localizations.dart';
+import '../widgets/shell_tab_app_bar_title.dart';
 
 class AidRequestsTabScreen extends ConsumerStatefulWidget {
   const AidRequestsTabScreen({super.key});
@@ -71,7 +72,15 @@ class _AidRequestsTabScreenState extends ConsumerState<AidRequestsTabScreen> {
     final notifier = ref.read(aidRequestsNotifierProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabAidRequestsTitle)),
+      backgroundColor: scheme.surfaceContainer,
+      appBar: AppBar(
+        backgroundColor: scheme.surfaceContainer,
+        surfaceTintColor: Colors.transparent,
+        title: ShellTabAppBarTitle(
+          icon: Icons.campaign_rounded,
+          title: l10n.tabAidRequestsTitle,
+        ),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

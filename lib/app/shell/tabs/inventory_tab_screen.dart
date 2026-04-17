@@ -12,6 +12,7 @@ import '../../../features/inventory/presentation/state/inventory_state.dart';
 import '../../../features/inventory/presentation/widgets/inventory_list_tile.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../router.dart';
+import '../widgets/shell_tab_app_bar_title.dart';
 
 class InventoryTabScreen extends ConsumerStatefulWidget {
   const InventoryTabScreen({super.key});
@@ -164,7 +165,29 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
     final notifier = ref.read(inventoryNotifierProvider.notifier);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabInventoryTitle)),
+      backgroundColor: scheme.surfaceContainer,
+      appBar: AppBar(
+        backgroundColor: scheme.surfaceContainer,
+        surfaceTintColor: Colors.transparent,
+        title: ShellTabAppBarTitle(
+          icon: Icons.inventory_2_rounded,
+          title: l10n.tabInventoryTitle,
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: IconButton(
+              tooltip: l10n.inventorySortLabel,
+              style: IconButton.styleFrom(
+                backgroundColor: scheme.secondaryContainer.withValues(alpha: 0.85),
+                foregroundColor: scheme.onSecondaryContainer,
+              ),
+              onPressed: () => unawaited(_showSortBottomSheet()),
+              icon: const Icon(Icons.sort_rounded),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -194,44 +217,32 @@ class _InventoryTabScreenState extends ConsumerState<InventoryTabScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _categoryController,
-                    onChanged: _onCategoryChanged,
-                    textInputAction: TextInputAction.done,
-                    decoration: InputDecoration(
-                      hintText: l10n.inventoryCategoryHint,
-                      prefixIcon: Icon(
-                        Icons.filter_list_rounded,
-                        color: scheme.primary,
+            child: TextField(
+              controller: _categoryController,
+              onChanged: _onCategoryChanged,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                hintText: l10n.inventoryCategoryHint,
+                prefixIcon: Icon(
+                  Icons.filter_list_rounded,
+                  color: scheme.primary,
+                ),
+                suffixIcon: _categoryController.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).cancelButtonLabel,
+                        onPressed: () {
+                          _categoryController.clear();
+                          unawaited(notifier.applyCategory(''));
+                        },
+                        icon: Icon(
+                          Icons.clear_rounded,
+                          color: scheme.outline,
+                        ),
                       ),
-                      suffixIcon: _categoryController.text.isEmpty
-                          ? null
-                          : IconButton(
-                              tooltip: MaterialLocalizations.of(
-                                context,
-                              ).cancelButtonLabel,
-                              onPressed: () {
-                                _categoryController.clear();
-                                unawaited(notifier.applyCategory(''));
-                              },
-                              icon: Icon(
-                                Icons.clear_rounded,
-                                color: scheme.outline,
-                              ),
-                            ),
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.inventorySortLabel,
-                  onPressed: () => unawaited(_showSortBottomSheet()),
-                  icon: Icon(Icons.sort_rounded, color: scheme.primary),
-                ),
-              ],
+              ),
             ),
           ),
           Expanded(
