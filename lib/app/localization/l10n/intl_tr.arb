@@ -171,5 +171,10 @@
   "notificationDataDonationVerifiedBodyBefore": "Kodu ",
   "notificationDataDonationVerifiedBodyAfter": " olan bağışınız onaylandı.",
   "notificationDataDonationRejectedBodyBefore": "Kodu ",
-  "notificationDataDonationRejectedBodyAfter": " olan bağışınız reddedildi."
+  "notificationDataDonationRejectedBodyAfter": " olan bağışınız reddedildi.",
+  "aidRequestsSearchHint": "Anahtar kelime ile ara",
+  "aidRequestsEmptyTitle": "Henüz talep yok",
+  "aidRequestsEmpty": "Farklı bir arama terimi deneyin.",
+  "aidRequestsLoadError": "Yardım talepleri yüklenemedi.",
+  "aidRequestsItemFallback": "—"
 }

@@ -1,8 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Network image with placeholder, error fallback, and disk caching.
-class AppNetworkImage extends StatelessWidget {
+import '../di/providers.dart';
+import '../utils/resolve_backend_media_url.dart';
+
+/// Network image with placeholder, error fallback, disk caching, and optional
+/// Bearer auth for same-origin API media (relative URLs resolved with [apiBaseUrl]).
+class AppNetworkImage extends ConsumerStatefulWidget {
   const AppNetworkImage({
     super.key,
     required this.imageUrl,
@@ -19,30 +24,58 @@ class AppNetworkImage extends StatelessWidget {
   final BorderRadius? borderRadius;
 
   @override
+  ConsumerState<AppNetworkImage> createState() => _AppNetworkImageState();
+}
+
+class _AppNetworkImageState extends ConsumerState<AppNetworkImage> {
+  late final Future<String?> _accessTokenFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _accessTokenFuture = ref.read(secureTokenStorageProvider).readAccessToken();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final trimmed = imageUrl.trim();
+    final env = ref.watch(environmentProvider);
+    final resolved = resolveBackendMediaUrl(widget.imageUrl, env.apiBaseUrl);
 
-    Widget child;
-    if (trimmed.isEmpty) {
-      child = _Fallback(scheme: scheme, icon: Icons.hide_image_outlined);
-    } else {
-      child = CachedNetworkImage(
-        imageUrl: trimmed,
-        fit: fit,
-        width: width,
-        height: height,
-        placeholder: (context, url) => _Placeholder(scheme: scheme),
-        errorWidget: (context, url, error) =>
-            _Fallback(scheme: scheme, icon: Icons.broken_image_outlined),
-      );
+    if (resolved == null) {
+      return _Fallback(scheme: scheme, icon: Icons.hide_image_outlined);
     }
 
-    if (borderRadius != null) {
-      child = ClipRRect(borderRadius: borderRadius!, child: child);
-    }
+    return FutureBuilder<String?>(
+      future: _accessTokenFuture,
+      builder: (BuildContext context, AsyncSnapshot<String?> snap) {
+        final token = snap.data;
+        final headers =
+            token != null &&
+                token.isNotEmpty &&
+                shouldAttachBearerForUrl(resolved, env.apiBaseUrl)
+            ? <String, String>{'Authorization': 'Bearer $token'}
+            : null;
 
-    return child;
+        Widget child = CachedNetworkImage(
+          imageUrl: resolved.toString(),
+          fit: widget.fit,
+          width: widget.width,
+          height: widget.height,
+          httpHeaders: headers,
+          placeholder: (BuildContext context, String url) =>
+              _Placeholder(scheme: scheme),
+          errorWidget: (BuildContext context, String url, Object error) =>
+              _Fallback(scheme: scheme, icon: Icons.broken_image_outlined),
+        );
+
+        if (widget.borderRadius != null) {
+          child = ClipRRect(borderRadius: widget.borderRadius!, child: child);
+        }
+
+        return child;
+      },
+    );
   }
 }
 

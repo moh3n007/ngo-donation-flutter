@@ -404,4 +404,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get notificationDataDonationRejectedBodyAfter =>
       ' olan bağışınız reddedildi.';
+
+  @override
+  String get aidRequestsSearchHint => 'Anahtar kelime ile ara';
+
+  @override
+  String get aidRequestsEmptyTitle => 'Henüz talep yok';
+
+  @override
+  String get aidRequestsEmpty => 'Farklı bir arama terimi deneyin.';
+
+  @override
+  String get aidRequestsLoadError => 'Yardım talepleri yüklenemedi.';
+
+  @override
+  String get aidRequestsItemFallback => '—';
 }

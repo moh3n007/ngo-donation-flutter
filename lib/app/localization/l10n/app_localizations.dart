@@ -835,6 +835,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **' was not approved.'**
   String get notificationDataDonationRejectedBodyAfter;
+
+  /// No description provided for @aidRequestsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by keyword'**
+  String get aidRequestsSearchHint;
+
+  /// No description provided for @aidRequestsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet'**
+  String get aidRequestsEmptyTitle;
+
+  /// No description provided for @aidRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term.'**
+  String get aidRequestsEmpty;
+
+  /// No description provided for @aidRequestsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load aid requests.'**
+  String get aidRequestsLoadError;
+
+  /// No description provided for @aidRequestsItemFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get aidRequestsItemFallback;
 }
 
 class _AppLocalizationsDelegate

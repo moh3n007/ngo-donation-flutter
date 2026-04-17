@@ -174,5 +174,10 @@
   "notificationDataDonationVerifiedBodyBefore": "Your donation with code ",
   "notificationDataDonationVerifiedBodyAfter": " was approved.",
   "notificationDataDonationRejectedBodyBefore": "Your donation with code ",
-  "notificationDataDonationRejectedBodyAfter": " was not approved."
+  "notificationDataDonationRejectedBodyAfter": " was not approved.",
+  "aidRequestsSearchHint": "Search by keyword",
+  "aidRequestsEmptyTitle": "No requests yet",
+  "aidRequestsEmpty": "Try a different search term.",
+  "aidRequestsLoadError": "Could not load aid requests.",
+  "aidRequestsItemFallback": "—"
 }

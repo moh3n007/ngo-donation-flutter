@@ -404,4 +404,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationDataDonationRejectedBodyAfter => ' was not approved.';
+
+  @override
+  String get aidRequestsSearchHint => 'Search by keyword';
+
+  @override
+  String get aidRequestsEmptyTitle => 'No requests yet';
+
+  @override
+  String get aidRequestsEmpty => 'Try a different search term.';
+
+  @override
+  String get aidRequestsLoadError => 'Could not load aid requests.';
+
+  @override
+  String get aidRequestsItemFallback => '—';
 }
