@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/widgets/app_snackbar.dart';
 import '../../../features/auth/domain/entities/auth_user.dart';
 import '../../../features/auth/presentation/providers/auth_notifier.dart';
+import '../../../features/donor_profile/domain/entities/donor_profile_lookup.dart';
+import '../../../features/donor_profile/presentation/providers/donor_profile_providers.dart';
+import '../../../features/donor_profile/presentation/screens/edit_donor_profile_screen.dart';
 import '../../localization/l10n/app_localizations.dart';
 import '../../session/app_session_notifier.dart';
 import '../../settings/locale_preference_notifier.dart';
@@ -41,6 +45,38 @@ class ProfileTabScreen extends ConsumerWidget {
                       user: user,
                       l10n: l10n,
                       scheme: scheme,
+                    ),
+                  ),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  sliver: SliverToBoxAdapter(
+                    child: _SettingsCard(
+                      scheme: scheme,
+                      children: [
+                        ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
+                          leading: Icon(
+                            Icons.badge_outlined,
+                            color: scheme.primary,
+                          ),
+                          title: Text(l10n.profileTileEditDonorProfile),
+                          subtitle: Text(
+                            l10n.profileTileEditDonorProfileSubtitle,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
+                          ),
+                          trailing: Icon(
+                            Icons.chevron_right_rounded,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                          onTap: () => _openEditDonorProfile(context, ref, l10n),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -164,6 +200,56 @@ class ProfileTabScreen extends ConsumerWidget {
       ThemeMode.light => l10n.profileThemeLight,
       ThemeMode.dark => l10n.profileThemeDark,
     };
+  }
+
+  static Future<void> _openEditDonorProfile(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    final result = await ref.read(getDonorProfileUseCaseProvider).call();
+    if (!context.mounted) {
+      return;
+    }
+    if (result.isFailure) {
+      showAppSnackBar(
+        context,
+        result.failureOrNull?.message ?? l10n.donorProfileLoadError,
+        kind: AppSnackKind.error,
+      );
+      return;
+    }
+    final lookup = result.valueOrNull!;
+    switch (lookup) {
+      case DonorProfileMissing():
+        showAppSnackBar(
+          context,
+          l10n.donorProfileLoadError,
+          kind: AppSnackKind.error,
+        );
+        return;
+      case DonorProfileFound(:final profile):
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (ctx) => EditDonorProfileScreen(
+              initialProfile: profile,
+              forbidExit: false,
+              onSuccess: () async {
+                if (ctx.mounted) {
+                  Navigator.of(ctx).pop();
+                }
+                if (context.mounted) {
+                  showAppSnackBar(
+                    context,
+                    l10n.donorProfileEditSuccess,
+                    kind: AppSnackKind.success,
+                  );
+                }
+              },
+            ),
+          ),
+        );
+    }
   }
 
   static String _localeLabel(AppLocalizations l10n, Locale? locale) {

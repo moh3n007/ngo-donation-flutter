@@ -425,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @donorProfileSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'We need a few details before you can use the app. Donor type options follow the backend contract until business labels are confirmed.'**
+  /// **'We need a few details before you can use the app.'**
   String get donorProfileSubtitle;
 
   /// No description provided for @donorProfileDonorTypeLabel.
@@ -437,20 +437,32 @@ abstract class AppLocalizations {
   /// No description provided for @donorProfileDonorTypeOption1.
   ///
   /// In en, this message translates to:
-  /// **'Type 1 (unmapped)'**
+  /// **'Individual'**
   String get donorProfileDonorTypeOption1;
 
   /// No description provided for @donorProfileDonorTypeOption2.
   ///
   /// In en, this message translates to:
-  /// **'Type 2 (unmapped)'**
+  /// **'Corporate'**
   String get donorProfileDonorTypeOption2;
+
+  /// No description provided for @donorProfileDonorTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get donorProfileDonorTypeUnknown;
 
   /// No description provided for @donorProfilePhoneLabel.
   ///
   /// In en, this message translates to:
   /// **'Phone'**
   String get donorProfilePhoneLabel;
+
+  /// No description provided for @donorProfilePhoneMaskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0(xxx)xxx-xx-xx'**
+  String get donorProfilePhoneMaskHint;
 
   /// No description provided for @donorProfileAddressLabel.
   ///
@@ -488,11 +500,65 @@ abstract class AppLocalizations {
   /// **'Enter your phone number.'**
   String get donorProfileValidationPhoneRequired;
 
-  /// No description provided for @donorProfileValidationPhoneMinLength.
+  /// No description provided for @donorProfileValidationPhoneMask.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid phone number (at least 5 characters).'**
-  String get donorProfileValidationPhoneMinLength;
+  /// **'Enter the full number in format 0(xxx)xxx-xx-xx (11 digits).'**
+  String get donorProfileValidationPhoneMask;
+
+  /// No description provided for @donorProfileValidationFieldMaxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at most {max} characters.'**
+  String donorProfileValidationFieldMaxLength(int max);
+
+  /// No description provided for @donorProfileEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit donor profile'**
+  String get donorProfileEditTitle;
+
+  /// No description provided for @donorProfileEditSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your contact details. Donor type cannot be changed here.'**
+  String get donorProfileEditSubtitle;
+
+  /// No description provided for @donorProfileEditSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get donorProfileEditSaveButton;
+
+  /// No description provided for @donorProfileEditSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved.'**
+  String get donorProfileEditSuccess;
+
+  /// No description provided for @donorProfileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your donor profile.'**
+  String get donorProfileLoadError;
+
+  /// No description provided for @donorProfileReadOnlyDonorTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor type'**
+  String get donorProfileReadOnlyDonorTypeLabel;
+
+  /// No description provided for @profileTileEditDonorProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor details'**
+  String get profileTileEditDonorProfile;
+
+  /// No description provided for @profileTileEditDonorProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone and address; organization for corporate donors'**
+  String get profileTileEditDonorProfileSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -21,7 +21,10 @@ The OpenAPI specification includes numeric enums without clear labels. This file
 
 Description: type of donor
 
-Mapping: TODO
+Mapping: 
+
+- Individual = 1
+- Corporate = 2
 
 ---
 
@@ -29,7 +32,10 @@ Mapping: TODO
 
 Description: type of donation
 
-Mapping: TODO
+Mapping: 
+
+- Cash = 1
+- InKind = 2
 
 ---
 
@@ -37,7 +43,11 @@ Mapping: TODO
 
 Description: status of donation
 
-Mapping: TODO
+Mapping: 
+
+- Pending = 1
+- Verified = 2
+- Rejected = 3
 
 ---
 
@@ -45,7 +55,12 @@ Mapping: TODO
 
 Description: status of aid request
 
-Mapping: TODO
+Mapping: 
+
+- Pending = 1
+- Approved = 2
+- Rejected = 3
+- Fulfilled = 4
 
 ---
 
@@ -53,7 +68,12 @@ Mapping: TODO
 
 Description: notification category
 
-Mapping: TODO
+Mapping: 
+
+- Pending = 1
+- Approved = 2
+- Rejected = 3
+- Fulfilled = 4
 
 ---
 
@@ -61,7 +81,20 @@ Mapping: TODO
 
 Description: type of notification message
 
-Mapping: TODO
+Mapping: 
+
+- NewDonorRegistration = 1
+- WelcomeDonorAccount = 2
+- UserPromotedToStaff = 3
+- StaffRoleGrantedToUser = 4
+- NewDonationSubmitted = 10
+- DonationVerified = 11
+- DonationRejected = 12
+- AidRequestCreated = 20
+- AidRequestApproved = 21
+- DistributionAssigned = 22
+- AidRequestRejected = 23
+- DistributionDelivered = 30
 
 ---
 

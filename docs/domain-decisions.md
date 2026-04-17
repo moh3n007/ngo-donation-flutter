@@ -21,7 +21,17 @@ For project-level boundaries (donor-only scope, no offline, no uploads, etc.), s
 
 ## Current decisions
 
-### 1. Donation deletion rule
+### 1. Donor profile “complete” for routing
+
+The backend exposes donor profiles without a separate “completion” flag in the OpenAPI contract the app uses.
+
+**App rule:** a donor profile is **complete** for navigation when the phone matches the client rule: **exactly 11 digits** (normalized), **starting with `0`**, per `docs/enum-mapping.md`-aligned UX using the Turkish-style mask `0(xxx)xxx-xx-xx`. The app sends **digits only** (no mask characters) to the API. If `GET /api/Donor/me` returns a profile that fails this check, the user is routed to the edit-profile gate (`AppSessionPhase.profileIncomplete`) until a valid phone is saved (via update).
+
+This aligns create-profile validation with post-login checks.
+
+---
+
+### 2. Donation deletion rule
 
 Donations can only be deleted when the backend allows it.
 

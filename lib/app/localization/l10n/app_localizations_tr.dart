@@ -185,19 +185,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get donorProfileSubtitle =>
-      'Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var. Bağışçı türü seçenekleri, iş etiketleri netleşene kadar arka uç sözleşmesine uygundur.';
+      'Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var.';
 
   @override
   String get donorProfileDonorTypeLabel => 'Bağışçı türü';
 
   @override
-  String get donorProfileDonorTypeOption1 => 'Tür 1 (eşlenmemiş)';
+  String get donorProfileDonorTypeOption1 => 'Bireysel';
 
   @override
-  String get donorProfileDonorTypeOption2 => 'Tür 2 (eşlenmemiş)';
+  String get donorProfileDonorTypeOption2 => 'Kurumsal';
+
+  @override
+  String get donorProfileDonorTypeUnknown => 'Bilinmiyor';
 
   @override
   String get donorProfilePhoneLabel => 'Telefon';
+
+  @override
+  String get donorProfilePhoneMaskHint => '0(xxx)xxx-xx-xx';
 
   @override
   String get donorProfileAddressLabel => 'Adres (isteğe bağlı)';
@@ -218,6 +224,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get donorProfileValidationPhoneRequired => 'Telefon numaranızı girin.';
 
   @override
-  String get donorProfileValidationPhoneMinLength =>
-      'Geçerli bir telefon girin (en az 5 karakter).';
+  String get donorProfileValidationPhoneMask =>
+      'Tam numarayı 0(xxx)xxx-xx-xx biçiminde girin (11 rakam).';
+
+  @override
+  String donorProfileValidationFieldMaxLength(int max) {
+    return 'En fazla $max karakter olmalıdır.';
+  }
+
+  @override
+  String get donorProfileEditTitle => 'Bağışçı profilini düzenle';
+
+  @override
+  String get donorProfileEditSubtitle =>
+      'İletişim bilgilerinizi güncelleyin. Bağışçı türü burada değiştirilemez.';
+
+  @override
+  String get donorProfileEditSaveButton => 'Değişiklikleri kaydet';
+
+  @override
+  String get donorProfileEditSuccess => 'Profil kaydedildi.';
+
+  @override
+  String get donorProfileLoadError => 'Bağışçı profiliniz yüklenemedi.';
+
+  @override
+  String get donorProfileReadOnlyDonorTypeLabel => 'Bağışçı türü';
+
+  @override
+  String get profileTileEditDonorProfile => 'Bağışçı bilgileri';
+
+  @override
+  String get profileTileEditDonorProfileSubtitle =>
+      'Telefon ve adres; kuruluş yalnızca kurumsal bağışçılar için';
 }

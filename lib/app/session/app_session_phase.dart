@@ -12,6 +12,9 @@ enum AppSessionPhase {
   /// Authenticated but donor profile missing; must create profile.
   profileRequired,
 
+  /// Profile exists but fails app completeness rules (e.g. missing phone); must edit.
+  profileIncomplete,
+
   /// Donor profile OK; main app shell.
   ready,
 }

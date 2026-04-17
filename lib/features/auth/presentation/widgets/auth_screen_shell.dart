@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/localization/l10n/app_localizations.dart';
-
 /// Full-viewport auth layout: soft gradient, centered card area, footer hint.
 class AuthScreenShell extends StatelessWidget {
   const AuthScreenShell({
@@ -19,7 +17,6 @@ class AuthScreenShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final l10n = AppLocalizations.of(context)!;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -77,17 +74,6 @@ class AuthScreenShell extends StatelessWidget {
                     ),
                   );
                 },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-              child: Text(
-                l10n.authDonorOnlyHint,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                  height: 1.35,
-                ),
-                textAlign: TextAlign.center,
               ),
             ),
           ],

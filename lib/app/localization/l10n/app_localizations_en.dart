@@ -185,19 +185,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get donorProfileSubtitle =>
-      'We need a few details before you can use the app. Donor type options follow the backend contract until business labels are confirmed.';
+      'We need a few details before you can use the app.';
 
   @override
   String get donorProfileDonorTypeLabel => 'Donor type';
 
   @override
-  String get donorProfileDonorTypeOption1 => 'Type 1 (unmapped)';
+  String get donorProfileDonorTypeOption1 => 'Individual';
 
   @override
-  String get donorProfileDonorTypeOption2 => 'Type 2 (unmapped)';
+  String get donorProfileDonorTypeOption2 => 'Corporate';
+
+  @override
+  String get donorProfileDonorTypeUnknown => 'Unknown';
 
   @override
   String get donorProfilePhoneLabel => 'Phone';
+
+  @override
+  String get donorProfilePhoneMaskHint => '0(xxx)xxx-xx-xx';
 
   @override
   String get donorProfileAddressLabel => 'Address (optional)';
@@ -218,6 +224,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donorProfileValidationPhoneRequired => 'Enter your phone number.';
 
   @override
-  String get donorProfileValidationPhoneMinLength =>
-      'Enter a valid phone number (at least 5 characters).';
+  String get donorProfileValidationPhoneMask =>
+      'Enter the full number in format 0(xxx)xxx-xx-xx (11 digits).';
+
+  @override
+  String donorProfileValidationFieldMaxLength(int max) {
+    return 'Must be at most $max characters.';
+  }
+
+  @override
+  String get donorProfileEditTitle => 'Edit donor profile';
+
+  @override
+  String get donorProfileEditSubtitle =>
+      'Update your contact details. Donor type cannot be changed here.';
+
+  @override
+  String get donorProfileEditSaveButton => 'Save changes';
+
+  @override
+  String get donorProfileEditSuccess => 'Profile saved.';
+
+  @override
+  String get donorProfileLoadError => 'Could not load your donor profile.';
+
+  @override
+  String get donorProfileReadOnlyDonorTypeLabel => 'Donor type';
+
+  @override
+  String get profileTileEditDonorProfile => 'Donor details';
+
+  @override
+  String get profileTileEditDonorProfileSubtitle =>
+      'Phone and address; organization for corporate donors';
 }

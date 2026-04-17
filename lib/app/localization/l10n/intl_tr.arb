@@ -75,16 +75,34 @@
   "profileNameFallback": "Bağışçı",
   "profileSignOutSubtitle": "Bu cihazdaki bağışçı oturumunuzu kapatın.",
   "donorProfileTitle": "Bağışçı profiliniz",
-  "donorProfileSubtitle": "Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var. Bağışçı türü seçenekleri, iş etiketleri netleşene kadar arka uç sözleşmesine uygundur.",
+  "donorProfileSubtitle": "Uygulamayı kullanmadan önce birkaç bilgiye ihtiyacımız var.",
   "donorProfileDonorTypeLabel": "Bağışçı türü",
-  "donorProfileDonorTypeOption1": "Tür 1 (eşlenmemiş)",
-  "donorProfileDonorTypeOption2": "Tür 2 (eşlenmemiş)",
+  "donorProfileDonorTypeOption1": "Bireysel",
+  "donorProfileDonorTypeOption2": "Kurumsal",
+  "donorProfileDonorTypeUnknown": "Bilinmiyor",
   "donorProfilePhoneLabel": "Telefon",
+  "donorProfilePhoneMaskHint": "0(xxx)xxx-xx-xx",
   "donorProfileAddressLabel": "Adres (isteğe bağlı)",
   "donorProfileCityLabel": "Şehir (isteğe bağlı)",
   "donorProfileCountryLabel": "Ülke (isteğe bağlı)",
   "donorProfileOrganizationLabel": "Kuruluş (isteğe bağlı)",
   "donorProfileSubmitButton": "Kaydet ve devam et",
   "donorProfileValidationPhoneRequired": "Telefon numaranızı girin.",
-  "donorProfileValidationPhoneMinLength": "Geçerli bir telefon girin (en az 5 karakter)."
+  "donorProfileValidationPhoneMask": "Tam numarayı 0(xxx)xxx-xx-xx biçiminde girin (11 rakam).",
+  "donorProfileValidationFieldMaxLength": "En fazla {max} karakter olmalıdır.",
+  "@donorProfileValidationFieldMaxLength": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "donorProfileEditTitle": "Bağışçı profilini düzenle",
+  "donorProfileEditSubtitle": "İletişim bilgilerinizi güncelleyin. Bağışçı türü burada değiştirilemez.",
+  "donorProfileEditSaveButton": "Değişiklikleri kaydet",
+  "donorProfileEditSuccess": "Profil kaydedildi.",
+  "donorProfileLoadError": "Bağışçı profiliniz yüklenemedi.",
+  "donorProfileReadOnlyDonorTypeLabel": "Bağışçı türü",
+  "profileTileEditDonorProfile": "Bağışçı bilgileri",
+  "profileTileEditDonorProfileSubtitle": "Telefon ve adres; kuruluş yalnızca kurumsal bağışçılar için"
 }

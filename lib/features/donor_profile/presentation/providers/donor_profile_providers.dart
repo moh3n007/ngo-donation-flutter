@@ -6,6 +6,7 @@ import '../../data/repositories/donor_repository_impl.dart';
 import '../../domain/repositories/donor_repository.dart';
 import '../../domain/usecases/create_donor_profile.dart';
 import '../../domain/usecases/get_donor_profile.dart';
+import '../../domain/usecases/update_donor_profile.dart';
 
 final donorProfileMapperProvider = Provider<DonorProfileMapper>((ref) {
   return DonorProfileMapper();
@@ -24,4 +25,8 @@ final getDonorProfileUseCaseProvider = Provider<GetDonorProfile>((ref) {
 
 final createDonorProfileUseCaseProvider = Provider<CreateDonorProfile>((ref) {
   return CreateDonorProfile(ref.watch(donorRepositoryProvider));
+});
+
+final updateDonorProfileUseCaseProvider = Provider<UpdateDonorProfile>((ref) {
+  return UpdateDonorProfile(ref.watch(donorRepositoryProvider));
 });

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/donor_profile/presentation/screens/create_donor_profile_screen.dart';
+import '../features/donor_profile/presentation/screens/edit_donor_profile_screen.dart';
 import 'localization/l10n/app_localizations.dart';
 import 'session/app_session_notifier.dart';
 import 'session/app_session_phase.dart';
@@ -37,29 +38,6 @@ class _NgoDonationAppState extends ConsumerState<NgoDonationApp> {
 
     final sessionNotifier = ref.read(appSessionNotifierProvider.notifier);
 
-    final Widget home = switch (session.phase) {
-      AppSessionPhase.bootstrapping => SessionGateScreen(
-        showLoading: session.sessionErrorMessage == null,
-        errorMessage: session.sessionErrorMessage,
-        onRetry: session.sessionErrorMessage != null
-            ? sessionNotifier.retrySessionGate
-            : null,
-      ),
-      AppSessionPhase.unauthenticated => const AuthFlowShell(),
-      AppSessionPhase.resolvingProfile => SessionGateScreen(
-        showLoading: session.sessionErrorMessage == null,
-        errorMessage: session.sessionErrorMessage,
-        onRetry: session.sessionErrorMessage != null
-            ? sessionNotifier.retrySessionGate
-            : null,
-      ),
-      AppSessionPhase.profileRequired => CreateDonorProfileScreen(
-        onProfileCreated: () =>
-            ref.read(appSessionNotifierProvider.notifier).completeAfterSignIn(),
-      ),
-      AppSessionPhase.ready => const MainShellScreen(),
-    };
-
     return MaterialApp(
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
@@ -68,7 +46,52 @@ class _NgoDonationAppState extends ConsumerState<NgoDonationApp> {
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: home,
+      home: Builder(
+        builder: (BuildContext innerContext) {
+          final l10n = AppLocalizations.of(innerContext)!;
+          return switch (session.phase) {
+            AppSessionPhase.bootstrapping => SessionGateScreen(
+                showLoading: session.sessionErrorMessage == null,
+                errorMessage: session.sessionErrorMessage,
+                onRetry: session.sessionErrorMessage != null
+                    ? sessionNotifier.retrySessionGate
+                    : null,
+              ),
+            AppSessionPhase.unauthenticated => const AuthFlowShell(),
+            AppSessionPhase.resolvingProfile => SessionGateScreen(
+                showLoading: session.sessionErrorMessage == null,
+                errorMessage: session.sessionErrorMessage,
+                onRetry: session.sessionErrorMessage != null
+                    ? sessionNotifier.retrySessionGate
+                    : null,
+              ),
+            AppSessionPhase.profileRequired => CreateDonorProfileScreen(
+                onProfileCreated: () => ref
+                    .read(appSessionNotifierProvider.notifier)
+                    .completeAfterSignIn(),
+              ),
+            AppSessionPhase.profileIncomplete =>
+              switch (session.incompleteDonorProfile) {
+                null => SessionGateScreen(
+                    showLoading: false,
+                    errorMessage:
+                        session.sessionErrorMessage ?? l10n.donorProfileLoadError,
+                    onRetry: sessionNotifier.completeAfterSignIn,
+                  ),
+                final profile => EditDonorProfileScreen(
+                    initialProfile: profile,
+                    forbidExit: true,
+                    onSuccess: () async {
+                      await ref
+                          .read(appSessionNotifierProvider.notifier)
+                          .completeAfterSignIn();
+                    },
+                  ),
+              },
+            AppSessionPhase.ready => const MainShellScreen(),
+          };
+        },
+      ),
     );
   }
 }

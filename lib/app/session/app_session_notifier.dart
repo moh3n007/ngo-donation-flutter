@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/presentation/providers/auth_notifier.dart';
 import '../../features/auth/presentation/state/auth_state.dart';
+import '../../features/donor_profile/domain/donor_profile_completion.dart';
 import '../../features/donor_profile/domain/entities/donor_profile_lookup.dart';
 import '../../features/donor_profile/presentation/providers/donor_profile_providers.dart';
 import 'app_session_phase.dart';
@@ -64,8 +65,15 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
     }
     final lookup = result.valueOrNull!;
     switch (lookup) {
-      case DonorProfileFound():
-        state = const AppSessionState(phase: AppSessionPhase.ready);
+      case DonorProfileFound(:final profile):
+        if (isDonorProfileComplete(profile)) {
+          state = const AppSessionState(phase: AppSessionPhase.ready);
+        } else {
+          state = AppSessionState(
+            phase: AppSessionPhase.profileIncomplete,
+            incompleteDonorProfile: profile,
+          );
+        }
       case DonorProfileMissing():
         state = const AppSessionState(phase: AppSessionPhase.profileRequired);
     }

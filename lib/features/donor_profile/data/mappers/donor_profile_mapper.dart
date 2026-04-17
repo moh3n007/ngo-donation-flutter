@@ -11,8 +11,19 @@ final class DonorProfileMapper {
     return DonorProfile(
       id: id,
       phoneNumber: dto.phoneNumber,
+      address: dto.address,
       city: dto.city,
       country: dto.country,
+      organizationName: dto.organizationName,
+      donorTypeDiscriminator: _donorTypeDiscriminator(dto.donorType),
     );
+  }
+
+  int? _donorTypeDiscriminator(DonorType? type) {
+    return switch (type) {
+      DonorType.number1 => 1,
+      DonorType.number2 => 2,
+      null => null,
+    };
   }
 }

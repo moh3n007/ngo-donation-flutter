@@ -31,4 +31,12 @@ final class DonorRemoteDataSource extends BaseApiService {
       () => client.donor.apiDonorPost(createDonorProfileRequestDto: dto),
     );
   }
+
+  Future<DonorProfileResponseDto> updateProfile(
+    UpdateDonorProfileRequestDto dto,
+  ) {
+    return invokeData(
+      () => client.donor.apiDonorMePut(updateDonorProfileRequestDto: dto),
+    );
+  }
 }
