@@ -104,5 +104,65 @@
   "donorProfileLoadError": "Bağışçı profiliniz yüklenemedi.",
   "donorProfileReadOnlyDonorTypeLabel": "Bağışçı türü",
   "profileTileEditDonorProfile": "Bağışçı bilgileri",
-  "profileTileEditDonorProfileSubtitle": "Telefon ve adres; kuruluş yalnızca kurumsal bağışçılar için"
+  "profileTileEditDonorProfileSubtitle": "Telefon ve adres; kuruluş yalnızca kurumsal bağışçılar için",
+  "homeHeroGreeting": "Merhaba, {name}",
+  "@homeHeroGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHeroTagline": "Etkinizi takip edin; yardım talepleri, stok, bağışlar ve profil için tek dokunuşla gidin.",
+  "homeSectionShortcuts": "Kısayollar",
+  "homeSectionImpact": "Bağışlarınız",
+  "homeStatCash": "Nakit",
+  "homeStatCashEmpty": "—",
+  "homeStatInKind": "Ayni yardım",
+  "homeStatInKindEmpty": "Henüz kayıt yok",
+  "homeStatInKindQuantity": "{count} adet",
+  "@homeStatInKindQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeActivityInKindWithCount": "Ayni - {count} kalem",
+  "@homeActivityInKindWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSectionActivity": "Son bağışlar",
+  "homeSectionUpdates": "Güncellemeler",
+  "homeEmptyActivity": "Henüz bağış yok — burada görünecek.",
+  "homeEmptyNotifications": "Henüz güncelleme yok.",
+  "homeLoadError": "Panel yüklenemedi.",
+  "homeRetry": "Yeniden dene",
+  "homeShortcutAidSubtitle": "Talepleri aç",
+  "homeShortcutStockSubtitle": "Ürünlere göz at",
+  "homeShortcutDonationsSubtitle": "Geçmişiniz",
+  "homeShortcutProfileSubtitle": "Hesap ve ayarlar",
+  "donationTypeCash": "Nakit",
+  "donationTypeInKind": "Ayni",
+  "donationStatusPending": "Beklemede",
+  "donationStatusVerified": "Onaylandı",
+  "donationStatusRejected": "Reddedildi",
+  "donationUnknown": "Bilinmiyor",
+  "notificationMsg1": "Kayıt",
+  "notificationMsg2": "Hoş geldiniz",
+  "notificationMsg3": "Hesap",
+  "notificationMsg4": "Rol",
+  "notificationMsg10": "Bağış gönderildi",
+  "notificationMsg11": "Bağış onaylandı",
+  "notificationMsg12": "Bağış reddedildi",
+  "notificationMsg20": "Yardım talebi",
+  "notificationMsg21": "Talep onaylandı",
+  "notificationMsg22": "Dağıtım",
+  "notificationMsg23": "Talep reddedildi",
+  "notificationMsg30": "Teslim edildi",
+  "notificationFallback": "Güncelleme"
 }

@@ -70,16 +70,13 @@ class ProfileTabScreen extends ConsumerWidget {
                         icon: Icons.badge_outlined,
                         title: l10n.profileTileEditDonorProfile,
                         subtitle: l10n.profileTileEditDonorProfileSubtitle,
-                        onTap: () =>
-                            _openEditDonorProfile(context, ref, l10n),
+                        onTap: () => _openEditDonorProfile(context, ref, l10n),
                       ),
                     ),
                   ),
                 ),
                 SliverToBoxAdapter(
-                  child: _SectionHeading(
-                    text: l10n.profileSectionPreferences,
-                  ),
+                  child: _SectionHeading(text: l10n.profileSectionPreferences),
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -121,8 +118,9 @@ class ProfileTabScreen extends ConsumerWidget {
               child: FilledButton.tonal(
                 style: FilledButton.styleFrom(
                   foregroundColor: scheme.error,
-                  backgroundColor:
-                      scheme.errorContainer.withValues(alpha: 0.35),
+                  backgroundColor: scheme.errorContainer.withValues(
+                    alpha: 0.35,
+                  ),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -222,7 +220,10 @@ class ProfileTabScreen extends ConsumerWidget {
     };
   }
 
-  static Future<void> _showThemeSheet(BuildContext context, WidgetRef ref) async {
+  static Future<void> _showThemeSheet(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final current = ref.read(themeModeProvider);
     final scheme = Theme.of(context).colorScheme;
@@ -567,9 +568,7 @@ class _SettingsCard extends StatelessWidget {
       shadowColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: 0.35),
-        ),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.35)),
       ),
       clipBehavior: Clip.antiAlias,
       child: child,

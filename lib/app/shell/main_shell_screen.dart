@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../localization/l10n/app_localizations.dart';
+import 'main_shell_tab_provider.dart';
 import 'tabs/aid_requests_tab_screen.dart';
 import 'tabs/donations_tab_screen.dart';
 import 'tabs/home_tab_screen.dart';
@@ -18,8 +19,6 @@ class MainShellScreen extends ConsumerStatefulWidget {
 }
 
 class _MainShellScreenState extends ConsumerState<MainShellScreen> {
-  int _index = 0;
-
   final List<GlobalKey<NavigatorState>> _tabNavigatorKeys =
       List<GlobalKey<NavigatorState>>.generate(5, (_) => GlobalKey());
 
@@ -32,7 +31,8 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   ];
 
   Future<void> _onWillPop() async {
-    final nav = _tabNavigatorKeys[_index].currentState;
+    final index = ref.read(mainShellTabIndexProvider);
+    final nav = _tabNavigatorKeys[index].currentState;
     if (nav != null && nav.canPop()) {
       nav.pop();
       return;
@@ -43,6 +43,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final index = ref.watch(mainShellTabIndexProvider);
 
     return PopScope(
       canPop: false,
@@ -54,7 +55,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
       },
       child: Scaffold(
         body: IndexedStack(
-          index: _index,
+          index: index,
           children: List<Widget>.generate(5, (int i) {
             return Navigator(
               key: _tabNavigatorKeys[i],
@@ -68,9 +69,9 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
           }),
         ),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
+          selectedIndex: index,
           onDestinationSelected: (int i) {
-            setState(() => _index = i);
+            ref.read(mainShellTabIndexProvider.notifier).setTab(i);
           },
           destinations: [
             NavigationDestination(

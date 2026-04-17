@@ -559,6 +559,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phone and address; organization for corporate donors'**
   String get profileTileEditDonorProfileSubtitle;
+
+  /// No description provided for @homeHeroGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String homeHeroGreeting(String name);
+
+  /// No description provided for @homeHeroTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your impact and jump to aid requests, stock, donations, or your profile in one tap.'**
+  String get homeHeroTagline;
+
+  /// No description provided for @homeSectionShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get homeSectionShortcuts;
+
+  /// No description provided for @homeSectionImpact.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donations'**
+  String get homeSectionImpact;
+
+  /// No description provided for @homeStatCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get homeStatCash;
+
+  /// No description provided for @homeStatCashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get homeStatCashEmpty;
+
+  /// No description provided for @homeStatInKind.
+  ///
+  /// In en, this message translates to:
+  /// **'In-kind'**
+  String get homeStatInKind;
+
+  /// No description provided for @homeStatInKindEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet'**
+  String get homeStatInKindEmpty;
+
+  /// No description provided for @homeStatInKindQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String homeStatInKindQuantity(int count);
+
+  /// No description provided for @homeActivityInKindWithCount.
+  ///
+  /// In en, this message translates to:
+  /// **'In-kind - {count} items'**
+  String homeActivityInKindWithCount(int count);
+
+  /// No description provided for @homeSectionActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent donations'**
+  String get homeSectionActivity;
+
+  /// No description provided for @homeSectionUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates'**
+  String get homeSectionUpdates;
+
+  /// No description provided for @homeEmptyActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations yet — they will appear here.'**
+  String get homeEmptyActivity;
+
+  /// No description provided for @homeEmptyNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No updates yet.'**
+  String get homeEmptyNotifications;
+
+  /// No description provided for @homeLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your dashboard.'**
+  String get homeLoadError;
+
+  /// No description provided for @homeRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get homeRetry;
+
+  /// No description provided for @homeShortcutAidSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open requests'**
+  String get homeShortcutAidSubtitle;
+
+  /// No description provided for @homeShortcutStockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse items'**
+  String get homeShortcutStockSubtitle;
+
+  /// No description provided for @homeShortcutDonationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your history'**
+  String get homeShortcutDonationsSubtitle;
+
+  /// No description provided for @homeShortcutProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account & settings'**
+  String get homeShortcutProfileSubtitle;
+
+  /// No description provided for @donationTypeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get donationTypeCash;
+
+  /// No description provided for @donationTypeInKind.
+  ///
+  /// In en, this message translates to:
+  /// **'In-kind'**
+  String get donationTypeInKind;
+
+  /// No description provided for @donationStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get donationStatusPending;
+
+  /// No description provided for @donationStatusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get donationStatusVerified;
+
+  /// No description provided for @donationStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get donationStatusRejected;
+
+  /// No description provided for @donationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get donationUnknown;
+
+  /// No description provided for @notificationMsg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get notificationMsg1;
+
+  /// No description provided for @notificationMsg2.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get notificationMsg2;
+
+  /// No description provided for @notificationMsg3.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get notificationMsg3;
+
+  /// No description provided for @notificationMsg4.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get notificationMsg4;
+
+  /// No description provided for @notificationMsg10.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation submitted'**
+  String get notificationMsg10;
+
+  /// No description provided for @notificationMsg11.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation verified'**
+  String get notificationMsg11;
+
+  /// No description provided for @notificationMsg12.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation rejected'**
+  String get notificationMsg12;
+
+  /// No description provided for @notificationMsg20.
+  ///
+  /// In en, this message translates to:
+  /// **'Aid request'**
+  String get notificationMsg20;
+
+  /// No description provided for @notificationMsg21.
+  ///
+  /// In en, this message translates to:
+  /// **'Aid approved'**
+  String get notificationMsg21;
+
+  /// No description provided for @notificationMsg22.
+  ///
+  /// In en, this message translates to:
+  /// **'Distribution'**
+  String get notificationMsg22;
+
+  /// No description provided for @notificationMsg23.
+  ///
+  /// In en, this message translates to:
+  /// **'Aid rejected'**
+  String get notificationMsg23;
+
+  /// No description provided for @notificationMsg30.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get notificationMsg30;
+
+  /// No description provided for @notificationFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get notificationFallback;
 }
 
 class _AppLocalizationsDelegate

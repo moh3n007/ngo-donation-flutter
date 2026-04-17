@@ -107,5 +107,65 @@
   "donorProfileLoadError": "Could not load your donor profile.",
   "donorProfileReadOnlyDonorTypeLabel": "Donor type",
   "profileTileEditDonorProfile": "Donor details",
-  "profileTileEditDonorProfileSubtitle": "Phone and address; organization for corporate donors"
+  "profileTileEditDonorProfileSubtitle": "Phone and address; organization for corporate donors",
+  "homeHeroGreeting": "Hello, {name}",
+  "@homeHeroGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHeroTagline": "Track your impact and jump to aid requests, stock, donations, or your profile in one tap.",
+  "homeSectionShortcuts": "Shortcuts",
+  "homeSectionImpact": "Your donations",
+  "homeStatCash": "Cash",
+  "homeStatCashEmpty": "—",
+  "homeStatInKind": "In-kind",
+  "homeStatInKindEmpty": "No items yet",
+  "homeStatInKindQuantity": "{count} items",
+  "@homeStatInKindQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeActivityInKindWithCount": "In-kind - {count} items",
+  "@homeActivityInKindWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSectionActivity": "Recent donations",
+  "homeSectionUpdates": "Updates",
+  "homeEmptyActivity": "No donations yet — they will appear here.",
+  "homeEmptyNotifications": "No updates yet.",
+  "homeLoadError": "Could not load your dashboard.",
+  "homeRetry": "Retry",
+  "homeShortcutAidSubtitle": "Open requests",
+  "homeShortcutStockSubtitle": "Browse items",
+  "homeShortcutDonationsSubtitle": "Your history",
+  "homeShortcutProfileSubtitle": "Account & settings",
+  "donationTypeCash": "Cash",
+  "donationTypeInKind": "In-kind",
+  "donationStatusPending": "Pending",
+  "donationStatusVerified": "Verified",
+  "donationStatusRejected": "Rejected",
+  "donationUnknown": "Unknown",
+  "notificationMsg1": "Registration",
+  "notificationMsg2": "Welcome",
+  "notificationMsg3": "Account",
+  "notificationMsg4": "Role",
+  "notificationMsg10": "Donation submitted",
+  "notificationMsg11": "Donation verified",
+  "notificationMsg12": "Donation rejected",
+  "notificationMsg20": "Aid request",
+  "notificationMsg21": "Aid approved",
+  "notificationMsg22": "Distribution",
+  "notificationMsg23": "Aid rejected",
+  "notificationMsg30": "Delivered",
+  "notificationFallback": "Update"
 }

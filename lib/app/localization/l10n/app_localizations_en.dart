@@ -257,4 +257,128 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get profileTileEditDonorProfileSubtitle =>
       'Phone and address; organization for corporate donors';
+
+  @override
+  String homeHeroGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeHeroTagline =>
+      'Track your impact and jump to aid requests, stock, donations, or your profile in one tap.';
+
+  @override
+  String get homeSectionShortcuts => 'Shortcuts';
+
+  @override
+  String get homeSectionImpact => 'Your donations';
+
+  @override
+  String get homeStatCash => 'Cash';
+
+  @override
+  String get homeStatCashEmpty => '—';
+
+  @override
+  String get homeStatInKind => 'In-kind';
+
+  @override
+  String get homeStatInKindEmpty => 'No items yet';
+
+  @override
+  String homeStatInKindQuantity(int count) {
+    return '$count items';
+  }
+
+  @override
+  String homeActivityInKindWithCount(int count) {
+    return 'In-kind - $count items';
+  }
+
+  @override
+  String get homeSectionActivity => 'Recent donations';
+
+  @override
+  String get homeSectionUpdates => 'Updates';
+
+  @override
+  String get homeEmptyActivity => 'No donations yet — they will appear here.';
+
+  @override
+  String get homeEmptyNotifications => 'No updates yet.';
+
+  @override
+  String get homeLoadError => 'Could not load your dashboard.';
+
+  @override
+  String get homeRetry => 'Retry';
+
+  @override
+  String get homeShortcutAidSubtitle => 'Open requests';
+
+  @override
+  String get homeShortcutStockSubtitle => 'Browse items';
+
+  @override
+  String get homeShortcutDonationsSubtitle => 'Your history';
+
+  @override
+  String get homeShortcutProfileSubtitle => 'Account & settings';
+
+  @override
+  String get donationTypeCash => 'Cash';
+
+  @override
+  String get donationTypeInKind => 'In-kind';
+
+  @override
+  String get donationStatusPending => 'Pending';
+
+  @override
+  String get donationStatusVerified => 'Verified';
+
+  @override
+  String get donationStatusRejected => 'Rejected';
+
+  @override
+  String get donationUnknown => 'Unknown';
+
+  @override
+  String get notificationMsg1 => 'Registration';
+
+  @override
+  String get notificationMsg2 => 'Welcome';
+
+  @override
+  String get notificationMsg3 => 'Account';
+
+  @override
+  String get notificationMsg4 => 'Role';
+
+  @override
+  String get notificationMsg10 => 'Donation submitted';
+
+  @override
+  String get notificationMsg11 => 'Donation verified';
+
+  @override
+  String get notificationMsg12 => 'Donation rejected';
+
+  @override
+  String get notificationMsg20 => 'Aid request';
+
+  @override
+  String get notificationMsg21 => 'Aid approved';
+
+  @override
+  String get notificationMsg22 => 'Distribution';
+
+  @override
+  String get notificationMsg23 => 'Aid rejected';
+
+  @override
+  String get notificationMsg30 => 'Delivered';
+
+  @override
+  String get notificationFallback => 'Update';
 }

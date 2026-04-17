@@ -257,4 +257,128 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get profileTileEditDonorProfileSubtitle =>
       'Telefon ve adres; kuruluş yalnızca kurumsal bağışçılar için';
+
+  @override
+  String homeHeroGreeting(String name) {
+    return 'Merhaba, $name';
+  }
+
+  @override
+  String get homeHeroTagline =>
+      'Etkinizi takip edin; yardım talepleri, stok, bağışlar ve profil için tek dokunuşla gidin.';
+
+  @override
+  String get homeSectionShortcuts => 'Kısayollar';
+
+  @override
+  String get homeSectionImpact => 'Bağışlarınız';
+
+  @override
+  String get homeStatCash => 'Nakit';
+
+  @override
+  String get homeStatCashEmpty => '—';
+
+  @override
+  String get homeStatInKind => 'Ayni yardım';
+
+  @override
+  String get homeStatInKindEmpty => 'Henüz kayıt yok';
+
+  @override
+  String homeStatInKindQuantity(int count) {
+    return '$count adet';
+  }
+
+  @override
+  String homeActivityInKindWithCount(int count) {
+    return 'Ayni - $count kalem';
+  }
+
+  @override
+  String get homeSectionActivity => 'Son bağışlar';
+
+  @override
+  String get homeSectionUpdates => 'Güncellemeler';
+
+  @override
+  String get homeEmptyActivity => 'Henüz bağış yok — burada görünecek.';
+
+  @override
+  String get homeEmptyNotifications => 'Henüz güncelleme yok.';
+
+  @override
+  String get homeLoadError => 'Panel yüklenemedi.';
+
+  @override
+  String get homeRetry => 'Yeniden dene';
+
+  @override
+  String get homeShortcutAidSubtitle => 'Talepleri aç';
+
+  @override
+  String get homeShortcutStockSubtitle => 'Ürünlere göz at';
+
+  @override
+  String get homeShortcutDonationsSubtitle => 'Geçmişiniz';
+
+  @override
+  String get homeShortcutProfileSubtitle => 'Hesap ve ayarlar';
+
+  @override
+  String get donationTypeCash => 'Nakit';
+
+  @override
+  String get donationTypeInKind => 'Ayni';
+
+  @override
+  String get donationStatusPending => 'Beklemede';
+
+  @override
+  String get donationStatusVerified => 'Onaylandı';
+
+  @override
+  String get donationStatusRejected => 'Reddedildi';
+
+  @override
+  String get donationUnknown => 'Bilinmiyor';
+
+  @override
+  String get notificationMsg1 => 'Kayıt';
+
+  @override
+  String get notificationMsg2 => 'Hoş geldiniz';
+
+  @override
+  String get notificationMsg3 => 'Hesap';
+
+  @override
+  String get notificationMsg4 => 'Rol';
+
+  @override
+  String get notificationMsg10 => 'Bağış gönderildi';
+
+  @override
+  String get notificationMsg11 => 'Bağış onaylandı';
+
+  @override
+  String get notificationMsg12 => 'Bağış reddedildi';
+
+  @override
+  String get notificationMsg20 => 'Yardım talebi';
+
+  @override
+  String get notificationMsg21 => 'Talep onaylandı';
+
+  @override
+  String get notificationMsg22 => 'Dağıtım';
+
+  @override
+  String get notificationMsg23 => 'Talep reddedildi';
+
+  @override
+  String get notificationMsg30 => 'Teslim edildi';
+
+  @override
+  String get notificationFallback => 'Güncelleme';
 }
