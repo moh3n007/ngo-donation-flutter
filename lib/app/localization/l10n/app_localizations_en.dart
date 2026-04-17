@@ -419,4 +419,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aidRequestsItemFallback => '—';
+
+  @override
+  String get inventorySearchHint => 'Search items';
+
+  @override
+  String get inventoryCategoryHint => 'Category filter';
+
+  @override
+  String get inventorySortLabel => 'Sort';
+
+  @override
+  String get inventorySortRelevance => 'Default';
+
+  @override
+  String get inventorySortNameAsc => 'Name A–Z';
+
+  @override
+  String get inventorySortNameDesc => 'Name Z–A';
+
+  @override
+  String get inventorySortCategoryAsc => 'Category A–Z';
+
+  @override
+  String get inventorySortCategoryDesc => 'Category Z–A';
+
+  @override
+  String get inventoryEmptyTitle => 'No items found';
+
+  @override
+  String get inventoryEmpty => 'Try adjusting search, category, or sort.';
+
+  @override
+  String get inventoryLoadError => 'Could not load inventory.';
+
+  @override
+  String get inventoryItemFallback => '—';
+
+  @override
+  String get inventoryDetailCategoryLabel => 'Category';
 }

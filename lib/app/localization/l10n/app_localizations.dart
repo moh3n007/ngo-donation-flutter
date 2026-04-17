@@ -865,6 +865,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'—'**
   String get aidRequestsItemFallback;
+
+  /// No description provided for @inventorySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items'**
+  String get inventorySearchHint;
+
+  /// No description provided for @inventoryCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Category filter'**
+  String get inventoryCategoryHint;
+
+  /// No description provided for @inventorySortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get inventorySortLabel;
+
+  /// No description provided for @inventorySortRelevance.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get inventorySortRelevance;
+
+  /// No description provided for @inventorySortNameAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A–Z'**
+  String get inventorySortNameAsc;
+
+  /// No description provided for @inventorySortNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Name Z–A'**
+  String get inventorySortNameDesc;
+
+  /// No description provided for @inventorySortCategoryAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Category A–Z'**
+  String get inventorySortCategoryAsc;
+
+  /// No description provided for @inventorySortCategoryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Z–A'**
+  String get inventorySortCategoryDesc;
+
+  /// No description provided for @inventoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get inventoryEmptyTitle;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Try adjusting search, category, or sort.'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load inventory.'**
+  String get inventoryLoadError;
+
+  /// No description provided for @inventoryItemFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get inventoryItemFallback;
+
+  /// No description provided for @inventoryDetailCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get inventoryDetailCategoryLabel;
 }
 
 class _AppLocalizationsDelegate

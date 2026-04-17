@@ -176,5 +176,18 @@
   "aidRequestsEmptyTitle": "Henüz talep yok",
   "aidRequestsEmpty": "Farklı bir arama terimi deneyin.",
   "aidRequestsLoadError": "Yardım talepleri yüklenemedi.",
-  "aidRequestsItemFallback": "—"
+  "aidRequestsItemFallback": "—",
+  "inventorySearchHint": "Ürün ara",
+  "inventoryCategoryHint": "Kategori filtresi",
+  "inventorySortLabel": "Sırala",
+  "inventorySortRelevance": "Varsayılan",
+  "inventorySortNameAsc": "Ad A–Z",
+  "inventorySortNameDesc": "Ad Z–A",
+  "inventorySortCategoryAsc": "Kategori A–Z",
+  "inventorySortCategoryDesc": "Kategori Z–A",
+  "inventoryEmptyTitle": "Öğe bulunamadı",
+  "inventoryEmpty": "Arama, kategori veya sıralamayı değiştirin.",
+  "inventoryLoadError": "Envanter yüklenemedi.",
+  "inventoryItemFallback": "—",
+  "inventoryDetailCategoryLabel": "Kategori"
 }

@@ -419,4 +419,43 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aidRequestsItemFallback => '—';
+
+  @override
+  String get inventorySearchHint => 'Ürün ara';
+
+  @override
+  String get inventoryCategoryHint => 'Kategori filtresi';
+
+  @override
+  String get inventorySortLabel => 'Sırala';
+
+  @override
+  String get inventorySortRelevance => 'Varsayılan';
+
+  @override
+  String get inventorySortNameAsc => 'Ad A–Z';
+
+  @override
+  String get inventorySortNameDesc => 'Ad Z–A';
+
+  @override
+  String get inventorySortCategoryAsc => 'Kategori A–Z';
+
+  @override
+  String get inventorySortCategoryDesc => 'Kategori Z–A';
+
+  @override
+  String get inventoryEmptyTitle => 'Öğe bulunamadı';
+
+  @override
+  String get inventoryEmpty => 'Arama, kategori veya sıralamayı değiştirin.';
+
+  @override
+  String get inventoryLoadError => 'Envanter yüklenemedi.';
+
+  @override
+  String get inventoryItemFallback => '—';
+
+  @override
+  String get inventoryDetailCategoryLabel => 'Kategori';
 }

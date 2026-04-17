@@ -179,5 +179,18 @@
   "aidRequestsEmptyTitle": "No requests yet",
   "aidRequestsEmpty": "Try a different search term.",
   "aidRequestsLoadError": "Could not load aid requests.",
-  "aidRequestsItemFallback": "—"
+  "aidRequestsItemFallback": "—",
+  "inventorySearchHint": "Search items",
+  "inventoryCategoryHint": "Category filter",
+  "inventorySortLabel": "Sort",
+  "inventorySortRelevance": "Default",
+  "inventorySortNameAsc": "Name A–Z",
+  "inventorySortNameDesc": "Name Z–A",
+  "inventorySortCategoryAsc": "Category A–Z",
+  "inventorySortCategoryDesc": "Category Z–A",
+  "inventoryEmptyTitle": "No items found",
+  "inventoryEmpty": "Try adjusting search, category, or sort.",
+  "inventoryLoadError": "Could not load inventory.",
+  "inventoryItemFallback": "—",
+  "inventoryDetailCategoryLabel": "Category"
 }
