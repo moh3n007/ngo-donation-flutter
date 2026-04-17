@@ -2,11 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ngo_donation_api/ngo_donation_api.dart';
 
+import '../../../core/data/donation_list_page_parsed.dart';
+import '../../../core/data/donor_donations_summary_parsed.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/error/dio_error_mapper.dart';
 import '../../../core/network/base_api_service.dart';
-import 'home_donation_list_parsed.dart';
-import 'home_donations_summary_parsed.dart';
 
 final homeRemoteDataSourceProvider = Provider<HomeRemoteDataSource>((ref) {
   return HomeRemoteDataSource(
@@ -21,15 +21,15 @@ final class HomeRemoteDataSource extends BaseApiService {
   final Dio _dio;
 
   /// Uses raw JSON so `cash.currency` can be `"TL"` / `"TRY"` (not only enum `1`).
-  Future<HomeDonationsSummaryParsed?> fetchDonationsSummary() async {
+  Future<DonorDonationsSummaryParsed?> fetchDonationsSummary() async {
     try {
       final response = await _dio.get<Object>('/api/Donor/me/donations-summary');
       final data = response.data;
       if (data is Map<String, dynamic>) {
-        return HomeDonationsSummaryParsed.fromJson(data);
+        return DonorDonationsSummaryParsed.fromJson(data);
       }
       if (data is Map) {
-        return HomeDonationsSummaryParsed.fromJson(
+        return DonorDonationsSummaryParsed.fromJson(
           Map<String, dynamic>.from(data),
         );
       }

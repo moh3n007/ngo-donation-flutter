@@ -458,4 +458,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inventoryDetailCategoryLabel => 'Category';
+
+  @override
+  String get donationFABTooltip => 'New donation';
+
+  @override
+  String get donationFilterAction => 'Filter';
+
+  @override
+  String get donationFilterSheetTitle => 'Filters';
+
+  @override
+  String get donationFilterStatusHeading => 'Status';
+
+  @override
+  String get donationFilterTypeHeading => 'Type';
+
+  @override
+  String get donationFilterAll => 'All';
+
+  @override
+  String get donationFilterPending => 'Pending';
+
+  @override
+  String get donationFilterVerified => 'Verified';
+
+  @override
+  String get donationFilterRejected => 'Rejected';
+
+  @override
+  String get donationFilterCash => 'Cash';
+
+  @override
+  String get donationFilterInKind => 'In-kind';
+
+  @override
+  String get donationFilterApply => 'Apply';
+
+  @override
+  String get donationListLoadError => 'Could not load donations.';
+
+  @override
+  String get donationListEmptyTitle => 'No donations yet';
+
+  @override
+  String get donationListEmpty => 'Your donations will appear here.';
+
+  @override
+  String donationListInKindLines(int count) {
+    return '$count inventory lines';
+  }
+
+  @override
+  String donationListTracking(String code) {
+    return 'Code $code';
+  }
+
+  @override
+  String get donationTypeUnknown => 'Unknown type';
+
+  @override
+  String get donationStatusUnknown => 'Unknown status';
+
+  @override
+  String get donationCreateTitle => 'New donation';
+
+  @override
+  String get donationCreateKindHeading => 'Donation type';
+
+  @override
+  String get donationCreateSubmit => 'Submit donation';
+
+  @override
+  String get donationCreateAmountLabel => 'Amount';
+
+  @override
+  String get donationCreateAmountHint => '0.00';
+
+  @override
+  String get donationCreateAmountRequired => 'Enter an amount.';
+
+  @override
+  String get donationCreateAmountInvalid =>
+      'Enter a valid amount greater than zero.';
+
+  @override
+  String get donationCreateInventoryIdLabel => 'Inventory ID';
+
+  @override
+  String get donationCreateInventoryItemLabel => 'Item';
+
+  @override
+  String get donationCreateSelectInventoryHint => 'Search and select';
+
+  @override
+  String get donationCreateInventoryRequired => 'Select an inventory item.';
+
+  @override
+  String get donationCreateInventorySheetTitle => 'Choose item';
+
+  @override
+  String get donationCreateInventoryLoadError => 'Could not load inventory.';
+
+  @override
+  String get donationCreateInventoryEmpty => 'No items match your search.';
+
+  @override
+  String get donationCreateQuantityLabel => 'Quantity';
+
+  @override
+  String get donationCreateInventoryIdHint => 'ID';
+
+  @override
+  String get donationCreateQuantityHint => 'Qty';
+
+  @override
+  String get donationCreateInventoryIdInvalid => 'Enter a valid inventory ID.';
+
+  @override
+  String get donationCreateQuantityInvalid => 'Enter a quantity of at least 1.';
+
+  @override
+  String get donationCreateAddLine => 'Add item line';
+
+  @override
+  String get donationCreateInKindSectionTitle => 'Items to donate';
+
+  @override
+  String get donationCreateInKindSectionBody =>
+      'Choose a product from inventory and how many you’re giving. Add another line if you’re donating more than one product.';
+
+  @override
+  String donationCreateProductNumber(int number) {
+    return 'Product $number';
+  }
+
+  @override
+  String get donationCreateAddAnotherItem => 'Add another product';
+
+  @override
+  String get donationCreateRemoveLine => 'Remove';
+
+  @override
+  String get donationCreateInKindRequired => 'Add at least one item line.';
+
+  @override
+  String get donationCreateSuccess => 'Donation submitted';
+
+  @override
+  String get donationDetailTitle => 'Donation';
+
+  @override
+  String get donationDetailLoadError => 'Could not load this donation.';
+
+  @override
+  String get donationDetailAmountLabel => 'Amount';
+
+  @override
+  String get donationDetailSubmittedLabel => 'Submitted';
+
+  @override
+  String get donationDetailTrackingLabel => 'Tracking code';
+
+  @override
+  String get donationDetailItemsHeading => 'Items';
+
+  @override
+  String donationDetailInventoryLine(String id, String qty) {
+    return 'Inventory #$id × $qty';
+  }
+
+  @override
+  String donationDetailInventoryNameLine(String name, String qty) {
+    return '$name × $qty';
+  }
+
+  @override
+  String get donationDeleteLabel => 'Delete donation';
+
+  @override
+  String get donationDeleteConfirmTitle => 'Delete donation?';
+
+  @override
+  String get donationDeleteConfirmBody =>
+      'This can only be done while the donation is pending.';
+
+  @override
+  String get donationDeleteSuccess => 'Donation deleted';
+
+  @override
+  String get donationSummaryHeading => 'Your totals';
+
+  @override
+  String get commonCancel => 'Cancel';
 }

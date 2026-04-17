@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ngo_donation_app/features/home/data/home_donation_list_parsed.dart';
+import 'package:ngo_donation_app/core/data/donation_list_page_parsed.dart';
 
 void main() {
   test('parses TL currency and int type/status without generated enums', () {

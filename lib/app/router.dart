@@ -18,6 +18,10 @@ abstract final class AppRoutes {
 
   /// Inventory item detail (Inventory tab stack).
   static const String inventoryDetail = '/inventory/detail';
+
+  /// Donations tab stack.
+  static const String donationDetail = '/donations/detail';
+  static const String donationCreate = '/donations/create';
 }
 
 /// Builds routes for the **auth-only** nested [Navigator] (login ↔ register).

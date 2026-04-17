@@ -44,6 +44,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final index = ref.watch(mainShellTabIndexProvider);
+    final scheme = Theme.of(context).colorScheme;
 
     return PopScope(
       canPop: false,
@@ -54,6 +55,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
         await _onWillPop();
       },
       child: Scaffold(
+        backgroundColor: scheme.surfaceContainer,
         body: IndexedStack(
           index: index,
           children: List<Widget>.generate(5, (int i) {
@@ -69,6 +71,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
           }),
         ),
         bottomNavigationBar: NavigationBar(
+          backgroundColor: scheme.surfaceContainer,
           selectedIndex: index,
           onDestinationSelected: (int i) {
             ref.read(mainShellTabIndexProvider.notifier).setTab(i);

@@ -344,7 +344,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get donationStatusPending => 'Beklemede';
 
   @override
-  String get donationStatusVerified => 'Onaylandı';
+  String get donationStatusVerified => 'Doğrulandı';
 
   @override
   String get donationStatusRejected => 'Reddedildi';
@@ -458,4 +458,198 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inventoryDetailCategoryLabel => 'Kategori';
+
+  @override
+  String get donationFABTooltip => 'Yeni bağış';
+
+  @override
+  String get donationFilterAction => 'Filtre';
+
+  @override
+  String get donationFilterSheetTitle => 'Filtreler';
+
+  @override
+  String get donationFilterStatusHeading => 'Durum';
+
+  @override
+  String get donationFilterTypeHeading => 'Tür';
+
+  @override
+  String get donationFilterAll => 'Tümü';
+
+  @override
+  String get donationFilterPending => 'Beklemede';
+
+  @override
+  String get donationFilterVerified => 'Doğrulandı';
+
+  @override
+  String get donationFilterRejected => 'Reddedildi';
+
+  @override
+  String get donationFilterCash => 'Nakit';
+
+  @override
+  String get donationFilterInKind => 'Ayni';
+
+  @override
+  String get donationFilterApply => 'Uygula';
+
+  @override
+  String get donationListLoadError => 'Bağışlar yüklenemedi.';
+
+  @override
+  String get donationListEmptyTitle => 'Henüz bağış yok';
+
+  @override
+  String get donationListEmpty => 'Bağışlarınız burada görünecek.';
+
+  @override
+  String donationListInKindLines(int count) {
+    return '$count envanter satırı';
+  }
+
+  @override
+  String donationListTracking(String code) {
+    return 'Kod $code';
+  }
+
+  @override
+  String get donationTypeUnknown => 'Bilinmeyen tür';
+
+  @override
+  String get donationStatusUnknown => 'Bilinmeyen durum';
+
+  @override
+  String get donationCreateTitle => 'Yeni bağış';
+
+  @override
+  String get donationCreateKindHeading => 'Bağış türü';
+
+  @override
+  String get donationCreateSubmit => 'Bağışı gönder';
+
+  @override
+  String get donationCreateAmountLabel => 'Tutar';
+
+  @override
+  String get donationCreateAmountHint => '0,00';
+
+  @override
+  String get donationCreateAmountRequired => 'Tutar girin.';
+
+  @override
+  String get donationCreateAmountInvalid =>
+      'Sıfırdan büyük geçerli bir tutar girin.';
+
+  @override
+  String get donationCreateInventoryIdLabel => 'Envanter no';
+
+  @override
+  String get donationCreateInventoryItemLabel => 'Ürün';
+
+  @override
+  String get donationCreateSelectInventoryHint => 'Ara ve seç';
+
+  @override
+  String get donationCreateInventoryRequired => 'Bir envanter öğesi seçin.';
+
+  @override
+  String get donationCreateInventorySheetTitle => 'Öğe seçin';
+
+  @override
+  String get donationCreateInventoryLoadError => 'Envanter yüklenemedi.';
+
+  @override
+  String get donationCreateInventoryEmpty => 'Aramanızla eşleşen öğe yok.';
+
+  @override
+  String get donationCreateQuantityLabel => 'Adet';
+
+  @override
+  String get donationCreateInventoryIdHint => 'Kimlik';
+
+  @override
+  String get donationCreateQuantityHint => 'Adet';
+
+  @override
+  String get donationCreateInventoryIdInvalid =>
+      'Geçerli bir envanter kimliği girin.';
+
+  @override
+  String get donationCreateQuantityInvalid => 'En az 1 adet girin.';
+
+  @override
+  String get donationCreateAddLine => 'Satır ekle';
+
+  @override
+  String get donationCreateInKindSectionTitle => 'Bağışlanacak ürünler';
+
+  @override
+  String get donationCreateInKindSectionBody =>
+      'Envanterden ürün seçin ve adedini girin. Birden fazla ürün için yeni satır ekleyin.';
+
+  @override
+  String donationCreateProductNumber(int number) {
+    return 'Ürün $number';
+  }
+
+  @override
+  String get donationCreateAddAnotherItem => 'Başka ürün ekle';
+
+  @override
+  String get donationCreateRemoveLine => 'Kaldır';
+
+  @override
+  String get donationCreateInKindRequired => 'En az bir kalem ekleyin.';
+
+  @override
+  String get donationCreateSuccess => 'Bağış gönderildi';
+
+  @override
+  String get donationDetailTitle => 'Bağış';
+
+  @override
+  String get donationDetailLoadError => 'Bu bağış yüklenemedi.';
+
+  @override
+  String get donationDetailAmountLabel => 'Tutar';
+
+  @override
+  String get donationDetailSubmittedLabel => 'Gönderim';
+
+  @override
+  String get donationDetailTrackingLabel => 'Takip kodu';
+
+  @override
+  String get donationDetailItemsHeading => 'Kalemler';
+
+  @override
+  String donationDetailInventoryLine(String id, String qty) {
+    return 'Envanter #$id × $qty';
+  }
+
+  @override
+  String donationDetailInventoryNameLine(String name, String qty) {
+    return '$name × $qty';
+  }
+
+  @override
+  String get donationDeleteLabel => 'Bağışı sil';
+
+  @override
+  String get donationDeleteConfirmTitle => 'Bağış silinsin mi?';
+
+  @override
+  String get donationDeleteConfirmBody =>
+      'Bu işlem yalnızca beklemedeki bağışlar için geçerlidir.';
+
+  @override
+  String get donationDeleteSuccess => 'Bağış silindi';
+
+  @override
+  String get donationSummaryHeading => 'Toplamlarınız';
+
+  @override
+  String get commonCancel => 'İptal';
 }

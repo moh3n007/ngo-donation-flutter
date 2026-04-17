@@ -189,5 +189,111 @@
   "inventoryEmpty": "Arama, kategori veya sıralamayı değiştirin.",
   "inventoryLoadError": "Envanter yüklenemedi.",
   "inventoryItemFallback": "—",
-  "inventoryDetailCategoryLabel": "Kategori"
+  "inventoryDetailCategoryLabel": "Kategori",
+  "donationFABTooltip": "Yeni bağış",
+  "donationFilterAction": "Filtre",
+  "donationFilterSheetTitle": "Filtreler",
+  "donationFilterStatusHeading": "Durum",
+  "donationFilterTypeHeading": "Tür",
+  "donationFilterAll": "Tümü",
+  "donationFilterPending": "Beklemede",
+  "donationFilterVerified": "Doğrulandı",
+  "donationFilterRejected": "Reddedildi",
+  "donationFilterCash": "Nakit",
+  "donationFilterInKind": "Ayni",
+  "donationFilterApply": "Uygula",
+  "donationListLoadError": "Bağışlar yüklenemedi.",
+  "donationListEmptyTitle": "Henüz bağış yok",
+  "donationListEmpty": "Bağışlarınız burada görünecek.",
+  "donationListInKindLines": "{count} envanter satırı",
+  "@donationListInKindLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "donationListTracking": "Kod {code}",
+  "@donationListTracking": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "donationTypeCash": "Nakit",
+  "donationTypeInKind": "Ayni",
+  "donationTypeUnknown": "Bilinmeyen tür",
+  "donationStatusPending": "Beklemede",
+  "donationStatusVerified": "Doğrulandı",
+  "donationStatusRejected": "Reddedildi",
+  "donationStatusUnknown": "Bilinmeyen durum",
+  "donationCreateTitle": "Yeni bağış",
+  "donationCreateKindHeading": "Bağış türü",
+  "donationCreateSubmit": "Bağışı gönder",
+  "donationCreateAmountLabel": "Tutar",
+  "donationCreateAmountHint": "0,00",
+  "donationCreateAmountRequired": "Tutar girin.",
+  "donationCreateAmountInvalid": "Sıfırdan büyük geçerli bir tutar girin.",
+  "donationCreateInventoryIdLabel": "Envanter no",
+  "donationCreateInventoryItemLabel": "Ürün",
+  "donationCreateSelectInventoryHint": "Ara ve seç",
+  "donationCreateInventoryRequired": "Bir envanter öğesi seçin.",
+  "donationCreateInventorySheetTitle": "Öğe seçin",
+  "donationCreateInventoryLoadError": "Envanter yüklenemedi.",
+  "donationCreateInventoryEmpty": "Aramanızla eşleşen öğe yok.",
+  "donationCreateQuantityLabel": "Adet",
+  "donationCreateInventoryIdHint": "Kimlik",
+  "donationCreateQuantityHint": "Adet",
+  "donationCreateInventoryIdInvalid": "Geçerli bir envanter kimliği girin.",
+  "donationCreateQuantityInvalid": "En az 1 adet girin.",
+  "donationCreateAddLine": "Satır ekle",
+  "donationCreateInKindSectionTitle": "Bağışlanacak ürünler",
+  "donationCreateInKindSectionBody": "Envanterden ürün seçin ve adedini girin. Birden fazla ürün için yeni satır ekleyin.",
+  "donationCreateProductNumber": "Ürün {number}",
+  "@donationCreateProductNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "donationCreateAddAnotherItem": "Başka ürün ekle",
+  "donationCreateRemoveLine": "Kaldır",
+  "donationCreateInKindRequired": "En az bir kalem ekleyin.",
+  "donationCreateSuccess": "Bağış gönderildi",
+  "donationDetailTitle": "Bağış",
+  "donationDetailLoadError": "Bu bağış yüklenemedi.",
+  "donationDetailAmountLabel": "Tutar",
+  "donationDetailSubmittedLabel": "Gönderim",
+  "donationDetailTrackingLabel": "Takip kodu",
+  "donationDetailItemsHeading": "Kalemler",
+  "donationDetailInventoryLine": "Envanter #{id} × {qty}",
+  "@donationDetailInventoryLine": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDetailInventoryNameLine": "{name} × {qty}",
+  "@donationDetailInventoryNameLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDeleteLabel": "Bağışı sil",
+  "donationDeleteConfirmTitle": "Bağış silinsin mi?",
+  "donationDeleteConfirmBody": "Bu işlem yalnızca beklemedeki bağışlar için geçerlidir.",
+  "donationDeleteSuccess": "Bağış silindi",
+  "donationSummaryHeading": "Toplamlarınız",
+  "commonCancel": "İptal"
 }

@@ -943,6 +943,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category'**
   String get inventoryDetailCategoryLabel;
+
+  /// No description provided for @donationFABTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'New donation'**
+  String get donationFABTooltip;
+
+  /// No description provided for @donationFilterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get donationFilterAction;
+
+  /// No description provided for @donationFilterSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get donationFilterSheetTitle;
+
+  /// No description provided for @donationFilterStatusHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get donationFilterStatusHeading;
+
+  /// No description provided for @donationFilterTypeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get donationFilterTypeHeading;
+
+  /// No description provided for @donationFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get donationFilterAll;
+
+  /// No description provided for @donationFilterPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get donationFilterPending;
+
+  /// No description provided for @donationFilterVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get donationFilterVerified;
+
+  /// No description provided for @donationFilterRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get donationFilterRejected;
+
+  /// No description provided for @donationFilterCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get donationFilterCash;
+
+  /// No description provided for @donationFilterInKind.
+  ///
+  /// In en, this message translates to:
+  /// **'In-kind'**
+  String get donationFilterInKind;
+
+  /// No description provided for @donationFilterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get donationFilterApply;
+
+  /// No description provided for @donationListLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load donations.'**
+  String get donationListLoadError;
+
+  /// No description provided for @donationListEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations yet'**
+  String get donationListEmptyTitle;
+
+  /// No description provided for @donationListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donations will appear here.'**
+  String get donationListEmpty;
+
+  /// No description provided for @donationListInKindLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} inventory lines'**
+  String donationListInKindLines(int count);
+
+  /// No description provided for @donationListTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Code {code}'**
+  String donationListTracking(String code);
+
+  /// No description provided for @donationTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown type'**
+  String get donationTypeUnknown;
+
+  /// No description provided for @donationStatusUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown status'**
+  String get donationStatusUnknown;
+
+  /// No description provided for @donationCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New donation'**
+  String get donationCreateTitle;
+
+  /// No description provided for @donationCreateKindHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation type'**
+  String get donationCreateKindHeading;
+
+  /// No description provided for @donationCreateSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit donation'**
+  String get donationCreateSubmit;
+
+  /// No description provided for @donationCreateAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get donationCreateAmountLabel;
+
+  /// No description provided for @donationCreateAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0.00'**
+  String get donationCreateAmountHint;
+
+  /// No description provided for @donationCreateAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get donationCreateAmountRequired;
+
+  /// No description provided for @donationCreateAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount greater than zero.'**
+  String get donationCreateAmountInvalid;
+
+  /// No description provided for @donationCreateInventoryIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory ID'**
+  String get donationCreateInventoryIdLabel;
+
+  /// No description provided for @donationCreateInventoryItemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get donationCreateInventoryItemLabel;
+
+  /// No description provided for @donationCreateSelectInventoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and select'**
+  String get donationCreateSelectInventoryHint;
+
+  /// No description provided for @donationCreateInventoryRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an inventory item.'**
+  String get donationCreateInventoryRequired;
+
+  /// No description provided for @donationCreateInventorySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose item'**
+  String get donationCreateInventorySheetTitle;
+
+  /// No description provided for @donationCreateInventoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load inventory.'**
+  String get donationCreateInventoryLoadError;
+
+  /// No description provided for @donationCreateInventoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match your search.'**
+  String get donationCreateInventoryEmpty;
+
+  /// No description provided for @donationCreateQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get donationCreateQuantityLabel;
+
+  /// No description provided for @donationCreateInventoryIdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get donationCreateInventoryIdHint;
+
+  /// No description provided for @donationCreateQuantityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get donationCreateQuantityHint;
+
+  /// No description provided for @donationCreateInventoryIdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid inventory ID.'**
+  String get donationCreateInventoryIdInvalid;
+
+  /// No description provided for @donationCreateQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity of at least 1.'**
+  String get donationCreateQuantityInvalid;
+
+  /// No description provided for @donationCreateAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item line'**
+  String get donationCreateAddLine;
+
+  /// No description provided for @donationCreateInKindSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Items to donate'**
+  String get donationCreateInKindSectionTitle;
+
+  /// No description provided for @donationCreateInKindSectionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product from inventory and how many you’re giving. Add another line if you’re donating more than one product.'**
+  String get donationCreateInKindSectionBody;
+
+  /// No description provided for @donationCreateProductNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Product {number}'**
+  String donationCreateProductNumber(int number);
+
+  /// No description provided for @donationCreateAddAnotherItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another product'**
+  String get donationCreateAddAnotherItem;
+
+  /// No description provided for @donationCreateRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get donationCreateRemoveLine;
+
+  /// No description provided for @donationCreateInKindRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item line.'**
+  String get donationCreateInKindRequired;
+
+  /// No description provided for @donationCreateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation submitted'**
+  String get donationCreateSuccess;
+
+  /// No description provided for @donationDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation'**
+  String get donationDetailTitle;
+
+  /// No description provided for @donationDetailLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load this donation.'**
+  String get donationDetailLoadError;
+
+  /// No description provided for @donationDetailAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get donationDetailAmountLabel;
+
+  /// No description provided for @donationDetailSubmittedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get donationDetailSubmittedLabel;
+
+  /// No description provided for @donationDetailTrackingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking code'**
+  String get donationDetailTrackingLabel;
+
+  /// No description provided for @donationDetailItemsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get donationDetailItemsHeading;
+
+  /// No description provided for @donationDetailInventoryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory #{id} × {qty}'**
+  String donationDetailInventoryLine(String id, String qty);
+
+  /// No description provided for @donationDetailInventoryNameLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} × {qty}'**
+  String donationDetailInventoryNameLine(String name, String qty);
+
+  /// No description provided for @donationDeleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete donation'**
+  String get donationDeleteLabel;
+
+  /// No description provided for @donationDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete donation?'**
+  String get donationDeleteConfirmTitle;
+
+  /// No description provided for @donationDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can only be done while the donation is pending.'**
+  String get donationDeleteConfirmBody;
+
+  /// No description provided for @donationDeleteSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation deleted'**
+  String get donationDeleteSuccess;
+
+  /// No description provided for @donationSummaryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your totals'**
+  String get donationSummaryHeading;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
 }
 
 class _AppLocalizationsDelegate

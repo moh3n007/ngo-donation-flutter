@@ -2,9 +2,9 @@
 ///
 /// The generated client expects `cash.currency` as a numeric enum (`1`), but the
 /// backend may return ISO-like codes such as `"TL"` or `"TRY"`, which would
-/// fail deserialization and leave the home impact card empty.
-class HomeDonationsSummaryParsed {
-  const HomeDonationsSummaryParsed({
+/// fail deserialization.
+class DonorDonationsSummaryParsed {
+  const DonorDonationsSummaryParsed({
     required this.cashAmount,
     required this.currencyDisplay,
     required this.inKindLines,
@@ -15,9 +15,9 @@ class HomeDonationsSummaryParsed {
   /// Raw currency code from API (e.g. `TL`, `TRY`) for display.
   final String? currencyDisplay;
 
-  final List<HomeInKindLineParsed> inKindLines;
+  final List<InKindSummaryLineParsed> inKindLines;
 
-  static HomeDonationsSummaryParsed? fromJson(Map<String, dynamic> json) {
+  static DonorDonationsSummaryParsed? fromJson(Map<String, dynamic> json) {
     double? cashAmount;
     String? currencyDisplay;
 
@@ -37,7 +37,7 @@ class HomeDonationsSummaryParsed {
     }
 
     final items = json['inKindItems'];
-    final lines = <HomeInKindLineParsed>[];
+    final lines = <InKindSummaryLineParsed>[];
     if (items is List) {
       for (final raw in items) {
         if (raw is! Map) {
@@ -49,7 +49,7 @@ class HomeDonationsSummaryParsed {
         final q = e['totalQuantity'];
         final qi = q is num ? q.toInt() : int.tryParse('$q') ?? 0;
         lines.add(
-          HomeInKindLineParsed(itemName: name, category: cat, quantity: qi),
+          InKindSummaryLineParsed(itemName: name, category: cat, quantity: qi),
         );
       }
     }
@@ -60,7 +60,7 @@ class HomeDonationsSummaryParsed {
       return null;
     }
 
-    return HomeDonationsSummaryParsed(
+    return DonorDonationsSummaryParsed(
       cashAmount: cashAmount,
       currencyDisplay: currencyDisplay,
       inKindLines: lines,
@@ -68,8 +68,8 @@ class HomeDonationsSummaryParsed {
   }
 }
 
-class HomeInKindLineParsed {
-  const HomeInKindLineParsed({
+class InKindSummaryLineParsed {
+  const InKindSummaryLineParsed({
     required this.itemName,
     required this.category,
     required this.quantity,

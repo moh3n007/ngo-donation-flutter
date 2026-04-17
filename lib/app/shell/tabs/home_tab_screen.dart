@@ -4,6 +4,9 @@ import 'package:intl/intl.dart';
 
 import '../../../features/auth/domain/entities/auth_user.dart';
 import '../../../features/auth/presentation/providers/auth_notifier.dart';
+import '../../../features/donations/presentation/screens/donation_detail_screen.dart';
+import '../../../features/donations/presentation/widgets/donation_activity_card.dart';
+import '../../../features/home/presentation/mappers/home_donation_card_view_model.dart';
 import '../../../features/donor_profile/presentation/widgets/donor_profile_screen_decor.dart';
 import '../../../features/home/presentation/models/home_dashboard_data.dart';
 import '../../../features/home/presentation/providers/home_dashboard_provider.dart';
@@ -459,14 +462,17 @@ String _formatCashLine(BuildContext context, double? amount, String? currency) {
   }
 }
 
-class _ActivityList extends StatelessWidget {
-  const _ActivityList({required this.data, required this.locale});
+class _ActivityList extends ConsumerWidget {
+  const _ActivityList({
+    required this.data,
+    required this.locale,
+  });
 
   final HomeDashboardData data;
   final Locale locale;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -478,193 +484,34 @@ class _ActivityList extends StatelessWidget {
       );
     }
 
-    final dateFmt = DateFormat.yMMMd(locale.toString());
+    Future<void> openDetail(int id) async {
+      final result = await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(
+          settings: const RouteSettings(name: AppRoutes.donationDetail),
+          builder: (BuildContext context) => DonationDetailScreen(donationId: id),
+        ),
+      );
+      if (result == true && context.mounted) {
+        ref.invalidate(homeDashboardProvider);
+      }
+    }
 
     return Column(
       children: [
-        ...rows.map((r) {
-          final detail = _donationDetail(l10n, r);
+        ...rows.map((HomeDonationRaw r) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              decoration: BoxDecoration(
-                color: scheme.surface.withValues(alpha: 0.42),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: scheme.outlineVariant.withValues(alpha: 0.32),
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _donationTypeIconChip(scheme, r.typeValue),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          _activityDonationTitle(l10n, r),
-                          style: textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: _donationTypeTitleColor(scheme, r.typeValue),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _DonationStatusBadge(
-                              scheme: scheme,
-                              textTheme: textTheme,
-                              label: _donationStatusLabel(l10n, r.statusValue),
-                              statusValue: r.statusValue,
-                            ),
-                            if (detail.isNotEmpty) ...[
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(
-                                  detail,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: scheme.onSurfaceVariant,
-                                    height: 1.35,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (r.submittedAt != null) ...[
-                    const SizedBox(width: 8),
-                    Text(
-                      dateFmt.format(r.submittedAt!),
-                      style: textTheme.labelSmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+            child: DonationActivityCard(
+              model: r.asDonationCardViewModel,
+              localeName: locale.toString(),
+              onTap: () => openDetail(r.id),
+              showTrailingChevron: true,
             ),
           );
         }),
       ],
     );
   }
-}
-
-Widget _donationTypeIconChip(ColorScheme scheme, int? typeValue) {
-  final isInKind = typeValue == 2;
-  final bg = isInKind
-      ? scheme.secondaryContainer
-      : scheme.tertiaryContainer;
-  final fg = isInKind
-      ? scheme.onSecondaryContainer
-      : scheme.onTertiaryContainer;
-  return Container(
-    padding: const EdgeInsets.all(8),
-    decoration: BoxDecoration(
-      color: bg,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Icon(
-      isInKind ? Icons.inventory_2_outlined : Icons.payments_outlined,
-      color: fg,
-      size: 22,
-    ),
-  );
-}
-
-Color _donationTypeTitleColor(ColorScheme scheme, int? typeValue) {
-  return switch (typeValue) {
-    1 => scheme.tertiary,
-    2 => scheme.secondary,
-    _ => scheme.onSurface,
-  };
-}
-
-class _DonationStatusBadge extends StatelessWidget {
-  const _DonationStatusBadge({
-    required this.scheme,
-    required this.textTheme,
-    required this.label,
-    required this.statusValue,
-  });
-
-  final ColorScheme scheme;
-  final TextTheme textTheme;
-  final String label;
-  final int? statusValue;
-
-  @override
-  Widget build(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    return Text(
-      label,
-      style: textTheme.labelSmall?.copyWith(
-        color: _donationStatusTextColor(scheme, brightness, statusValue),
-        fontWeight: FontWeight.w700,
-        letterSpacing: 0.2,
-      ),
-    );
-  }
-}
-
-Color _donationStatusTextColor(
-  ColorScheme scheme,
-  Brightness brightness,
-  int? statusValue,
-) {
-  final dark = brightness == Brightness.dark;
-  return switch (statusValue) {
-    1 => dark ? const Color(0xFFFFCA28) : const Color(0xFFF9A825),
-    2 => dark ? const Color(0xFF81C784) : const Color(0xFF2E7D32),
-    3 => dark ? const Color(0xFFEF5350) : scheme.error,
-    _ => scheme.onSurfaceVariant,
-  };
-}
-
-String _activityDonationTitle(AppLocalizations l10n, HomeDonationRaw r) {
-  if (r.typeValue == 2) {
-    final n = r.inKindLineCount;
-    if (n != null && n > 0) {
-      return l10n.homeActivityInKindWithCount(n);
-    }
-    return l10n.donationTypeInKind;
-  }
-  return _donationTypeLabel(l10n, r.typeValue);
-}
-
-String _donationTypeLabel(AppLocalizations l10n, int? v) {
-  return switch (v) {
-    1 => l10n.donationTypeCash,
-    2 => l10n.donationTypeInKind,
-    _ => l10n.donationUnknown,
-  };
-}
-
-String _donationStatusLabel(AppLocalizations l10n, int? v) {
-  return switch (v) {
-    1 => l10n.donationStatusPending,
-    2 => l10n.donationStatusVerified,
-    3 => l10n.donationStatusRejected,
-    _ => l10n.donationUnknown,
-  };
-}
-
-String _donationDetail(AppLocalizations l10n, HomeDonationRaw r) {
-  if (r.typeValue == 2) {
-    return '';
-  }
-  if (r.amount != null) {
-    final sym = r.currencySymbol ?? 'TRY';
-    return '${r.amount!.toStringAsFixed(2)} $sym';
-  }
-  return l10n.donationTypeCash;
 }
 
 class _HomeError extends StatelessWidget {

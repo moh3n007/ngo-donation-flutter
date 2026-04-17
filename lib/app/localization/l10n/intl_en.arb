@@ -192,5 +192,111 @@
   "inventoryEmpty": "Try adjusting search, category, or sort.",
   "inventoryLoadError": "Could not load inventory.",
   "inventoryItemFallback": "—",
-  "inventoryDetailCategoryLabel": "Category"
+  "inventoryDetailCategoryLabel": "Category",
+  "donationFABTooltip": "New donation",
+  "donationFilterAction": "Filter",
+  "donationFilterSheetTitle": "Filters",
+  "donationFilterStatusHeading": "Status",
+  "donationFilterTypeHeading": "Type",
+  "donationFilterAll": "All",
+  "donationFilterPending": "Pending",
+  "donationFilterVerified": "Verified",
+  "donationFilterRejected": "Rejected",
+  "donationFilterCash": "Cash",
+  "donationFilterInKind": "In-kind",
+  "donationFilterApply": "Apply",
+  "donationListLoadError": "Could not load donations.",
+  "donationListEmptyTitle": "No donations yet",
+  "donationListEmpty": "Your donations will appear here.",
+  "donationListInKindLines": "{count} inventory lines",
+  "@donationListInKindLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "donationListTracking": "Code {code}",
+  "@donationListTracking": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "donationTypeCash": "Cash",
+  "donationTypeInKind": "In-kind",
+  "donationTypeUnknown": "Unknown type",
+  "donationStatusPending": "Pending",
+  "donationStatusVerified": "Verified",
+  "donationStatusRejected": "Rejected",
+  "donationStatusUnknown": "Unknown status",
+  "donationCreateTitle": "New donation",
+  "donationCreateKindHeading": "Donation type",
+  "donationCreateSubmit": "Submit donation",
+  "donationCreateAmountLabel": "Amount",
+  "donationCreateAmountHint": "0.00",
+  "donationCreateAmountRequired": "Enter an amount.",
+  "donationCreateAmountInvalid": "Enter a valid amount greater than zero.",
+  "donationCreateInventoryIdLabel": "Inventory ID",
+  "donationCreateInventoryItemLabel": "Item",
+  "donationCreateSelectInventoryHint": "Search and select",
+  "donationCreateInventoryRequired": "Select an inventory item.",
+  "donationCreateInventorySheetTitle": "Choose item",
+  "donationCreateInventoryLoadError": "Could not load inventory.",
+  "donationCreateInventoryEmpty": "No items match your search.",
+  "donationCreateQuantityLabel": "Quantity",
+  "donationCreateInventoryIdHint": "ID",
+  "donationCreateQuantityHint": "Qty",
+  "donationCreateInventoryIdInvalid": "Enter a valid inventory ID.",
+  "donationCreateQuantityInvalid": "Enter a quantity of at least 1.",
+  "donationCreateAddLine": "Add item line",
+  "donationCreateInKindSectionTitle": "Items to donate",
+  "donationCreateInKindSectionBody": "Choose a product from inventory and how many you’re giving. Add another line if you’re donating more than one product.",
+  "donationCreateProductNumber": "Product {number}",
+  "@donationCreateProductNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "donationCreateAddAnotherItem": "Add another product",
+  "donationCreateRemoveLine": "Remove",
+  "donationCreateInKindRequired": "Add at least one item line.",
+  "donationCreateSuccess": "Donation submitted",
+  "donationDetailTitle": "Donation",
+  "donationDetailLoadError": "Could not load this donation.",
+  "donationDetailAmountLabel": "Amount",
+  "donationDetailSubmittedLabel": "Submitted",
+  "donationDetailTrackingLabel": "Tracking code",
+  "donationDetailItemsHeading": "Items",
+  "donationDetailInventoryLine": "Inventory #{id} × {qty}",
+  "@donationDetailInventoryLine": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDetailInventoryNameLine": "{name} × {qty}",
+  "@donationDetailInventoryNameLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "donationDeleteLabel": "Delete donation",
+  "donationDeleteConfirmTitle": "Delete donation?",
+  "donationDeleteConfirmBody": "This can only be done while the donation is pending.",
+  "donationDeleteSuccess": "Donation deleted",
+  "donationSummaryHeading": "Your totals",
+  "commonCancel": "Cancel"
 }
