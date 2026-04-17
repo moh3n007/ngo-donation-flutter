@@ -5,6 +5,8 @@ import '../../features/auth/presentation/state/auth_state.dart';
 import '../../features/donor_profile/domain/donor_profile_completion.dart';
 import '../../features/donor_profile/domain/entities/donor_profile_lookup.dart';
 import '../../features/donor_profile/presentation/providers/donor_profile_providers.dart';
+import '../shell/main_shell_tab_indices.dart';
+import '../shell/main_shell_tab_provider.dart';
 import 'app_session_phase.dart';
 import 'app_session_state.dart';
 
@@ -68,6 +70,9 @@ class AppSessionNotifier extends Notifier<AppSessionState> {
       case DonorProfileFound(:final profile):
         if (isDonorProfileComplete(profile)) {
           state = const AppSessionState(phase: AppSessionPhase.ready);
+          ref
+              .read(mainShellTabIndexProvider.notifier)
+              .setTab(MainShellTab.home);
         } else {
           state = AppSessionState(
             phase: AppSessionPhase.profileIncomplete,
