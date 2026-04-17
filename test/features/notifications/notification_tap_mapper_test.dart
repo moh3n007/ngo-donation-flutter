@@ -27,6 +27,15 @@ void main() {
       expect((action as NotificationTapOpenDonation).donationId, 99);
     });
 
+    test('welcome message type (2) is read-only regardless of data', () {
+      final dto = NotificationDto(
+        id: 1,
+        messageType: NotificationMessageType.number2,
+        data: '{"secret":"do-not-show"}',
+      );
+      expect(mapNotificationTapAction(dto), isA<NotificationTapNone>());
+    });
+
     test('non-donation message type yields none even with id in data', () {
       final dto = NotificationDto(
         id: 1,

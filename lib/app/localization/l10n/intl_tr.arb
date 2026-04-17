@@ -157,6 +157,7 @@
   "donationUnknown": "Bilinmiyor",
   "notificationMsg1": "Kayıt",
   "notificationMsg2": "Hoş geldiniz",
+  "notificationWelcomeDonorBody": "Uygulamaya hoş geldiniz. Aradığınız yardım taleplerini, envanteri ve bağışlarınızı aşağıdaki sekmelerden keşfedebilirsiniz.",
   "notificationMsg3": "Hesap",
   "notificationMsg4": "Rol",
   "notificationMsg10": "Bağış gönderildi",

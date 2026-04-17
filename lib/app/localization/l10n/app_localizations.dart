@@ -746,6 +746,12 @@ abstract class AppLocalizations {
   /// **'Welcome'**
   String get notificationMsg2;
 
+  /// No description provided for @notificationWelcomeDonorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the app. We\'re glad you\'re here—explore aid requests, inventory, and your donations.'**
+  String get notificationWelcomeDonorBody;
+
   /// No description provided for @notificationMsg3.
   ///
   /// In en, this message translates to:

@@ -359,6 +359,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notificationMsg2 => 'Hoş geldiniz';
 
   @override
+  String get notificationWelcomeDonorBody =>
+      'Uygulamaya hoş geldiniz. Aradığınız yardım taleplerini, envanteri ve bağışlarınızı aşağıdaki sekmelerden keşfedebilirsiniz.';
+
+  @override
   String get notificationMsg3 => 'Hesap';
 
   @override

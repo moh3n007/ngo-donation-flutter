@@ -31,22 +31,26 @@ final class NotificationBodyDonation extends NotificationBodyContent {
 /// Each [NotificationMessageType] may carry a different payload shape. Add a
 /// branch in [formatNotificationDataBody] and a private formatter as product
 /// documents the contract (see `docs/enum-mapping.md`).
+///
+/// [WelcomeDonorAccount] (2) ignores [rawData] and shows a fixed welcome copy.
 NotificationBodyContent formatNotificationDataBody(
   AppLocalizations l10n,
   NotificationMessageType? messageType,
   String? rawData,
 ) {
   final trimmed = rawData?.trim();
-  if (trimmed == null || trimmed.isEmpty) {
-    return const NotificationBodyPlain('');
-  }
 
   return switch (messageType) {
+    NotificationMessageType.number2 =>
+      NotificationBodyPlain(l10n.notificationWelcomeDonorBody),
     NotificationMessageType.number11 ||
     NotificationMessageType.number12 =>
-        _formatDonationOutcome(l10n, messageType!, trimmed),
-    // Extend with further semantic formatters as product documents each type.
-    _ => NotificationBodyPlain(trimmed),
+        (trimmed == null || trimmed.isEmpty)
+            ? const NotificationBodyPlain('')
+            : _formatDonationOutcome(l10n, messageType!, trimmed),
+    _ => (trimmed == null || trimmed.isEmpty)
+        ? const NotificationBodyPlain('')
+        : NotificationBodyPlain(trimmed),
   };
 }
 

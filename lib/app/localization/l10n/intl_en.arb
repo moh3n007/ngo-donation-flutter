@@ -160,6 +160,7 @@
   "donationUnknown": "Unknown",
   "notificationMsg1": "Registration",
   "notificationMsg2": "Welcome",
+  "notificationWelcomeDonorBody": "Welcome to the app. We're glad you're here—explore aid requests, inventory, and your donations.",
   "notificationMsg3": "Account",
   "notificationMsg4": "Role",
   "notificationMsg10": "Donation submitted",

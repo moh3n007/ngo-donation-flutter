@@ -359,6 +359,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationMsg2 => 'Welcome';
 
   @override
+  String get notificationWelcomeDonorBody =>
+      'Welcome to the app. We\'re glad you\'re here—explore aid requests, inventory, and your donations.';
+
+  @override
   String get notificationMsg3 => 'Account';
 
   @override
